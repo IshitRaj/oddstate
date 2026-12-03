@@ -227,7 +227,7 @@ export function ExploreDiscovery({
         let visibleIndex = 0;
         for (const item of visible) {
           const row = rows.get(item.id);
-          if (row && row.dataset.reveal === "visible") {
+          if (row && row.dataset.reveal !== "armed") {
             animateResult(
               row,
               [

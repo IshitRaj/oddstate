@@ -208,7 +208,7 @@ export function ExploreWorkbench({ data }: { data: ExploreData }) {
                 <li
                   key={item.id}
                   data-case-id={item.id}
-                  data-reveal-item=""
+                  data-reveal-item="offscreen"
                   hidden={index >= 8}
                 >
                   <Link href={item.caseUrl} className={styles.caseLink}>

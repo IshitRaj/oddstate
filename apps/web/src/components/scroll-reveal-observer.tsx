@@ -32,7 +32,21 @@ export function ScrollRevealObserver() {
       return;
     }
 
-    for (const item of items) {
+    // Keep already rendered results in view instead of hiding them during hydration.
+    const viewportHeight = window.innerHeight;
+    const pending = items.filter((item) => {
+      if (
+        item.dataset.revealItem === "offscreen" &&
+        !item.hidden &&
+        item.getBoundingClientRect().top < viewportHeight
+      ) {
+        delete item.dataset.reveal;
+        return false;
+      }
+      return true;
+    });
+
+    for (const item of pending) {
       item.dataset.reveal = "armed";
     }
 
@@ -57,7 +71,7 @@ export function ScrollRevealObserver() {
       { threshold: 0.05, rootMargin: "0px 0px -4% 0px" },
     );
 
-    for (const item of items) {
+    for (const item of pending) {
       observer.observe(item);
     }
 
