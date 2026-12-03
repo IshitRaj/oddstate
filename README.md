@@ -1,12 +1,28 @@
 # Oddstate
 
-Oddstate is a reference for software edge cases, with reproducible examples and
-reusable test fixtures.
+Oddstate collects software edge cases you can reproduce. Start with a question
+like “What happens when a UTF-8 character arrives in two chunks?” Find a case,
+run its test, and reuse the original input in your own regression suite.
 
-## Local development
+Each case explains what happens and why. It includes a reproducer, recorded
+verification evidence, and any fixtures that help demonstrate the behavior.
 
-Install Node.js 24 or newer and the workspace's pinned pnpm version. Run these
-commands from the repository root.
+## Use Oddstate
+
+- **From the terminal** for a quick lookup or to save a fixture. Install
+  `oddstate` and see the [CLI guide](packages/cli/README.md).
+- **From JavaScript or TypeScript** to look up cases and load fixtures in code.
+  Install `@oddstate/core` and see the [core guide](packages/core/README.md).
+- **From an agent** to find evidence while working on a concrete coding task.
+  See the [agent skill setup](docs/agent-skill.md).
+
+The core library and CLI use a bundled corpus snapshot. Once installed, they
+work offline.
+
+## Run the project locally
+
+Use Node.js 24 or newer. From the repository root, install the pinned pnpm
+version, install dependencies, and start the development server.
 
 ```sh
 npm install --global pnpm@12.23.0
@@ -14,45 +30,35 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-`pnpm dev` verifies the corpus and builds core before starting the website. Open
-[localhost:3000](http://localhost:3000). The App Router application lives in
-`apps/web`, with routes under `src/app`, global CSS under `src/styles`, and CSS
-Modules beside the components they style. The `@/` alias resolves to
-`apps/web/src/`.
+Open [localhost:3000](http://localhost:3000). The dev command verifies the
+corpus and builds core before starting the website.
 
-## Verification
+## Find your way around
 
-| Command                | Purpose                                                        |
+| Location                                    | What you’ll find                                                                                    |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| [`corpus/`](corpus/README.md)               | Cases, fixtures, and the tests that reproduce each case. This is the source for every distribution. |
+| [`packages/core/`](packages/core/README.md) | The public library and its compact browser search entry point.                                      |
+| [`packages/cli/`](packages/cli/README.md)   | The terminal commands that use core.                                                                |
+| [`packages/schema/`](packages/schema/)      | The private workspace package that validates corpus records.                                        |
+| [`apps/web/`](apps/web/)                    | The Next.js app. Routes live in `src/app` and shared styles in `src/styles`.                        |
+| [`scripts/corpus/`](scripts/corpus/)        | The scripts that validate and verify the corpus and generate snapshots.                             |
+
+## Check a change
+
+Run `pnpm check` for the full check before opening a pull request. It checks
+formatting, lint, types, tests, the corpus, and the production build.
+
+| Command                | When to use it                                                 |
 | ---------------------- | -------------------------------------------------------------- |
 | `pnpm format`          | Apply Prettier formatting.                                     |
-| `pnpm format:check`    | Check formatting.                                              |
-| `pnpm lint`            | Lint the workspace with ESLint.                                |
-| `pnpm typecheck`       | Generate types and check TypeScript without running cases.     |
-| `pnpm test`            | Test corpus tooling and the built core and CLI packages.       |
-| `pnpm corpus:validate` | Check the corpus structure, metadata and fixtures.             |
-| `pnpm corpus:verify`   | Validate and execute all reproducers, or select `--case <id>`. |
-| `pnpm build`           | Verify the corpus, build core and CLI, then export the site.   |
-| `pnpm check`           | Check formatting, lint, types, tests, corpus and build.        |
+| `pnpm format:check`    | Check formatting without editing files.                        |
+| `pnpm lint`            | Run ESLint.                                                    |
+| `pnpm typecheck`       | Check TypeScript without running the case reproducers.         |
+| `pnpm test`            | Test corpus tooling and the built packages.                    |
+| `pnpm corpus:validate` | Check case structure, metadata, and fixtures.                  |
+| `pnpm corpus:verify`   | Run the case reproducers. Add `--case <id>` to run one.        |
+| `pnpm build`           | Verify the corpus, build the packages, and export the website. |
 
-## Corpus and package boundaries
-
-The private root package coordinates a pnpm workspace with `apps/*` and
-`packages/*`. The shared `tsconfig.base.json` provides strict TypeScript defaults.
-The private web app adds the Next.js and DOM settings it needs.
-
-The [corpus](corpus/README.md) is the canonical source for case metadata,
-explanations, fixtures and verification tests. Cases are grouped under
-`corpus/cases/<category-id>/<case-id>/`. The private `packages/schema`
-workspace owns the Zod schemas. Core ships its public TypeScript contracts
-with no dependency on the private validator. Node scripts in
-`scripts/corpus` load and verify the corpus independently of the web app. The
-[core package](packages/core/README.md) builds a portable snapshot from the
-verified corpus and exposes a framework-independent TypeScript API. It provides
-`@oddstate/core/search` for browser search without fixture payloads.
-The [CLI](packages/cli/README.md) uses this API for offline discovery, case
-details, verification evidence and fixture exports.
-The [agent skill](docs/agent-skill.md) makes that CLI available to Codex and
-other Agent Skills-compatible clients through a local installation.
-
-See [Contributing](CONTRIBUTING.md) for the first PR, [Licenses](NOTICE.md) for
-reuse terms, and [release notes](docs/release.md).
+See the [contribution guide](CONTRIBUTING.md) for a first PR, the
+[license notice](NOTICE.md) for reuse terms, and [release notes](docs/release.md).

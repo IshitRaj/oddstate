@@ -1,103 +1,109 @@
 # Oddstate core
 
-`@oddstate/core` is an ESM library that provides synchronous access to a snapshot
-of the Oddstate corpus. It requires Node.js 24 or newer for Node consumers.
-Build it from the repository root with `pnpm --filter @oddstate/core build`.
+Use `@oddstate/core` when you want Oddstate’s case records or fixture data in
+JavaScript or TypeScript. The library reads from a bundled snapshot. Lookups are
+synchronous and work offline.
+
+Install it in a Node.js 24+ project that uses ES modules.
+
+```sh
+npm install @oddstate/core
+```
+
+## From a question to a test input
+
+A search returns short summaries. Open a case for the explanation, the evidence
+from its recorded run, and the list of fixtures you can reuse.
 
 ```ts
 import { getCase, getFixture, searchCases } from "@oddstate/core";
 
 const results = searchCases("date UTC", { category: "dates-and-times" });
-const edgeCase = getCase("date-only-utc");
-const evidence = edgeCase?.verification.evidence;
-const fixture = getFixture("date-only-utc", "date-inputs");
+const example = getCase("date-only-utc");
+const evidence = example?.verification.evidence;
+const input = getFixture("date-only-utc", "date-inputs");
 ```
 
-## API
+If a lookup returns `undefined`, check the case or fixture ID. IDs are exact
+and case-sensitive. The fixture’s `file` field gives its original filename.
+Its `content` is a string for JSON and text, with the original whitespace
+preserved. Binary fixtures return a `Uint8Array`. Each call gives you results
+you can modify independently.
 
-| Function                        | Result                                                          |
-| ------------------------------- | --------------------------------------------------------------- |
-| `getCase(id)`                   | Full case metadata and `markdown`, or `undefined`.              |
-| `listCategories()`              | Categories in registry order.                                   |
-| `listCases(filters?)`           | Case summaries ordered by ID.                                   |
-| `searchCases(query, filters?)`  | Case summaries in relevance order.                              |
-| `getRelatedCases(id)`           | Directly related case summaries in the declared order, or `[]`. |
-| `getFixture(caseId, fixtureId)` | A fixture descriptor with its `content`, or `undefined`.        |
+## API at a glance
 
-Summaries include `id`, `title`, `summary` and `category`. Use the full case for
-references, fixture descriptors, compatibility prerequisites and recorded
-verification evidence. Case and fixture IDs are exact and case-sensitive. A
-fixture's `file` is its original filename. JSON and text fixture contents are
-strings with the original whitespace. Binary fixtures return `Uint8Array`.
-Results can be modified independently of subsequent calls.
+| Function                        | What it returns                                                   |
+| ------------------------------- | ----------------------------------------------------------------- |
+| `listCategories()`              | Categories in registry order.                                     |
+| `listCases(filters?)`           | Summaries in case ID order.                                       |
+| `searchCases(query, filters?)`  | Summaries in relevance order.                                     |
+| `getCase(id)`                   | Case metadata and Markdown, or `undefined`.                       |
+| `getRelatedCases(id)`           | Directly related summaries in the case’s declared order, or `[]`. |
+| `getFixture(caseId, fixtureId)` | The fixture descriptor and its content, or `undefined`.           |
 
-`listCases` and `searchCases` accept `category` and `nodeMajor` filters and apply
-both when supplied. `nodeMajor` selects cases whose supported verification
-floor is at or below the supplied major. `verification.evidence` identifies
-the Node version and environment of the recorded run. A `nodeMajor` outside
-the positive safe integer range throws `RangeError`. An unknown category yields
-an empty list.
+A summary includes `id`, `title`, `summary`, and `category`. The full case
+adds references, related cases, compatibility, and verification evidence.
 
-## Search
+`listCases` and `searchCases` accept both `category` and `nodeMajor`. The Node
+filter includes cases whose minimum verification major is at or below the
+requested major. Check `verification.evidence` for the exact Node version and
+environment used in the recorded run. An unknown category returns `[]`.
+A `nodeMajor` value outside the positive safe integer range throws a
+`RangeError`.
 
-Use the browser-focused entry point when you only need search.
+## Search in a browser
+
+Import the search entry point when your UI only needs to show matching cases.
+It bundles summaries and search terms. Full explanations, evidence, and
+fixture bytes are available through the main entry point.
 
 ```ts
 import { searchCases } from "@oddstate/core/search";
 
-const results = searchCases("date UTC", { category: "dates-and-times" });
+const results = searchCases("TextDecoder split chunks");
 ```
 
-This entry loads case summaries, the Node major filter and generated search
-terms. Whole case records, Markdown source, verification evidence and fixture
-payloads stay in the full core entry. The full entry builds its search index on
-the first search.
+Search looks for each distinct query word in the case ID, title, summary,
+Markdown, and fixture IDs. It compares lowercase, NFC-normalized whole words.
+Punctuation separates words, with code points like `U+FFFD` kept together.
+For each word, the strongest field wins. IDs and titles score 3 points,
+summaries 2, and Markdown and fixture IDs 1.
 
-Search first looks for every distinct query word across the case ID, title,
-summary, Markdown and fixture IDs. It compares lowercase, NFC-normalised
-whole words. Punctuation separates words, with code points such as `U+FFFD`
-kept together. The strongest field for each word contributes 3 points for the
-case ID or title, 2 for the summary, and 1 for Markdown or a fixture ID.
+If there are no exact matches within the filters, search drops common
+connecting words and folds simple plurals and spelling variants. A partial
+match can miss one word when at least two words match and one appears in the
+ID, title, or summary. Results sort by matched words, then score, then case ID.
+Empty or unmatched queries return `[]`.
 
-When no case matches exactly within the selected filters, search drops common
-question and connecting words and folds simple plurals and common spellings
-such as `normalization` and `normalisation`. A partial result may miss one
-word if at least two words match and one appears in a case ID, title or
-summary. Results are ordered by the number of matched words, then field
-score, then ascending case ID. A query without searchable words or matches
-returns `[]`. Search does not use fuzzy spelling correction or semantic
-matching.
+## Build and verify from a checkout
 
-## Build and package boundaries
+Run these commands from the repository root.
 
-The build uses the repository's existing loader and verifier to check every
-case in the current environment before generating the JavaScript snapshots in
-`dist`. The snapshots carry forward the evidence stored in case metadata.
-Full core embeds Markdown, original JSON and text, and base64-encoded binary
-bytes. Runtime imports stay inside the built package and work independently of
-the application's directory and framework.
-The library targets ES2022 and uses the standard `structuredClone` and `atob`
-APIs. The package includes its own TypeScript declarations for both entry
-points and has no runtime dependencies.
+```sh
+pnpm --filter @oddstate/core build
+pnpm --filter @oddstate/core test
+```
 
-`pnpm --filter @oddstate/core test` builds the package, type-checks consumers
-against its exported declarations, and exercises the distribution through its
-package entry point. The workspace release smoke test installs the actual
-tarballs in a fresh npm project and checks strict TypeScript consumers.
+The build verifies the corpus and generates the snapshots in `dist/`.
+Those snapshots retain the evidence recorded in the case metadata. Both
+entry points ship TypeScript declarations and use standard ES2022 APIs.
+The package has zero runtime dependencies.
 
-## Browser bundle measurement
+The package tests exercise the built entry points. The release smoke test
+installs the actual tarballs in a fresh npm project and checks strict
+TypeScript consumers.
 
-Build core, then run `node scripts/measure-search-bundle.mts` from the workspace
-root. The script compares the full and browser entries on two seeded synthetic
-corpora using the installed Webpack and SWC versions. It runs both generated
-bundles without Node globals and compares their search results. To measure a
-previous implementation, pass `--before-dist <path>` with its built core
-directory.
+### Measure the browser bundle
 
-| Cases | Binary bytes per case | Previous gzip bytes | Browser entry gzip bytes |
-| ----: | --------------------: | ------------------: | -----------------------: |
-| 3,000 |                 1,024 |           3,281,129 |                   91,862 |
-| 1,000 |                16,384 |          17,381,848 |                   33,442 |
+After building core, run `node scripts/measure-search-bundle.mts` from the
+repository root. It bundles the full and search entries with two synthetic
+corpora, runs them without Node globals, and compares their results. Pass
+`--before-dist <path>` with an earlier build to compare bundle sizes.
 
-Measurements used the pre-hardening core, Webpack 5.98.0 and Next's bundled SWC
-on Node 24.22.3. They measure bundle size and result equivalence in a JS context.
+| Cases | Binary bytes per case | Previous gzip bytes | Browser search gzip bytes |
+| ----: | --------------------: | ------------------: | ------------------------: |
+| 3,000 |                 1,024 |           3,281,129 |                    91,862 |
+| 1,000 |                16,384 |          17,381,848 |                    33,442 |
+
+These measurements used the pre-hardening core, Webpack 5.98.0, Next’s
+bundled SWC, and Node.js 24.22.3.
