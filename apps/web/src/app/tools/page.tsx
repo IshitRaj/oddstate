@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { ProgressiveDisclosure } from "@/components/editorial/editorial-primitives";
 import sys from "@/components/editorial/editorial-system.module.css";
-import { CodeBlock } from "@/components/shared/code-block";
+import { ExternalShiftIcon } from "@/components/oddstate-icons";
 import { PageShell } from "@/components/shared/page-shell";
 import { RegistrationCorners } from "@/components/shared/registration-corners";
 import styles from "@/components/tools/tools-index.module.css";
@@ -10,11 +9,18 @@ import {
   type ToolStageEntry,
 } from "@/components/tools/tools-stage";
 import { getCorpusVerificationSummary } from "@/lib/corpus";
+import {
+  agentSkillZipUrl,
+  npmCliUrl,
+  npmCoreUrl,
+  releaseUrl,
+  releaseVersion,
+} from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: "Tools | Oddstate",
   description:
-    "Use Oddstate in your tests, terminal, TypeScript code, or coding agent.",
+    "Use Oddstate in your tests, terminal, TypeScript code or coding agent.",
 };
 
 export default function ToolsPage() {
@@ -31,7 +37,7 @@ export default function ToolsPage() {
       title: "Fixtures",
       scope: `${summary.totalFixtures} files · ${json} json · ${text} text · ${binary} binary`,
       description:
-        "Inspect and download exact JSON, text, and binary files without losing whitespace, bytes, or line endings.",
+        "Inspect and download exact JSON, text and binary files without losing spaces, bytes or line endings.",
       actionLabel: `Browse ${summary.totalFixtures} fixtures`,
       prefix: "input.json",
       snippet: '{ "dateOnly": "2024-01-15" }',
@@ -42,38 +48,35 @@ export default function ToolsPage() {
       kind: "cli",
       href: "/tools/cli",
       title: "CLI",
-      scope: "offline terminal · --json & raw byte export",
+      scope: "npm · oddstate · works offline",
       description:
-        "Search cases offline, inspect recorded test runs, and save exact fixture files straight from your terminal.",
+        "Search cases, check test runs and save exact fixture files straight from your terminal.",
       actionLabel: "Open CLI guide",
       prefix: "$",
-      snippet: "oddstate fixture date-only-utc date-inputs -o date-inputs.json",
-      copyValue:
-        "oddstate fixture date-only-utc date-inputs -o date-inputs.json",
+      snippet: 'npx oddstate search "unicode"',
+      copyValue: 'npx oddstate search "unicode"',
       accent: "bubblegum",
     },
     {
       kind: "core",
       href: "/tools/core",
       title: "Core library",
-      scope: `Node ${summary.minimumNodeMajor}+ · browser search entry point`,
+      scope: `npm · @oddstate/core · Node ${summary.minimumNodeMajor}+`,
       description:
-        "A typed JavaScript library running synchronously from an in-memory snapshot, plus a small browser search entry point.",
+        "Import cases, search results and exact fixture files in JavaScript or TypeScript. Works offline with zero dependencies.",
       actionLabel: "Read Core API",
-      prefix: "ts",
-      snippet:
-        'import { getCase, getFixture, searchCases } from "@oddstate/core";',
-      copyValue:
-        'import { getCase, getFixture, searchCases } from "@oddstate/core";',
+      prefix: "$",
+      snippet: "npm install @oddstate/core",
+      copyValue: "npm install @oddstate/core",
       accent: "iris",
     },
     {
       kind: "skill",
       href: "/tools/agent-skill",
       title: "Agent skill",
-      scope: "local .agents/skills folder",
+      scope: `${releaseVersion} ZIP · .agents/skills`,
       description:
-        "Install a local skill folder so Codex and other coding agents can check verified edge cases while writing code.",
+        "Download the skill ZIP so Codex and other coding agents can check verified edge cases while writing code.",
       actionLabel: "Set up agent skill",
       prefix: "codex",
       snippet:
@@ -113,7 +116,7 @@ export default function ToolsPage() {
           </h1>
 
           <p className={styles.lead}>
-            In your tests, terminal, TypeScript code, or coding agent.
+            In your tests, terminal, TypeScript code or coding agent.
           </p>
         </header>
 
@@ -121,24 +124,48 @@ export default function ToolsPage() {
 
         <div className={styles.footer} data-reveal-item="">
           <p className={sys.quietNote}>
-            <code>@oddstate/core</code> and <code>oddstate</code> are currently
-            built from a local repository checkout and have not been published
-            to npm yet.
+            Oddstate <code>{releaseVersion}</code> is publicly available on npm
+            and GitHub. Packages bundle the corpus snapshot and work offline on
+            Node {summary.minimumNodeMajor}+.
           </p>
 
-          <ProgressiveDisclosure
-            title="Build from a local checkout"
-            meta={`Node ${summary.minimumNodeMajor}+`}
-          >
-            <CodeBlock
-              code={
-                "pnpm install --frozen-lockfile\npnpm --filter oddstate... build\nnode packages/cli/dist/index.js --help"
-              }
-              label="shell"
-              accent="glacier"
-              tone="dark"
-            />
-          </ProgressiveDisclosure>
+          <div className={styles.footerLinks}>
+            <a
+              href={npmCliUrl}
+              className={sys.inlineAction}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>oddstate on npm</span>
+              <ExternalShiftIcon />
+            </a>
+            <a
+              href={npmCoreUrl}
+              className={sys.inlineAction}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>@oddstate/core on npm</span>
+              <ExternalShiftIcon />
+            </a>
+            <a
+              href={agentSkillZipUrl}
+              className={sys.inlineAction}
+              download="oddstate-skill-v0.1.0.zip"
+            >
+              <span>Skill ZIP</span>
+              <ExternalShiftIcon />
+            </a>
+            <a
+              href={releaseUrl}
+              className={sys.inlineAction}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>{releaseVersion} release</span>
+              <ExternalShiftIcon />
+            </a>
+          </div>
         </div>
       </div>
     </PageShell>

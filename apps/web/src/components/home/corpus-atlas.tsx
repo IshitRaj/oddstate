@@ -62,7 +62,6 @@ export function CorpusAtlas({ atlas }: { atlas: CorpusAtlasData }) {
                 <Link
                   className={styles.categoryLink}
                   href={category.categoryUrl}
-                  aria-label={`${category.title}, ${category.caseCount} cases`}
                 >
                   <span className={styles.iconSlot}>
                     <CategoryGlyph categoryId={category.id} />
@@ -71,7 +70,7 @@ export function CorpusAtlas({ atlas }: { atlas: CorpusAtlasData }) {
                     <span className={styles.categoryTitle}>
                       {category.title}
                     </span>
-                  </span>
+                  </span>{" "}
                   <span className={styles.rowTail}>
                     <span className={styles.categoryCount}>
                       {category.caseCount}

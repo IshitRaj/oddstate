@@ -89,7 +89,7 @@
   transform: scaleX(1);
 }
 
-/* Split-cell GitHub star button: tactile, structured and visually elevated above plain nav links. */
+/* Tactile GitHub button elevated above plain nav links. */
 .githubPill,
 .githubPillCompact {
   display: inline-flex;
@@ -103,27 +103,39 @@
   overflow: hidden;
   transition:
     border-color 220ms var(--ease-out),
-    transform 220ms var(--ease-out);
+    background-color 220ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+
+.githubPillCompact {
+  width: 36px;
+  justify-content: center;
 }
 
 .githubPill:hover,
 .githubPillCompact:hover {
   border-color: var(--color-iris);
+  background: #f8f8ff;
+}
+
+.githubPill:active,
+.githubPillCompact:active {
+  transform: scale(0.97);
 }
 
 .githubIdentity {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 0 12px;
+  padding: 0 13px;
   font-size: 13.5px;
   font-weight: 500;
   letter-spacing: -0.01em;
-  background: var(--color-background);
 }
 
 .githubPillCompact .githubIdentity {
-  padding: 0 9px;
+  padding: 0;
 }
 
 .githubMark {
@@ -134,58 +146,23 @@
   transition: color 200ms var(--ease-out);
 }
 
-.githubPill:hover .githubMark,
-.githubPillCompact:hover .githubMark {
-  color: var(--color-iris);
-}
-
-.githubStarCell {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0 11px;
-  border-left: 1px solid #e4e4ec;
-  background: #f6fbfa;
-  color: var(--color-text);
-  transition:
-    background 220ms var(--ease-out),
-    border-color 220ms var(--ease-out),
-    color 220ms var(--ease-out);
-}
-
-.githubPillCompact .githubStarCell {
-  padding: 0 9px;
-  gap: 5px;
-}
-
-.githubPill:hover .githubStarCell,
-.githubPillCompact:hover .githubStarCell {
-  background: var(--color-glacier);
-  border-left-color: rgba(65, 69, 245, 0.22);
-}
-
-.starIcon {
+.githubEscape {
   width: 13px;
   height: 13px;
-  color: var(--color-iris);
+  color: var(--color-subtle);
   transition:
-    transform 360ms var(--ease-out),
-    fill 220ms var(--ease-out);
+    color 200ms var(--ease-out),
+    transform 220ms var(--ease-out);
 }
 
-.githubPill:hover .starIcon,
-.githubPillCompact:hover .starIcon {
-  fill: var(--color-iris);
-  transform: rotate(45deg);
+.githubPill:hover .githubMark,
+.githubPillCompact:hover .githubMark,
+.githubPill:hover .githubEscape {
+  color: var(--color-iris);
 }
 
-.starCount {
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
+.githubPill:hover .githubEscape {
+  transform: translate(1.5px, -1.5px);
 }
 
 .mobileControls {
@@ -419,7 +396,6 @@
   margin-top: 28px;
 }
 
-.menuMenuGithub,
 .menuGithubRow .githubPill {
   height: 44px;
 }
@@ -427,10 +403,6 @@
 .menuGithubRow .githubIdentity {
   padding: 0 16px;
   font-size: 14.5px;
-}
-
-.menuGithubRow .githubStarCell {
-  padding: 0 14px;
 }
 
 .mobileMenu[data-state="open"] .menuGithubRow {

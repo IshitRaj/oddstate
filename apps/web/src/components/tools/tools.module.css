@@ -706,6 +706,58 @@
 }
 
 /* Quiet next-page footer link */
+.skillDownloadRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+}
+
+.skillDownloadBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 4px;
+  background: var(--color-text);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition:
+    background-color 200ms var(--ease-out),
+    transform 120ms var(--ease-out);
+}
+
+.skillDownloadBtn svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 220ms var(--ease-out);
+}
+
+.skillDownloadBtn:hover {
+  background: var(--color-iris);
+}
+
+.skillDownloadBtn:hover svg {
+  transform: translateX(3px);
+}
+
+.skillDownloadBtn:active {
+  transform: scale(0.97);
+}
+
+.skillDownloadRow[data-reveal="armed"] {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.skillDownloadRow[data-reveal="visible"] {
+  animation: toolCardSettle 460ms var(--ease-out) backwards;
+}
+
 .nextToolRow {
   position: relative;
   margin-top: clamp(48px, 7vh, 72px);

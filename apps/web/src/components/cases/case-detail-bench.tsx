@@ -151,6 +151,7 @@ export function CaseDetailBench({
                     type="button"
                     className={styles.fixtureFileBtn}
                     data-active={fixture.id === activeFixture.id}
+                    aria-pressed={fixture.id === activeFixture.id}
                     onClick={() => {
                       setSelectedFixtureId(fixture.id);
                       setShowWhitespace(false);
@@ -178,7 +179,11 @@ export function CaseDetailBench({
                   label={
                     activeFixture.format === "binary" ? "Copy hex" : "Copy"
                   }
-                  ariaLabel={`Copy ${activeFixture.file}`}
+                  ariaLabel={
+                    activeFixture.format === "binary"
+                      ? `Copy hex for ${activeFixture.file}`
+                      : `Copy ${activeFixture.file}`
+                  }
                 />
                 <DownloadFixtureButton
                   filename={activeFixture.file}

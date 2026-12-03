@@ -127,7 +127,7 @@
   border: 0;
   background: transparent;
   text-align: left;
-  color: #a0a0ab;
+  color: var(--color-subtle);
   transition:
     color 200ms var(--ease-out),
     transform 120ms var(--ease-out);
@@ -347,6 +347,13 @@
   gap: 18px;
   max-width: 720px;
   margin-top: clamp(64px, 9.5vh, 108px);
+}
+
+.footerLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 28px;
 }
 
 /* Scroll reveals: observed elements keep full bounds while armed so IntersectionObserver always fires. */

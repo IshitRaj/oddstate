@@ -7,18 +7,19 @@ import {
   SteppedDivider,
 } from "@/components/editorial/editorial-primitives";
 import sys from "@/components/editorial/editorial-system.module.css";
-import { FaultStepIcon } from "@/components/oddstate-icons";
+import { ExternalShiftIcon, FaultStepIcon } from "@/components/oddstate-icons";
 import { CodeBlock } from "@/components/shared/code-block";
 import { PageShell } from "@/components/shared/page-shell";
 import { CliCommandBuilder } from "@/components/tools/cli-command-builder";
 import type { CliSampleCaseOption } from "@/components/tools/cli-command-builder";
 import styles from "@/components/tools/tools.module.css";
 import { getOrderedCategories } from "@/lib/corpus";
+import { npmCliUrl } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: "CLI | Oddstate",
   description:
-    "Look up edge cases offline, check verification details and save exact fixture files from your terminal.",
+    "Install the oddstate CLI from npm to search edge cases offline, check test runs and save exact fixture files.",
 };
 
 const sampleCaseIds = [
@@ -93,7 +94,7 @@ export default function CliToolPage() {
             </h1>
           </div>
           <p className={sys.lead}>
-            Look up edge cases offline, check recorded test runs, and save exact
+            Search edge cases offline, check recorded test runs and save exact
             fixture files straight from your terminal.
           </p>
         </header>
@@ -103,21 +104,27 @@ export default function CliToolPage() {
         <div className={sys.articleFlow}>
           <section className={sys.editorialSection}>
             <h2 className={sys.sectionTitle} data-reveal-item="">
-              Build from a checkout
+              Install and try it
             </h2>
             <p className={sys.prose} data-reveal-item="">
-              <code>oddstate</code> is not published to npm yet. Build it once
-              on Node 24 or newer to run the corpus tests and bundle the
-              snapshot.
+              Install <code>oddstate</code> globally on Node 24 or newer, or try
+              it straight away with <code>npx</code>. Once installed, it works
+              offline.
             </p>
             <CodeBlock
-              code={
-                "pnpm --filter oddstate... build\nnode packages/cli/dist/index.js --help"
-              }
+              code={'npm install -g oddstate\nnpx oddstate search "unicode"'}
               label="shell"
               accent="bubblegum"
               reveal
             />
+            <p className={sys.quietNote} data-reveal-item="">
+              For a project-local install, run{" "}
+              <code>npm install --save-dev oddstate</code> and invoke it with{" "}
+              <code>npm exec -- oddstate</code>.{" "}
+              <a href={npmCliUrl} target="_blank" rel="noopener noreferrer">
+                View oddstate on npm <ExternalShiftIcon />
+              </a>
+            </p>
           </section>
 
           <section className={sys.editorialSection}>
@@ -125,8 +132,8 @@ export default function CliToolPage() {
               Try a command
             </h2>
             <p className={sys.prose} data-reveal-item="">
-              Choose a command below. Add <code>--json</code> for JSON output,
-              or <code>-o</code> with <code>fixture</code> to write exact bytes
+              Pick a command below. Add <code>--json</code> for JSON output, or{" "}
+              <code>-o</code> with <code>fixture</code> to save the exact bytes
               to a file.
             </p>
             <CliCommandBuilder
@@ -156,14 +163,14 @@ export default function CliToolPage() {
               <li className={sys.itemEntry} data-reveal-item="">
                 <span className={sys.itemKey}>search &lt;query...&gt;</span>
                 <p className={sys.itemDesc}>
-                  Search by API, error, or symptom. Accepts{" "}
+                  Search by API, error or symptom. Accepts{" "}
                   <code>--category</code> and <code>--node-major</code>.
                 </p>
               </li>
               <li className={sys.itemEntry} data-reveal-item="">
                 <span className={sys.itemKey}>show &lt;case-id&gt;</span>
                 <p className={sys.itemDesc}>
-                  Print the explanation, fixture list, and test command.
+                  Print the explanation, fixture list and test command.
                 </p>
               </li>
               <li className={sys.itemEntry} data-reveal-item="">
@@ -175,7 +182,7 @@ export default function CliToolPage() {
               <li className={sys.itemEntry} data-reveal-item="">
                 <span className={sys.itemKey}>evidence &lt;case-id&gt;</span>
                 <p className={sys.itemDesc}>
-                  Show the recorded Node version, platform, and time zone.
+                  Show the recorded Node version, platform and time zone.
                 </p>
               </li>
               <li className={sys.itemEntry} data-reveal-item="">
@@ -262,7 +269,7 @@ export default function CliToolPage() {
                 <li className={sys.miniStripItem} data-accent="iris">
                   <span className={sys.miniStripKey}>2</span>
                   <span className={sys.miniStripVal}>
-                    Invalid command, argument, or flag.
+                    Invalid command, argument or flag.
                   </span>
                 </li>
                 <li className={sys.miniStripItem}>

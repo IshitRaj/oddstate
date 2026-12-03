@@ -46,7 +46,7 @@ export function SpecimenBench({ specimen }: { specimen: EmojiLengthSpecimen }) {
             <Link
               className={styles.caseLink}
               href={specimen.caseUrl}
-              aria-label="Read the emoji-grapheme-length case and tests"
+              aria-label="Find out why the emoji grapheme length differs"
             >
               <span>Find out why</span>
               <FaultStepIcon className={styles.caseLinkIcon} />

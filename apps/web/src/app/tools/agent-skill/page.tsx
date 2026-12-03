@@ -10,11 +10,17 @@ import { ExternalShiftIcon, FaultStepIcon } from "@/components/oddstate-icons";
 import { CodeBlock } from "@/components/shared/code-block";
 import { PageShell } from "@/components/shared/page-shell";
 import styles from "@/components/tools/tools.module.css";
+import {
+  agentSkillZipName,
+  agentSkillZipUrl,
+  releaseUrl,
+  releaseVersion,
+} from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: "Agent skill | Oddstate",
   description:
-    "Install the local Oddstate skill so Codex and other coding agents can look up edge cases and save fixtures offline.",
+    "Download the Oddstate v0.1.0 skill ZIP so Codex and other coding agents can look up edge cases and save fixtures offline.",
 };
 
 export default function AgentSkillToolPage() {
@@ -30,9 +36,9 @@ export default function AgentSkillToolPage() {
             <span className={sys.irisPeriod}>.</span>
           </h1>
           <p className={sys.lead}>
-            Copy a local skill folder into your project so Codex and other
-            coding agents can check verified edge cases and save exact test
-            fixtures offline with Node 24+.
+            Download the Oddstate skill so Codex and other coding agents can
+            check verified edge cases and save exact test fixtures offline on
+            Node 24+.
           </p>
         </header>
 
@@ -41,33 +47,47 @@ export default function AgentSkillToolPage() {
         <div className={sys.articleFlow}>
           <section className={sys.editorialSection}>
             <h2 className={sys.sectionTitle} data-reveal-item="">
-              Prepare the checkout
+              Download the skill
             </h2>
             <p className={sys.prose} data-reveal-item="">
-              From a trusted Oddstate checkout on Node 24 or newer, install the
-              workspace dependencies. The installer checks every case before
-              building the snapshot.
+              Grab the published <code>{releaseVersion}</code> ZIP from GitHub.
+              It bundles the corpus snapshot and runs offline with no extra
+              dependencies.
             </p>
-            <CodeBlock
-              code={"pnpm install --frozen-lockfile"}
-              label="Oddstate checkout"
-              accent="iris"
-              reveal
-            />
+            <div className={styles.skillDownloadRow} data-reveal-item="">
+              <a
+                href={agentSkillZipUrl}
+                download={agentSkillZipName}
+                className={styles.skillDownloadBtn}
+              >
+                <span>Download {agentSkillZipName}</span>
+                <FaultStepIcon />
+              </a>
+              <a
+                href={releaseUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={sys.inlineAction}
+              >
+                <span>{releaseVersion} release &amp; SHA256SUMS</span>
+                <ExternalShiftIcon />
+              </a>
+            </div>
           </section>
 
           <section className={sys.editorialSection}>
             <h2 className={sys.sectionTitle} data-reveal-item="">
-              Install the skill
+              Unzip into your skills folder
             </h2>
             <p className={sys.prose} data-reveal-item="">
-              Run the installer from the project where you want to use it. Codex
-              picks up <code>.agents/skills</code> per project, or{" "}
-              <code>~/.agents/skills</code> for all projects.
+              Extract the <code>oddstate/</code> folder from the ZIP into{" "}
+              <code>.agents/skills/</code> inside your project, or into{" "}
+              <code>~/.agents/skills/</code> to use it across all projects. Run
+              the example from your project root with the ZIP in that directory.
             </p>
             <CodeBlock
-              code='node "/path/to/Oddstate/scripts/install-oddstate-skill.mts" .agents/skills'
-              prompt="$"
+              code={`mkdir -p .agents/skills\nunzip ${agentSkillZipName} -d .agents/skills`}
+              label="shell"
               accent="glacier"
               wrap
               reveal
@@ -79,8 +99,9 @@ export default function AgentSkillToolPage() {
               Use it while coding
             </h2>
             <p className={sys.prose} data-reveal-item="">
-              Mention <code>$oddstate</code> in Codex when working near dates,
-              UTF-8, SQL, or URLs, or call the installed script from your shell:
+              Mention <code>$oddstate</code> in Codex when working with dates,
+              UTF-8, SQL or URLs, or test the bundled script directly from your
+              terminal:
             </p>
             <CodeBlock
               code="$oddstate Check whether our TextDecoder loop needs a split-chunk regression test."
@@ -103,14 +124,18 @@ node .agents/skills/oddstate/scripts/oddstate.mjs show utf8-split-sequence --jso
           <section className={sys.editorialSection}>
             <ProgressiveDisclosure title="Updating the skill & limits" reveal>
               <p className={sys.prose}>
-                Each install is a standalone copy and will not overwrite an
-                existing <code>oddstate</code> folder. To update after pulling
-                changes, rebuild the CLI, move the old folder aside, and run the
-                installer again.
+                To update to a newer release, download the latest ZIP from
+                GitHub, move your existing <code>oddstate/</code> folder aside
+                and extract the new one so the script and corpus snapshot stay
+                in sync.
               </p>
               <p className={sys.prose}>
-                An empty search only means the installed snapshot has no match.
-                See the{" "}
+                You can also verify the ZIP checksum against{" "}
+                <code>SHA256SUMS</code> on the{" "}
+                <a href={releaseUrl} target="_blank" rel="noopener noreferrer">
+                  GitHub release page <ExternalShiftIcon />
+                </a>
+                . An empty search only covers the installed snapshot. See the{" "}
                 <a
                   href="https://agentskills.io/specification"
                   target="_blank"

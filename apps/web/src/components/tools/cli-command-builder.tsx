@@ -34,14 +34,14 @@ export function CliCommandBuilder({
   const [selectedCategory, setSelectedCategory] = useState(
     categories[0]?.id ?? "dates-and-times",
   );
-  const [searchQuery, setSearchQuery] = useState("TextDecoder split chunks");
+  const [searchQuery, setSearchQuery] = useState("unicode");
   const [jsonFlag, setJsonFlag] = useState(false);
   const [outputFileFlag, setOutputFileFlag] = useState(true);
 
   const selectedCase =
     sampleCases.find((item) => item.id === selectedCaseId) ?? sampleCases[0];
 
-  let builtCommand = "node packages/cli/dist/index.js ";
+  let builtCommand = jsonFlag ? "oddstate --json " : "oddstate ";
 
   switch (command) {
     case "categories": {
@@ -54,7 +54,9 @@ export function CliCommandBuilder({
     }
     case "search": {
       const cleaned = searchQuery.trim() || "date UTC";
-      builtCommand += `search "${cleaned.replace(/"/g, '\\"')}"`;
+      const escaped = cleaned.replace(/["\\$`]/g, "\\$&");
+      const endOfOptions = cleaned.startsWith("-") ? "-- " : "";
+      builtCommand += `search ${endOfOptions}"${escaped}"`;
       break;
     }
     case "show": {
@@ -76,10 +78,6 @@ export function CliCommandBuilder({
       }
       break;
     }
-  }
-
-  if (jsonFlag) {
-    builtCommand += " --json";
   }
 
   const commandNames: readonly CliCommandName[] = [
@@ -106,6 +104,7 @@ export function CliCommandBuilder({
               type="button"
               className={styles.builderTab}
               data-active={command === name}
+              aria-pressed={command === name}
               onClick={() => setCommand(name)}
             >
               {name}
@@ -161,6 +160,7 @@ export function CliCommandBuilder({
             type="button"
             className={styles.builderFlag}
             data-active={jsonFlag}
+            aria-pressed={jsonFlag}
             onClick={() => setJsonFlag((prev) => !prev)}
           >
             --json
@@ -171,6 +171,7 @@ export function CliCommandBuilder({
               type="button"
               className={styles.builderFlag}
               data-active={outputFileFlag}
+              aria-pressed={outputFileFlag}
               onClick={() => setOutputFileFlag((prev) => !prev)}
             >
               -o {selectedCase.fixtureFile}

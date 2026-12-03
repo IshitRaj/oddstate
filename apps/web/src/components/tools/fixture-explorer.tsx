@@ -73,6 +73,9 @@ export function FixtureExplorer({
   const [showWhitespace, setShowWhitespace] = useState(false);
   const [limit, setLimit] = useState(18);
   const gridRef = useRef<HTMLDivElement>(null);
+  const openerRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
 
   const trimmed = query.trim().toLowerCase();
   const filtered = fixtures.filter((item) => {
@@ -103,6 +106,7 @@ export function FixtureExplorer({
     ? filtered.findIndex((item) => `${item.caseId}/${item.id}` === activeKey)
     : -1;
   const activeFixture = activeIndex >= 0 ? filtered[activeIndex] : undefined;
+  const modalOpen = Boolean(activeFixture);
 
   // Arm and reveal dynamically rendered specimen cards as they scroll into view.
   useEffect(() => {
@@ -179,12 +183,50 @@ export function FixtureExplorer({
   }, [visible.length, formatFilter, inputsOnly, categoryFilter, trimmed]);
 
   useEffect(() => {
-    if (!activeFixture) {
+    if (!modalOpen) {
       return;
     }
 
+    const opener = openerRef.current;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    closeRef.current?.focus({ preventScroll: true });
+
+    function keepFocusInDialog(event: KeyboardEvent) {
+      if (event.key !== "Tab" || !dialogRef.current) {
+        return;
+      }
+
+      const dialog = dialogRef.current;
+      const controls = dialog.querySelectorAll<HTMLElement>(
+        "a[href], button:not([disabled])",
+      );
+      const first = controls.item(0);
+      const last = controls.item(controls.length - 1);
+      const active = document.activeElement;
+
+      if (
+        !dialog.contains(active) ||
+        (event.shiftKey ? active === first : active === last)
+      ) {
+        event.preventDefault();
+        (event.shiftKey ? last : first)?.focus();
+      }
+    }
+
+    window.addEventListener("keydown", keepFocusInDialog);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", keepFocusInDialog);
+      opener?.focus({ preventScroll: true });
+    };
+  }, [modalOpen]);
+
+  useEffect(() => {
+    if (!activeFixture) {
+      return;
+    }
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
@@ -214,12 +256,15 @@ export function FixtureExplorer({
     window.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [activeFixture, activeIndex, filtered]);
 
-  function openFixture(fixture: FixtureCatalogEntry) {
+  function openFixture(
+    fixture: FixtureCatalogEntry,
+    opener: HTMLButtonElement,
+  ) {
+    openerRef.current = opener;
     setActiveKey(`${fixture.caseId}/${fixture.id}`);
     setShowWhitespace(false);
   }
@@ -237,6 +282,7 @@ export function FixtureExplorer({
     isClient && activeFixture
       ? createPortal(
           <div
+            ref={dialogRef}
             className={styles.modalBackdrop}
             role="dialog"
             aria-modal="true"
@@ -278,6 +324,7 @@ export function FixtureExplorer({
                 </div>
 
                 <button
+                  ref={closeRef}
                   type="button"
                   className={styles.modalCloseBtn}
                   onClick={() => setActiveKey(null)}
@@ -332,7 +379,11 @@ export function FixtureExplorer({
                             ? "Copy hex"
                             : "Copy"
                         }
-                        ariaLabel={`Copy ${activeFixture.file}`}
+                        ariaLabel={
+                          activeFixture.format === "binary"
+                            ? `Copy hex for ${activeFixture.file}`
+                            : `Copy ${activeFixture.file}`
+                        }
                       />
                       <DownloadFixtureButton
                         filename={activeFixture.file}
@@ -422,6 +473,7 @@ export function FixtureExplorer({
               type="button"
               className={styles.formatTab}
               data-active={formatFilter === fmt}
+              aria-pressed={formatFilter === fmt}
               onClick={() => {
                 setFormatFilter(fmt);
                 setLimit(18);
@@ -491,7 +543,7 @@ export function FixtureExplorer({
                 data-format={fixture.format}
                 data-specimen-reveal=""
                 style={{ ["--card-col" as string]: index % 3 }}
-                onClick={() => openFixture(fixture)}
+                onClick={(event) => openFixture(fixture, event.currentTarget)}
               >
                 <span className={styles.specimenTop}>
                   <span className={styles.specimenFile}>{fixture.file}</span>

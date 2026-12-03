@@ -498,7 +498,7 @@
 
 .enteredTime {
   position: relative;
-  color: #9696a0;
+  color: var(--color-subtle);
 }
 
 .enteredTime::after {

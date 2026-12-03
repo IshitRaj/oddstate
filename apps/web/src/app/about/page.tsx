@@ -5,12 +5,12 @@ import sys from "@/components/editorial/editorial-system.module.css";
 import { ExternalShiftIcon, FaultStepIcon } from "@/components/oddstate-icons";
 import { PageShell } from "@/components/shared/page-shell";
 import { getCorpusVerificationSummary } from "@/lib/corpus";
-import { repositoryUrl } from "@/lib/routes";
+import { releaseUrl, releaseVersion, repositoryUrl } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: "About | Oddstate",
   description:
-    "Oddstate is an open-source reference of software edge cases, original specifications, and reusable test fixtures.",
+    "Oddstate is an open-source reference of software edge cases, original specifications and reusable test fixtures.",
 };
 
 export default function AboutPage() {
@@ -29,7 +29,7 @@ export default function AboutPage() {
           </h1>
           <p className={styles.intro}>
             An open-source reference of software edge cases, original
-            specifications, and reusable test fixtures.
+            specifications and reusable test fixtures.
           </p>
           <div className={styles.headerRule} aria-hidden="true" />
         </header>
@@ -37,12 +37,12 @@ export default function AboutPage() {
         <section className={styles.section} aria-label="Why Oddstate exists">
           <p className={styles.lead} data-reveal-item="">
             Most surprising bugs are not broken runtimes. They come from real
-            rules in dates, text encoding, parsers, databases, and web APIs that
+            rules in dates, text encoding, parsers, databases and web APIs that
             behave differently from everyday intuition.
           </p>
           <p className={styles.prose} data-reveal-item="">
             Each case starts with the smallest input that reproduces the
-            behaviour, cites the original specification, and includes a runnable
+            behaviour, cites the original specification and includes a runnable
             test alongside exact fixture files you can reuse in your own suite.
           </p>
           <p className={styles.summaryLine} data-reveal-item="">
@@ -65,19 +65,19 @@ export default function AboutPage() {
           <p className={styles.prose}>
             One folder (<code>corpus/cases/</code>) powers this website, the{" "}
             <Link href="/tools/core">core library</Link>, the{" "}
-            <Link href="/tools/cli">offline CLI</Link>, and the{" "}
+            <Link href="/tools/cli">offline CLI</Link> and the{" "}
             <Link href="/tools/agent-skill">agent skill</Link>. Nothing is
             maintained in two places.
           </p>
           <p className={styles.prose}>
             The site is statically exported with no database, accounts,
-            analytics, or remote code execution. Search and interactive demos
-            run locally in your browser.
+            analytics or remote code execution. Search and interactive demos run
+            locally in your browser.
           </p>
           <p className={styles.note}>
-            <code>@oddstate/core</code> and <code>oddstate</code> are currently
-            built from a local checkout. Public npm distribution is planned for
-            v0.1.0.
+            Oddstate <code>{releaseVersion}</code> is publicly released on npm
+            and GitHub. Source code and tests use the MIT licence, guides and
+            case notes use CC BY 4.0, and reusable fixtures use CC0 1.0.
           </p>
         </section>
 
@@ -90,6 +90,15 @@ export default function AboutPage() {
             <span>Contribute a case</span>
             <FaultStepIcon />
           </Link>
+          <a
+            className={sys.inlineAction}
+            href={releaseUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>{releaseVersion} release</span>
+            <ExternalShiftIcon />
+          </a>
           <a
             className={sys.inlineAction}
             href={repositoryUrl}

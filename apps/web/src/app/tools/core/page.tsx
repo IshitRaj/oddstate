@@ -6,15 +6,16 @@ import {
   SteppedDivider,
 } from "@/components/editorial/editorial-primitives";
 import sys from "@/components/editorial/editorial-system.module.css";
-import { FaultStepIcon } from "@/components/oddstate-icons";
+import { ExternalShiftIcon, FaultStepIcon } from "@/components/oddstate-icons";
 import { CodeBlock } from "@/components/shared/code-block";
 import { PageShell } from "@/components/shared/page-shell";
 import styles from "@/components/tools/tools.module.css";
+import { npmCoreUrl } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: "Core library | Oddstate",
   description:
-    "Import Oddstate cases, search results and exact fixture bytes straight into TypeScript or JavaScript.",
+    "Install @oddstate/core from npm to import edge cases, search results and exact fixture bytes in JavaScript or TypeScript.",
 };
 
 export default function CoreToolPage() {
@@ -28,9 +29,9 @@ export default function CoreToolPage() {
             @oddstate/<span className={sys.irisUnderline}>core</span>
           </h1>
           <p className={sys.lead}>
-            Import cases, search results, and exact fixture bytes straight into
-            TypeScript or JavaScript. Everything runs synchronously from an
-            in-memory snapshot.
+            Import cases, search results and exact fixture bytes in JavaScript
+            or TypeScript. Lookups run synchronously from a bundled snapshot and
+            work offline.
           </p>
         </header>
 
@@ -38,21 +39,49 @@ export default function CoreToolPage() {
 
         <div className={sys.articleFlow}>
           <section className={sys.editorialSection}>
+            <h2 className={sys.sectionTitle} data-reveal-item="">
+              Install
+            </h2>
+            <p className={sys.prose} data-reveal-item="">
+              Install <code>@oddstate/core</code> in any Node 24+ ES module
+              project. It ships TypeScript types and has zero runtime
+              dependencies.
+            </p>
+            <CodeBlock
+              code="npm install @oddstate/core"
+              label="shell"
+              accent="iris"
+              reveal
+            />
+            <p className={sys.quietNote} data-tone="iris" data-reveal-item="">
+              <a href={npmCoreUrl} target="_blank" rel="noopener noreferrer">
+                View @oddstate/core on npm <ExternalShiftIcon />
+              </a>
+            </p>
+          </section>
+
+          <section className={sys.editorialSection}>
+            <h2 className={sys.sectionTitle} data-reveal-item="">
+              Quick example
+            </h2>
+            <p className={sys.prose} data-reveal-item="">
+              Search for a topic, open a case and load its exact fixture input.
+              JSON and text fixtures return strings with original whitespace
+              intact; binary fixtures return a fresh <code>Uint8Array</code>.
+            </p>
             <CodeBlock
               code={`import { getCase, getFixture, searchCases } from "@oddstate/core";
 
 const results = searchCases("date UTC", { category: "dates-and-times" });
 const edgeCase = getCase("date-only-utc");
-const fixture = getFixture("date-only-utc", "date-inputs");`}
-              label="TypeScript"
+const fixture = getFixture("date-only-utc", "date-inputs");
+
+console.log(results.length, edgeCase?.title, fixture?.content);`}
+              label="TypeScript / ESM"
               accent="iris"
               tone="dark"
               reveal
             />
-            <p className={sys.quietNote} data-tone="iris" data-reveal-item="">
-              Built locally with <code>pnpm --filter @oddstate/core build</code>
-              . Public npm publishing is still pending maintainer review.
-            </p>
           </section>
 
           <section className={sys.editorialSection}>
@@ -60,16 +89,14 @@ const fixture = getFixture("date-only-utc", "date-inputs");`}
               API functions
             </h2>
             <p className={sys.prose} data-reveal-item="">
-              JSON and text fixtures return strings with their original
-              whitespace intact; binary fixtures return fresh{" "}
-              <code>Uint8Array</code> buffers. Results are cloned so mutating
-              one response never affects later calls.
+              IDs are exact and case-sensitive. Every call returns a fresh copy,
+              so modifying a result never affects later lookups.
             </p>
             <ul className={sys.itemGrid}>
               <li className={sys.itemEntry} data-reveal-item="">
                 <span className={sys.itemKey}>getCase(id)</span>
                 <p className={sys.itemDesc}>
-                  Metadata, verification evidence, and Markdown text, or{" "}
+                  Metadata, verification evidence and Markdown text, or{" "}
                   <code>undefined</code>.
                 </p>
               </li>
@@ -114,9 +141,9 @@ const fixture = getFixture("date-only-utc", "date-inputs");`}
               Browser search
             </h2>
             <p className={sys.prose} data-reveal-item="">
-              Use <code>@oddstate/core/search</code> when a client page only
-              needs search. It keeps full Markdown text, evidence records, and
-              binary fixtures out of the browser bundle.
+              Import <code>@oddstate/core/search</code> when a web UI only needs
+              search. It keeps full Markdown text, evidence records and binary
+              fixtures out of the browser bundle.
             </p>
             <CodeBlock
               code={`import { searchCases } from "@oddstate/core/search";
@@ -139,8 +166,8 @@ const matches = searchCases("TextDecoder split", {
               <p className={sys.prose}>
                 Search compares lowercase, NFC-normalised whole words while
                 keeping code points like <code>U+FFFD</code> together. Each word
-                scores 3 points in a case ID or title, 2 in the summary, and 1
-                in Markdown or fixture IDs. If nothing matches exactly, it drops
+                scores 3 points in a case ID or title, 2 in the summary and 1 in
+                Markdown or fixture IDs. If nothing matches exactly, it drops
                 common connecting words and folds simple plurals and spelling
                 variants like <code>normalisation</code> and{" "}
                 <code>normalization</code>.

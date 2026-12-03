@@ -1,5 +1,5 @@
 import { verifiedProofData } from "@/components/home/verified-proof-data";
-import { repositoryUrl } from "@/lib/routes";
+import { releaseUrl, releaseVersion, repositoryUrl } from "@/lib/routes";
 
 export interface FooterLink {
   label: string;
@@ -44,6 +44,11 @@ const groups: readonly FooterGroup[] = [
         href: repositoryUrl,
         external: true,
         icon: "github",
+      },
+      {
+        label: `${releaseVersion} release`,
+        href: releaseUrl,
+        external: true,
       },
       { label: "Contribute a case", href: "/contribute", external: false },
       {

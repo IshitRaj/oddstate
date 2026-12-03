@@ -12,7 +12,7 @@ import { repositoryUrl } from "@/lib/routes";
 export const metadata: Metadata = {
   title: "Contribute | Oddstate",
   description:
-    "Share a software edge case with a small input file, short notes, and a runnable test.",
+    "Share a software edge case with a small input file, short notes and a runnable test.",
 };
 
 export default function ContributePage() {
@@ -51,13 +51,24 @@ export default function ContributePage() {
             <li className={styles.beat} data-tone="glacier" data-reveal-item="">
               <h3 className={styles.beatHeading}>
                 <span className={styles.beatBar} aria-hidden="true" />
-                <span>Copy the template</span>
+                <span>Clone and copy the template</span>
               </h3>
               <p className={styles.beatText}>
-                Copy <code>corpus/templates/example-case</code> into one of the
+                Clone the repository on Node 24+, install dependencies, then
+                copy <code>corpus/templates/example-case</code> into one of the
                 topic folders below and give it a short name, like{" "}
                 <code>date-only-utc</code>.
               </p>
+              <div className={styles.codeWrap}>
+                <CodeBlock
+                  code={`git clone ${repositoryUrl}.git
+cd oddstate
+npm install --global pnpm@12.23.0
+pnpm install --frozen-lockfile`}
+                  label="shell"
+                  accent="glacier"
+                />
+              </div>
             </li>
 
             <li className={styles.beat} data-tone="iris" data-reveal-item="">
@@ -91,8 +102,8 @@ pnpm check`}
                 <span>Open a pull request</span>
               </h3>
               <p className={styles.beatText}>
-                Keep the example short, include the official docs link, and
-                check the{" "}
+                Keep the example short, include the official docs link and check
+                the{" "}
                 <Link href="/guides/content-standard">content standard</Link>{" "}
                 before opening your PR.
               </p>

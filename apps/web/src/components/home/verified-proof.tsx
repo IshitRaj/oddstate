@@ -144,7 +144,6 @@ export function VerifiedProof({ proof }: { proof: VerifiedProofData }) {
             <Link
               className={styles.verifyLink}
               href={proof.verificationDocsUrl}
-              aria-label="Read how Oddstate verifies cases"
             >
               <span>How we verify cases</span>
               <FaultStepIcon className={styles.verifyIcon} />
