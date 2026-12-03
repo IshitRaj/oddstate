@@ -10,6 +10,7 @@ import {
 } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
+import { pathToFileURL } from "node:url";
 
 import { getFixture } from "@oddstate/core";
 
@@ -121,7 +122,7 @@ test("existing paths and symlinks are protected from fixture exports", () => {
   symlinkSync(absentTarget, link, "junction");
   assert.match(
     run(["fixture", ...binaryFixture, "--output", link], 1).stderr,
-    /already exists|Could not create/,
+    /already exists/,
   );
   assert.ok(lstatSync(link).isSymbolicLink());
   assert.equal(existsSync(absentTarget), false);
@@ -175,7 +176,7 @@ test("failed exports return errors and do not create unrelated files or director
 });
 
 test("a failed write removes the incomplete export and leaves stdout empty", () => {
-  const preloader = join(directory, "fail-fixture-write.mjs");
+  const preloader = pathToFileURL(join(directory, "fail-fixture-write.mjs"));
   writeFileSync(
     preloader,
     `
@@ -197,7 +198,7 @@ test("a failed write removes the incomplete export and leaves stdout empty", () 
   const destination = join(directory, "interrupted.txt");
   const args = [
     "--import",
-    preloader,
+    preloader.href,
     executable,
     "fixture",
     ...textFixture,

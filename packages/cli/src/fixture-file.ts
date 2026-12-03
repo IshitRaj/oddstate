@@ -1,19 +1,29 @@
-import { closeSync, openSync, unlinkSync, writeFileSync } from "node:fs";
+import {
+  closeSync,
+  fstatSync,
+  lstatSync,
+  openSync,
+  unlinkSync,
+  writeFileSync,
+} from "node:fs";
 
 export function writeNewFile(path: string, content: string | Uint8Array) {
   const destination = JSON.stringify(path);
-  let file: number;
+  const alreadyExists = `Destination ${destination} already exists.`;
+  let file: number | undefined;
 
   try {
-    // Exclusive creation protects both existing files and symlinks during concurrent exports.
-    file = openSync(path, "wx");
+    // Windows may open a dangling junction even with exclusive creation.
+    if (!lstatSync(path, { throwIfNoEntry: false })) {
+      file = openSync(path, "wx");
+    }
   } catch (error) {
     if (!(error instanceof Error)) {
       throw error;
     }
 
     if ("code" in error && error.code === "EEXIST") {
-      throw new Error(`Destination ${destination} already exists.`, {
+      throw new Error(alreadyExists, {
         cause: error,
       });
     }
@@ -21,6 +31,20 @@ export function writeNewFile(path: string, content: string | Uint8Array) {
     throw new Error(`Could not create ${destination}. ${error.message}`, {
       cause: error,
     });
+  }
+
+  if (file === undefined) {
+    throw new Error(alreadyExists);
+  }
+
+  // A junction created between the path check and open must never be cleaned up as a partial export.
+  try {
+    if (!fstatSync(file).isFile()) {
+      throw new Error(alreadyExists);
+    }
+  } catch (error) {
+    closeSync(file);
+    throw error;
   }
 
   try {

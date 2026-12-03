@@ -3,6 +3,16 @@
 Use this skill to look up software edge cases and export fixtures from Oddstate.
 It requires Node.js 24 or newer and works offline after installation.
 
+## Install a release
+
+Download the skill ZIP and `SHA256SUMS` from the same [GitHub release](https://github.com/IshitRaj/oddstate/releases).
+Compare the ZIP’s SHA-256 digest with its entry in `SHA256SUMS`. Extract the
+`oddstate/` folder into your project’s `.agents/skills/` directory. For a
+user-wide Codex install, use `~/.agents/skills/`.
+
+To update the skill, move the old `oddstate/` folder aside and install the
+new folder. It contains the CLI and the corpus for that release.
+
 ## Install from source
 
 In a trusted Oddstate checkout, run `pnpm install --frozen-lockfile`. Then run
