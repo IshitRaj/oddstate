@@ -8,9 +8,11 @@ import { CategoryGlyph } from "@/components/home/domain-glyphs";
 import { ExternalShiftIcon, FaultStepIcon } from "@/components/oddstate-icons";
 import { MarkdownBlocks } from "@/components/shared/markdown-blocks";
 import { PageShell } from "@/components/shared/page-shell";
+import { BreadcrumbData } from "@/components/shared/structured-data";
 import { getAllCaseIds, getCasePageData } from "@/lib/corpus";
 import { parseCaseMarkdown } from "@/lib/markdown";
-import { isCategoryId } from "@/lib/routes";
+import { casePath, isCategoryId } from "@/lib/routes";
+import { pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return getAllCaseIds().map((id) => ({ id }));
@@ -28,10 +30,12 @@ export async function generateMetadata({
     return { title: "Case not found | Oddstate" };
   }
 
-  return {
-    title: `${data.edgeCase.title} | Oddstate`,
+  return pageMetadata(casePath(id), {
+    title: data.edgeCase.title,
     description: data.edgeCase.summary,
-  };
+    image: "cases",
+    article: true,
+  });
 }
 
 function formatReferenceKind(kind: string): string {
@@ -69,6 +73,13 @@ export default async function CasePage({
 
   return (
     <PageShell activeRoute="explore">
+      <BreadcrumbData
+        trail={[
+          { name: "Oddstate", path: "/" },
+          { name: data.categoryTitle, path: data.categoryHref },
+          { name: edgeCase.title, path: casePath(id) },
+        ]}
+      />
       <article className={styles.page}>
         <div className={styles.topBar}>
           <Link href={data.categoryHref} className={styles.backDomain}>

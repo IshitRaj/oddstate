@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { getCase } from "@oddstate/core";
 import {
@@ -16,11 +15,9 @@ import styles from "@/components/tools/tools.module.css";
 import { getOrderedCategories } from "@/lib/corpus";
 import { npmCliUrl } from "@/lib/routes";
 
-export const metadata: Metadata = {
-  title: "CLI | Oddstate",
-  description:
-    "Install the oddstate CLI from npm to search edge cases offline, check test runs and save exact fixture files.",
-};
+import { staticPageMetadata } from "@/lib/seo";
+
+export const metadata = staticPageMetadata("/tools/cli");
 
 const sampleCaseIds = [
   "utf8-split-sequence",

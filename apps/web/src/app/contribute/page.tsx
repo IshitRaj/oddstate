@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { CaseBlueprint } from "@/components/contribute/case-blueprint";
 import styles from "@/components/contribute/contribute-page.module.css";
@@ -9,11 +8,9 @@ import { PageShell } from "@/components/shared/page-shell";
 import { getOrderedCategories } from "@/lib/corpus";
 import { repositoryUrl } from "@/lib/routes";
 
-export const metadata: Metadata = {
-  title: "Contribute | Oddstate",
-  description:
-    "Share a software edge case with a small input file, short notes and a runnable test.",
-};
+import { staticPageMetadata } from "@/lib/seo";
+
+export const metadata = staticPageMetadata("/contribute");
 
 export default function ContributePage() {
   const categories = getOrderedCategories();

@@ -12,9 +12,11 @@ import styles from "@/components/guides/guides.module.css";
 import { FaultStepIcon } from "@/components/oddstate-icons";
 import { MarkdownBlocks } from "@/components/shared/markdown-blocks";
 import { PageShell } from "@/components/shared/page-shell";
+import { BreadcrumbData } from "@/components/shared/structured-data";
 import { getGuide, listGuides, resolveGuideCaseHref } from "@/lib/guides";
 import type { InlineSegment } from "@/lib/guides";
 import { guidePath } from "@/lib/routes";
+import { pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return listGuides().map((guide) => ({ slug: guide.slug }));
@@ -32,10 +34,12 @@ export async function generateMetadata({
     return { title: "Guide not found | Oddstate" };
   }
 
-  return {
-    title: `${guide.title} | Oddstate`,
+  return pageMetadata(guidePath(slug), {
+    title: guide.title,
     description: guide.summary,
-  };
+    image: "guides",
+    article: true,
+  });
 }
 
 function renderSegments(segments: readonly InlineSegment[]) {
@@ -92,6 +96,13 @@ export default async function GuideDetailPage({
 
   return (
     <PageShell activeRoute="guides">
+      <BreadcrumbData
+        trail={[
+          { name: "Oddstate", path: "/" },
+          { name: "Guides", path: "/guides" },
+          { name: guide.title, path: guidePath(slug) },
+        ]}
+      />
       <article className={sys.pageNarrow}>
         <BackLink href="/guides" label="Guides" />
 

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import {
   BackLink,
@@ -17,11 +16,9 @@ import {
   releaseVersion,
 } from "@/lib/routes";
 
-export const metadata: Metadata = {
-  title: "Agent skill | Oddstate",
-  description:
-    "Download the Oddstate v0.1.0 skill ZIP so Codex and other coding agents can look up edge cases and save fixtures offline.",
-};
+import { staticPageMetadata } from "@/lib/seo";
+
+export const metadata = staticPageMetadata("/tools/agent-skill");
 
 export default function AgentSkillToolPage() {
   return (

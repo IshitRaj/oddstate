@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ProgressiveDisclosure } from "@/components/editorial/editorial-primitives";
 import sys from "@/components/editorial/editorial-system.module.css";
@@ -11,11 +10,9 @@ import { RegistrationCorners } from "@/components/shared/registration-corners";
 import styles from "@/components/verification/verification-page.module.css";
 import { getCorpusVerificationSummary } from "@/lib/corpus";
 
-export const metadata: Metadata = {
-  title: "Verification | Oddstate",
-  description:
-    "How Oddstate checks every case with a real test before any package or site build succeeds.",
-};
+import { staticPageMetadata } from "@/lib/seo";
+
+export const metadata = staticPageMetadata("/verification");
 
 export default function VerificationPage() {
   const summary = getCorpusVerificationSummary();

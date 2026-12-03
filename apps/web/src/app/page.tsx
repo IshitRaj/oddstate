@@ -15,10 +15,17 @@ import { VerifiedProof } from "@/components/home/verified-proof";
 import { verifiedProofData } from "@/components/home/verified-proof-data";
 import { Navigation } from "@/components/navigation/navigation";
 import { ScrollRevealObserver } from "@/components/scroll-reveal-observer";
+import { StructuredData } from "@/components/shared/structured-data";
+import { siteAddress, staticPageMetadata } from "@/lib/seo";
+
+export const metadata = staticPageMetadata("/");
 
 export default function HomePage() {
   return (
     <>
+      <StructuredData
+        data={{ "@type": "WebSite", name: "Oddstate", url: siteAddress("/") }}
+      />
       <Navigation />
       <main id="main-content" tabIndex={-1}>
         <Hero specimen={heroFaultSpecimen} />

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import sys from "@/components/editorial/editorial-system.module.css";
 import { ExternalShiftIcon } from "@/components/oddstate-icons";
 import { PageShell } from "@/components/shared/page-shell";
@@ -17,11 +16,9 @@ import {
   releaseVersion,
 } from "@/lib/routes";
 
-export const metadata: Metadata = {
-  title: "Tools | Oddstate",
-  description:
-    "Use Oddstate in your tests, terminal, TypeScript code or coding agent.",
-};
+import { staticPageMetadata } from "@/lib/seo";
+
+export const metadata = staticPageMetadata("/tools");
 
 export default function ToolsPage() {
   const summary = getCorpusVerificationSummary();

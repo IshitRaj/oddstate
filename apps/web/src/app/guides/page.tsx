@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import styles from "@/components/guides/guides-index.module.css";
 import { FaultStepIcon } from "@/components/oddstate-icons";
@@ -6,11 +5,9 @@ import { PageShell } from "@/components/shared/page-shell";
 import { listGuides } from "@/lib/guides";
 import { guidePath } from "@/lib/routes";
 
-export const metadata: Metadata = {
-  title: "Guides | Oddstate",
-  description:
-    "Short reads connecting related software edge cases with practical testing habits.",
-};
+import { staticPageMetadata } from "@/lib/seo";
+
+export const metadata = staticPageMetadata("/guides");
 
 export default function GuidesIndexPage() {
   const guides = listGuides();

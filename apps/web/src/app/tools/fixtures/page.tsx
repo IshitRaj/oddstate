@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import {
   BackLink,
   NumeralStamp,
@@ -9,11 +8,9 @@ import { PageShell } from "@/components/shared/page-shell";
 import { FixtureExplorer } from "@/components/tools/fixture-explorer";
 import { getAllFixtureEntries, getOrderedCategories } from "@/lib/corpus";
 
-export const metadata: Metadata = {
-  title: "Fixtures | Oddstate",
-  description:
-    "Inspect and download every JSON, text and binary fixture file from Oddstate.",
-};
+import { staticPageMetadata } from "@/lib/seo";
+
+export const metadata = staticPageMetadata("/tools/fixtures");
 
 export default function FixturesToolPage() {
   const fixtures = getAllFixtureEntries();

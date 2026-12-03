@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import {
   BackLink,
@@ -12,11 +11,9 @@ import { PageShell } from "@/components/shared/page-shell";
 import styles from "@/components/tools/tools.module.css";
 import { npmCoreUrl } from "@/lib/routes";
 
-export const metadata: Metadata = {
-  title: "Core library | Oddstate",
-  description:
-    "Install @oddstate/core from npm to import edge cases, search results and exact fixture bytes in JavaScript or TypeScript.",
-};
+import { staticPageMetadata } from "@/lib/seo";
+
+export const metadata = staticPageMetadata("/tools/core");
 
 export default function CoreToolPage() {
   return (

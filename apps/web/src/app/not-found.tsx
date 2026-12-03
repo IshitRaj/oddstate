@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Page not found | Oddstate",
   description:
     "This path does not match any case, category or guide in Oddstate.",
+  robots: { index: false },
 };
 
 export default function NotFoundPage() {

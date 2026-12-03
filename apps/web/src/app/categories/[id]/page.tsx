@@ -9,8 +9,10 @@ import {
 import { CategoryGlyph } from "@/components/home/domain-glyphs";
 import { FaultStepIcon } from "@/components/oddstate-icons";
 import { PageShell } from "@/components/shared/page-shell";
+import { BreadcrumbData } from "@/components/shared/structured-data";
 import { getCategoryOverview, getOrderedCategories } from "@/lib/corpus";
-import { casePath } from "@/lib/routes";
+import { casePath, categoryPath } from "@/lib/routes";
+import { pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return getOrderedCategories().map((category) => ({ id: category.id }));
@@ -28,10 +30,11 @@ export async function generateMetadata({
     return { title: "Category not found | Oddstate" };
   }
 
-  return {
-    title: `${category.title} | Oddstate`,
+  return pageMetadata(categoryPath(id), {
+    title: `${category.title} edge cases`,
     description: `${category.description} Browse ${category.caseCount} verified cases with runnable reproducers and fixtures.`,
-  };
+    image: "cases",
+  });
 }
 
 export default async function CategoryPage({
@@ -56,6 +59,13 @@ export default async function CategoryPage({
 
   return (
     <PageShell activeRoute="explore">
+      <BreadcrumbData
+        trail={[
+          { name: "Oddstate", path: "/" },
+          { name: "Explore", path: "/explore" },
+          { name: category.title, path: categoryPath(id) },
+        ]}
+      />
       <div className={styles.page}>
         <BackLink href="/explore" label="Explore" />
 

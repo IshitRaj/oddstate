@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 
+import { siteUrl } from "@/lib/seo";
 import "@/styles/globals.css";
 
 const geist = localFont({
@@ -19,9 +20,8 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Oddstate",
-  description:
-    "Explore software edge cases through interactive examples and reusable test fixtures.",
+  metadataBase: new URL(siteUrl),
+  applicationName: "Oddstate",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

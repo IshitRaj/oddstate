@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import styles from "@/components/about/about-page.module.css";
 import sys from "@/components/editorial/editorial-system.module.css";
@@ -7,11 +6,9 @@ import { PageShell } from "@/components/shared/page-shell";
 import { getCorpusVerificationSummary } from "@/lib/corpus";
 import { releaseUrl, releaseVersion, repositoryUrl } from "@/lib/routes";
 
-export const metadata: Metadata = {
-  title: "About | Oddstate",
-  description:
-    "Oddstate is an open-source reference of software edge cases, original specifications and reusable test fixtures.",
-};
+import { staticPageMetadata } from "@/lib/seo";
+
+export const metadata = staticPageMetadata("/about");
 
 export default function AboutPage() {
   const summary = getCorpusVerificationSummary();
