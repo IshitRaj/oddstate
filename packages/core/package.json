@@ -39,7 +39,7 @@
   "scripts": {
     "build": "node ../../scripts/corpus/generate-core-data.mts && tsc",
     "declarations": "tsc --emitDeclarationOnly",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "pnpm run declarations",
     "test": "pnpm run build && pnpm test:built",
     "test:built": "tsc --project test/tsconfig.json && node --test test/*.test.mts",
     "prepack": "node ../../scripts/release/require-preparation.mts",

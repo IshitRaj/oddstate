@@ -1,3 +1,10 @@
+# Match the formatter on every checkout, including Windows.
+* text=auto eol=lf
+
 # Preserve authored bytes in category cases and case templates.
 corpus/**/fixtures/** -text
 corpus/**/fixtures/**/*.bin binary
+
+# Preserve the upstream license texts as distributed.
+apps/web/src/fonts/OFL-*.txt -text
+licenses/*.txt -text

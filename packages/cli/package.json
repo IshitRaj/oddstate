@@ -29,7 +29,7 @@
   },
   "scripts": {
     "build": "tsc && node -e \"require('node:fs').chmodSync('dist/index.js', 0o755)\"",
-    "typecheck": "pnpm --filter @oddstate/core declarations && tsc --noEmit",
+    "typecheck": "tsc --noEmit",
     "test": "pnpm --filter oddstate... build && pnpm test:built",
     "test:built": "tsc --project test/tsconfig.json && node --test test/*.test.mts",
     "prepack": "node ../../scripts/release/require-preparation.mts",
