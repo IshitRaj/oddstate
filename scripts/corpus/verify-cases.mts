@@ -1,15 +1,13 @@
 import { spawnSync } from "node:child_process";
 import { run } from "node:test";
-import { fileURLToPath } from "node:url";
 
 import type { Verification } from "@oddstate/schema";
 
 import type { VerifiableCase } from "./load-corpus.mts";
 import { readTestOutcome } from "./verification-reporter.mts";
 
-const reporter = fileURLToPath(
-  new URL("./verification-reporter.mts", import.meta.url),
-);
+// Node imports the reporter as an ESM module, including on Windows.
+const reporter = new URL("./verification-reporter.mts", import.meta.url).href;
 const testTimeoutMs = 10_000;
 
 /** Fresh evidence from a successful run with the current verifier. */
