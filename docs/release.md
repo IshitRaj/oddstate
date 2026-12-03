@@ -1,5 +1,7 @@
 # Oddstate releases
 
+Browse the cases and guides on the [Oddstate website](https://oddstate.dev).
+
 ## v0.1.0 (3 December 2026)
 
 The first public release includes 80 verified cases across seven categories and

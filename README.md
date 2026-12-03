@@ -7,6 +7,8 @@ run its test, and reuse the original input in your own regression suite.
 Each case explains what happens and why. It includes a reproducer, recorded
 verification evidence, and any fixtures that help demonstrate the behavior.
 
+Browse cases, read guides, and download fixtures at [oddstate.dev](https://oddstate.dev).
+
 ## Use Oddstate
 
 - **From the terminal** for a quick lookup or to save a fixture. Install
