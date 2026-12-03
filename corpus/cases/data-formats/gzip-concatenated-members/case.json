@@ -1,0 +1,54 @@
+{
+  "id": "gzip-concatenated-members",
+  "title": "A gzip file can contain more than one compressed member",
+  "summary": "Concatenated gzip members form a valid gzip file. A decompressor that stops at the first member can silently omit later log batches.",
+  "category": "data-formats",
+  "references": [
+    {
+      "kind": "specification",
+      "title": "RFC 1952: gzip file and member layout",
+      "url": "https://www.rfc-editor.org/rfc/rfc1952.html#section-2.2"
+    },
+    {
+      "kind": "documentation",
+      "title": "Node.js: zlib.Gunzip and concatenated members",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/zlib.html#class-zlibgunzip"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24
+  },
+  "fixtures": [
+    {
+      "id": "first-member",
+      "file": "first-member.bin",
+      "format": "binary",
+      "role": "input",
+      "description": "A valid single gzip member containing the first line of a synthetic log. The decompressed line ends with LF."
+    },
+    {
+      "id": "combined-members",
+      "file": "combined-members.bin",
+      "format": "binary",
+      "role": "input",
+      "description": "A complete gzip file made by appending an independently compressed second log line to first-member.bin. Pass the full byte sequence to a gzip decoder."
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "format": "json",
+      "role": "expected",
+      "description": "The exact text of both decompressed members, including trailing line feeds."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "ba6c0f5f07e3606aba1640debeb7c8185c47cce509d1a5fdf2b7a1b803f42ddf"
+    }
+  }
+}

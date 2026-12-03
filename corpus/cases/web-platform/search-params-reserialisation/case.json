@@ -1,0 +1,48 @@
+{
+  "id": "search-params-reserialisation",
+  "category": "web-platform",
+  "title": "URLSearchParams.sort() can reserialise %20 as +",
+  "summary": "Sorting a URL’s searchParams can change its query string even when the decoded entries stay the same.",
+  "relatedCases": ["form-query-repeated-keys"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "WHATWG URL Standard: URLSearchParams and its encoding rules",
+      "url": "https://url.spec.whatwg.org/#urlsearchparams"
+    },
+    {
+      "kind": "specification",
+      "title": "WHATWG URL Standard: URLSearchParams.sort()",
+      "url": "https://url.spec.whatwg.org/#dom-urlsearchparams-sort"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24
+  },
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "2f76d0bedf8e7162a055a82a6532aa9119e0ed0f4da02e7c7842f2c46d19887a"
+    }
+  },
+  "fixtures": [
+    {
+      "id": "encoded-url",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "One URL containing a percent-encoded space in a single search parameter."
+    },
+    {
+      "id": "query-serialisation-results",
+      "file": "expected.json",
+      "format": "json",
+      "role": "expected",
+      "description": "The original query, the reserialised URL and the unchanged decoded entry."
+    }
+  ]
+}

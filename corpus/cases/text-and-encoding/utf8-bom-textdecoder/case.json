@@ -1,0 +1,60 @@
+{
+  "id": "utf8-bom-textdecoder",
+  "category": "text-and-encoding",
+  "title": "TextDecoder strips a leading UTF-8 BOM by default",
+  "summary": "Setting ignoreBOM to true retains U+FEFF in decoded text, which can cause JSON.parse() to reject the result.",
+  "relatedCases": ["utf8-split-sequence"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "WHATWG Encoding Standard: TextDecoder common algorithms",
+      "url": "https://encoding.spec.whatwg.org/#interface-textdecoder"
+    },
+    {
+      "kind": "specification",
+      "title": "RFC 8259 §8.1: JSON encoding and the byte order mark",
+      "url": "https://www.rfc-editor.org/rfc/rfc8259.html#section-8.1"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMAScript 2026: JSON.parse",
+      "url": "https://tc39.es/ecma262/2026/multipage/structured-data.html#sec-json.parse"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24
+  },
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "b8e9e56d71fcdef94faf4b24d633105468b5473f9066657ce97f1f5616c6403c"
+    }
+  },
+  "fixtures": [
+    {
+      "id": "json-with-bom",
+      "file": "with-bom.bin",
+      "format": "binary",
+      "role": "input",
+      "description": "UTF-8 BOM bytes EF BB BF followed by a JSON object, with no final newline."
+    },
+    {
+      "id": "json-without-bom",
+      "file": "without-bom.bin",
+      "format": "binary",
+      "role": "input",
+      "description": "The same JSON bytes without the leading BOM."
+    },
+    {
+      "id": "decoded-object",
+      "file": "expected.json",
+      "format": "json",
+      "role": "expected",
+      "description": "The JSON content after decoding without a leading BOM."
+    }
+  ]
+}

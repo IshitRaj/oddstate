@@ -1,0 +1,13 @@
+{
+  "whileSiblingActive": [],
+  "siblingRead": {
+    "value": "record:42",
+    "done": false
+  },
+  "sourceCancellations": [
+    [
+      "preview closed",
+      "archive stopped"
+    ]
+  ]
+}

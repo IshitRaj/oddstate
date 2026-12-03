@@ -1,0 +1,47 @@
+{
+  "id": "events-once-same-tick",
+  "title": "Sequential events.once() awaits can miss the second event",
+  "summary": "A synchronous batch can emit the second event before the first await resumes. Register both event promises before yielding.",
+  "category": "runtime-and-concurrency",
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "Node.js: Caveats when awaiting multiple events",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/events.html#caveats-when-awaiting-multiple-events"
+    },
+    {
+      "kind": "documentation",
+      "title": "Node.js: Synchronous EventEmitter dispatch",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/events.html#asynchronous-vs-synchronous"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "Two named notifications and payloads for consecutive emits in one nextTick callback."
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "format": "json",
+      "role": "expected",
+      "description": "The payload arrays resolved by early listeners and the abort error used to end the late wait."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "772543aee9819e566462f0414cc119cc5e5f29f8f6df00c4d2769455d27bfaf3"
+    }
+  }
+}

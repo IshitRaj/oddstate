@@ -1,0 +1,60 @@
+{
+  "id": "raw-deflate-versus-zlib-wrapper",
+  "category": "data-formats",
+  "title": "Raw DEFLATE and zlib-wrapped DEFLATE need different decoders",
+  "summary": "inflateRawSync() reads raw DEFLATE blocks. inflateSync() expects the zlib header and checksum around those blocks.",
+  "relatedCases": ["gzip-concatenated-members"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "RFC 1950: zlib format",
+      "url": "https://www.rfc-editor.org/rfc/rfc1950.html#section-2.2"
+    },
+    {
+      "kind": "specification",
+      "title": "RFC 1951: DEFLATE block format",
+      "url": "https://www.rfc-editor.org/rfc/rfc1951.html#section-3"
+    },
+    {
+      "kind": "documentation",
+      "title": "Node.js zlib inflate and inflateRaw",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/zlib.html#convenience-methods"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24
+  },
+  "fixtures": [
+    {
+      "id": "raw-deflate",
+      "file": "raw.bin",
+      "description": "Raw DEFLATE blocks for the sample reading. Supply the full bytes to a raw decoder.",
+      "format": "binary",
+      "role": "input"
+    },
+    {
+      "id": "zlib-wrapped",
+      "file": "zlib.bin",
+      "description": "The same blocks wrapped in zlib framing with its header and Adler-32 trailer.",
+      "format": "binary",
+      "role": "input"
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "description": "The exact decoded text, including its line feed.",
+      "format": "json",
+      "role": "expected"
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "4f8db068868cacee26ce462a8675e84ce4e7543c2bdf20b0f94393b452dc4a2f"
+    }
+  }
+}

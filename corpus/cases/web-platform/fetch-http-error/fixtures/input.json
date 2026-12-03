@@ -1,0 +1,9 @@
+{
+  "origin": "https://catalogue.example",
+  "path": "/products/missing",
+  "notFound": {
+    "status": 404,
+    "body": "Product not found"
+  },
+  "networkError": "Connection interrupted"
+}

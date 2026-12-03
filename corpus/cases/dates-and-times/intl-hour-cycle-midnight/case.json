@@ -1,0 +1,43 @@
+{
+  "id": "intl-hour-cycle-midnight",
+  "category": "dates-and-times",
+  "title": "Intl.DateTimeFormat can display 00:30 as 24:30",
+  "summary": "The h24 hour cycle labels the zero hour as 24. h23 formats the same instant with hour 00.",
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMA-402: FormatDateTimePattern hour field",
+      "url": "https://tc39.es/ecma402/#sec-formatdatetimepattern"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Uses en-GB with explicit UTC, hour cycles and Latin numerals. Observed with ICU 79.1 and CLDR 49.0."
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "description": "A half hour after midnight and a midday control, both in UTC.",
+      "format": "json",
+      "role": "input"
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "description": "Hour and minute field values for each cycle, independent of punctuation.",
+      "format": "json",
+      "role": "expected"
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "dd85bc767b85ef2829cbfbfe15d1a9e658903744a45f802d857bda03a6a1031f"
+    }
+  }
+}

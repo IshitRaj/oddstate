@@ -1,0 +1,60 @@
+{
+  "id": "pcap-header-byte-order",
+  "title": "A classic PCAP header can use either byte order",
+  "summary": "Classic PCAP’s opening bytes indicate how to read multibyte header fields. DataView’s default order misreads fields from a little-endian capture.",
+  "category": "data-formats",
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "libpcap: pcap-savefile file header",
+      "url": "https://github.com/the-tcpdump-group/libpcap/blob/master/pcap-savefile.manfile.in"
+    },
+    {
+      "kind": "documentation",
+      "title": "IETF PCAP Capture File Format Internet-Draft: File header",
+      "url": "https://datatracker.ietf.org/doc/html/draft-ietf-opsawg-pcap-09#section-4"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMAScript: DataView.prototype.getUint32()",
+      "url": "https://tc39.es/ecma262/2026/multipage/structured-data.html#sec-dataview.prototype.getuint32"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Covers the two microsecond-resolution classic PCAP magic values. The fixtures contain no packets."
+  },
+  "fixtures": [
+    {
+      "id": "big-endian",
+      "file": "big-endian.bin",
+      "format": "binary",
+      "role": "input",
+      "description": "Complete empty classic PCAP file with a big-endian, microsecond-resolution header, Ethernet link type and snapshot length 65535."
+    },
+    {
+      "id": "little-endian",
+      "file": "little-endian.bin",
+      "format": "binary",
+      "role": "input",
+      "description": "Complete empty classic PCAP file with the same header values in little-endian byte order."
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "format": "json",
+      "role": "expected",
+      "description": "The two magic byte patterns interpreted as big-endian, the common decoded header and the misread snapshot length."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "549cfb30c79b08998a42703bb7f95aa30ed02e20c382a38724f4613c12ba378b"
+    }
+  }
+}

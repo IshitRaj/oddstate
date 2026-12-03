@@ -1,0 +1,20 @@
+{
+  "original": {
+    "view": {
+      "density": "compact",
+      "theme": "light"
+    },
+    "channels": [
+      "email",
+      "sms"
+    ]
+  },
+  "patch": {
+    "view": {
+      "theme": "dark"
+    },
+    "channels": [
+      "push"
+    ]
+  }
+}

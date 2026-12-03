@@ -1,0 +1,6 @@
+{
+  "defaultName": "blob",
+  "explicitName": "daily.csv",
+  "defaultDisposition": "Content-Disposition: form-data; name=\"attachment\"; filename=\"blob\"",
+  "explicitDisposition": "Content-Disposition: form-data; name=\"attachment\"; filename=\"daily.csv\""
+}

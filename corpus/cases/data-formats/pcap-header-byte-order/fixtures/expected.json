@@ -1,0 +1,11 @@
+{
+  "bigEndianMagic": 2712847316,
+  "littleEndianMagicReadAsBigEndian": 3569595041,
+  "header": {
+    "major": 2,
+    "minor": 4,
+    "snapshotLength": 65535,
+    "linkType": 1
+  },
+  "wrongSnapshotLength": 4294901760
+}

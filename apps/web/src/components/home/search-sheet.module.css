@@ -1,0 +1,205 @@
+/* Always-mounted GPU-composited overlay so open and close run immediately with zero mount stutter. */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: min(14vh, 112px) 16px 24px;
+  background: rgba(28, 28, 28, 0.16);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 170ms cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0s linear 170ms;
+}
+
+.overlay[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity 200ms var(--ease-out),
+    visibility 0s linear 0s;
+}
+
+.panel {
+  width: min(620px, 100%);
+  border: 1px solid #d5d5df;
+  border-radius: 6px;
+  background: var(--color-background);
+  color: var(--color-text);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translate3d(0, -10px, 0) scale(0.985);
+  will-change: transform, opacity;
+  transition:
+    transform 160ms cubic-bezier(0.4, 0, 1, 1),
+    opacity 150ms cubic-bezier(0.4, 0, 1, 1);
+}
+
+.overlay[data-open="true"] .panel {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    transform 230ms var(--ease-out),
+    opacity 180ms var(--ease-out);
+}
+
+.searchBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 8px 6px 18px;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.searchIcon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--color-iris);
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 15.5px;
+  letter-spacing: -0.01em;
+}
+
+.input::placeholder {
+  color: var(--color-subtle);
+}
+
+.input:focus {
+  outline: none;
+}
+
+.closeButton {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-muted);
+  transition:
+    color 180ms var(--ease-out),
+    transform 240ms var(--ease-out);
+}
+
+.closeButton:hover {
+  color: var(--color-iris);
+  transform: rotate(90deg);
+}
+
+.results {
+  max-height: min(52vh, 360px);
+  overflow-y: auto;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+}
+
+.resultLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 18px;
+  text-decoration: none;
+  transition: background 150ms var(--ease-out);
+}
+
+.resultLink:hover {
+  background: #f5f5fa;
+}
+
+.resultText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.resultTitle {
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--color-text);
+}
+
+.resultId {
+  font-size: 12px;
+  color: var(--color-subtle);
+}
+
+.resultIcon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: var(--color-subtle);
+  transition:
+    color 160ms var(--ease-out),
+    transform 220ms var(--ease-out);
+}
+
+.resultLink:hover .resultIcon {
+  color: var(--color-iris);
+  transform: translate(2px, -2px);
+}
+
+.empty {
+  margin: 0;
+  padding: 24px 18px;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.footer {
+  border-top: 1px solid var(--color-line);
+  padding: 4px 18px;
+}
+
+.repoSearchLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-muted);
+  transition: color 180ms var(--ease-out);
+}
+
+.repoSearchLink:hover {
+  color: var(--color-iris);
+}
+
+.repoSearchLink svg {
+  width: 14px;
+  height: 14px;
+}
+
+@media (max-width: 859px) {
+  .overlay {
+    padding-top: 20px;
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "json-duplicate-keys",
+  "category": "data-formats",
+  "title": "JSON.parse() keeps the last value for duplicate keys",
+  "summary": "When a JSON object repeats a property name, JavaScript overwrites the earlier value during parsing.",
+  "relatedCases": ["json-integer-precision"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript 2026: JSON.parse",
+      "url": "https://tc39.es/ecma262/2026/multipage/structured-data.html#sec-json.parse"
+    },
+    {
+      "kind": "specification",
+      "title": "RFC 8259 §4: JSON objects and duplicate names",
+      "url": "https://www.rfc-editor.org/rfc/rfc8259.html#section-4"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Other JSON parsers may reject duplicates or report them differently."
+  },
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "5cca9331fcc55abd4c16e6584a3beef13258120624829cea5811230dac1f213c"
+    }
+  },
+  "fixtures": [
+    {
+      "id": "repeated-property",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "Raw JSON containing two quantity properties in encounter order."
+    },
+    {
+      "id": "parsed-object",
+      "file": "expected.json",
+      "format": "json",
+      "role": "expected",
+      "description": "The order line after JavaScript retained the final quantity."
+    }
+  ]
+}

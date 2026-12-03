@@ -1,0 +1,812 @@
+.hero {
+  background: var(--color-background);
+}
+
+.heroCanvas {
+  position: relative;
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: clamp(40px, 6vh, 68px) var(--layout-gutter) clamp(48px, 8vh, 88px);
+  min-height: clamp(560px, calc(100svh - 88px), 780px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(32px, 4.8vh, 48px);
+}
+
+/* Offset architectural framing brackets and outer vernier scale: visible craft without competing. */
+.registrationField {
+  position: absolute;
+  inset: clamp(18px, 3vh, 32px) calc(var(--layout-gutter) - 22px)
+    clamp(20px, 3.6vh, 38px);
+  pointer-events: none;
+  animation: ground-reveal 860ms 300ms var(--ease-out) both;
+}
+
+.offsetBracket {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+}
+
+.bracketTopLeft {
+  top: 0;
+  left: 0;
+}
+
+.bracketBottomRight {
+  bottom: 0;
+  right: 0;
+}
+
+.headlineStage {
+  position: relative;
+}
+
+/* Stepped architectural datum hairline linking the headline and lower composition. */
+.datumRule {
+  display: block;
+  width: 100%;
+  height: 18px;
+  pointer-events: none;
+  transform-origin: left center;
+  animation: datum-draw 820ms 260ms var(--ease-out) both;
+}
+
+.datumAccent {
+  transition: opacity 280ms var(--ease-out);
+  opacity: 0.25;
+}
+
+.hero:has(.sculpture[data-in-gap="true"]) .datumAccent {
+  opacity: 1;
+}
+
+/* Tightly poised headline inside generous Pure White margins. */
+.title {
+  position: relative;
+  margin: 0;
+  font-size: clamp(44px, 5.5vw, 76px);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  color: var(--color-text);
+}
+
+.mobileBreak {
+  display: none;
+}
+
+.desktopSpace {
+  display: inline;
+}
+
+.titleRow {
+  display: block;
+}
+
+.titleRowLead {
+  text-align: left;
+}
+
+.titleRowReturn {
+  text-align: right;
+  margin-top: 0.04em;
+  padding-right: 0.06em;
+}
+
+.phraseMask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-top: 0.04em;
+  margin-top: -0.04em;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+
+.phraseMaskEnd {
+  padding-right: 0.1em;
+  margin-right: -0.1em;
+}
+
+.phraseRise {
+  display: inline-block;
+  animation: line-rise 780ms var(--ease-out) both;
+}
+
+/* Desktop rises in two staggered rows: Row 1 ("There's more to code"), Row 2 ("than what you expect."). */
+.riseLead,
+.riseMiddle {
+  animation-delay: 0ms;
+}
+
+.riseConnector,
+.riseEnd {
+  animation-delay: 105ms;
+}
+
+.titleConnector,
+.titleWhisper {
+  font-weight: 340;
+  letter-spacing: -0.032em;
+  color: #3c3c44;
+}
+
+/* The word "expect" physically shears across its lower midline in live sync with the time fault. */
+.faultWord {
+  position: relative;
+  display: inline-block;
+  font-weight: 530;
+  letter-spacing: -0.04em;
+}
+
+.faultWordBase {
+  color: transparent;
+}
+
+.faultWordBase::selection {
+  background: var(--color-glacier);
+  color: var(--color-text);
+}
+
+.faultWordTop,
+.faultWordBottom {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  color: var(--color-text);
+}
+
+.faultWordTop {
+  clip-path: inset(-12% -12% 43% -12%);
+}
+
+.faultWordBottom {
+  clip-path: inset(57% -12% -12% -12%);
+  transform: translate(0, 0);
+  transition: transform 360ms var(--ease-out);
+}
+
+.hero:has(.sculpture[data-in-gap="true"]) .faultWordBottom {
+  transform: translate(0.052em, 0.014em);
+}
+
+.hero:has(.sculpture[data-interacted="false"][data-in-gap="true"])
+  .faultWordBottom {
+  animation: word-shear 600ms 520ms var(--ease-out) both;
+}
+
+.hero:has(.sculpture) .faultWord:hover .faultWordBottom,
+.faultWord:hover .faultWordBottom {
+  transform: translate(0.08em, 0.018em);
+}
+
+.titlePeriod {
+  display: inline-block;
+  margin-left: 0.03em;
+  color: var(--color-iris);
+  transition: transform 360ms var(--ease-out);
+}
+
+.hero:has(.sculpture[data-in-gap="true"]) .titlePeriod {
+  transform: translateX(0.03em);
+}
+
+/* Balanced lower counterweight: direct actions left, sculptural 18-slat fault array right. */
+.lowerRow {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) minmax(0, 440px);
+  justify-content: space-between;
+  align-items: end;
+  gap: 40px;
+}
+
+.editorialFoot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  padding-bottom: 4px;
+}
+
+.description {
+  margin: 0;
+  max-width: 30ch;
+  font-size: 16px;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  color: var(--color-muted);
+  text-wrap: balance;
+  animation: prose-unmask 660ms 260ms var(--ease-out) both;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: cta-settle 600ms 380ms var(--ease-out) both;
+}
+
+.primaryAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 46px;
+  padding: 0 22px;
+  border-radius: 4px;
+  background: var(--color-text);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition:
+    background 220ms var(--ease-out),
+    transform 220ms var(--ease-out);
+}
+
+.primaryAction:hover {
+  background: var(--color-iris);
+}
+
+.actionGlyph {
+  width: 17px;
+  height: 17px;
+  transition: transform 260ms var(--ease-out);
+}
+
+.primaryAction:hover .actionGlyph {
+  transform: translateX(3px);
+}
+
+.searchButton {
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid #d5d5df;
+  border-radius: 4px;
+  background: var(--color-background);
+  color: var(--color-text);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    border-color 200ms var(--ease-out),
+    color 200ms var(--ease-out),
+    background 200ms var(--ease-out);
+}
+
+.searchButton:hover {
+  border-color: var(--color-iris);
+  color: var(--color-iris);
+  background: #f5f5ff;
+}
+
+/* 18-slat kinetic fault sculpture: pure geometry, Digital Curiosity colour and tactile motion. */
+.sculpture {
+  margin: 0;
+  width: 100%;
+}
+
+.sculpture:focus-visible {
+  outline-offset: 10px;
+}
+
+.slatField {
+  --slat-height: 48px;
+  --slat-drop: 18px;
+  --slat-lift: 8px;
+  --arc-height: 28px;
+  position: relative;
+  width: 100%;
+  padding-top: var(--arc-height);
+  padding-bottom: var(--slat-drop);
+  cursor: ew-resize;
+  user-select: none;
+  touch-action: none;
+}
+
+.slatField:focus-visible {
+  outline: 2px solid var(--color-iris);
+  outline-offset: 8px;
+}
+
+.arcLane {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(var(--arc-height) + var(--slat-drop) + 8px);
+  pointer-events: none;
+}
+
+.jumpArc {
+  position: absolute;
+  top: 2px;
+  height: calc(var(--arc-height) - var(--slat-lift) - 2px);
+  border-top: 1.5px solid var(--color-iris);
+  border-right: 1.5px solid var(--color-iris);
+  opacity: 0;
+  transform: scaleX(0.75);
+  transform-origin: left center;
+  transition:
+    left 180ms var(--ease-snap),
+    opacity 180ms var(--ease-out),
+    transform 240ms var(--ease-out);
+}
+
+.jumpArc::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: calc(var(--arc-height) + var(--slat-drop) + 1px);
+  border-left: 1.5px dashed rgba(28, 28, 28, 0.36);
+}
+
+.sculpture[data-dragging="true"] .jumpArc {
+  transition:
+    opacity 140ms var(--ease-out),
+    transform 180ms var(--ease-out);
+}
+
+.sculpture[data-in-gap="true"] .jumpArc {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.sculpture[data-interacted="false"][data-in-gap="true"] .jumpArc {
+  animation: arc-draw 520ms 620ms var(--ease-out) both;
+}
+
+.slats {
+  display: grid;
+  grid-template-columns: repeat(18, minmax(0, 1fr));
+  gap: 9px;
+  height: var(--slat-height);
+  pointer-events: none;
+}
+
+.slatSlot {
+  position: relative;
+  display: block;
+  height: 100%;
+  transform: translateY(0);
+  transition: transform 320ms var(--ease-out);
+}
+
+.slatSlot[data-zone="gap"] {
+  transform: translateY(var(--slat-drop));
+}
+
+.sculpture[data-interacted="false"] .slatSlot[data-zone="gap"] {
+  animation: slat-shear 600ms 520ms var(--ease-out) both;
+}
+
+.sculpture[data-interacted="true"] .slatSlot[data-zone="gap"] {
+  animation: none;
+}
+
+.slat {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  transform-origin: bottom center;
+  transition:
+    transform 240ms var(--ease-out),
+    background 200ms var(--ease-out),
+    border-color 200ms var(--ease-out),
+    opacity 200ms var(--ease-out);
+  animation: slat-rise 520ms calc(160ms + var(--slat-index, 0) * 18ms)
+    var(--ease-out) both;
+}
+
+/* Subtle print grain exclusively on solid Digital Curiosity slats. */
+.slatSlot[data-zone="before"] .slat::after,
+.slatSlot[data-zone="gap"] .slat::after,
+.slatSlot[data-landed="true"] .slat::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 120px 120px;
+  opacity: 0.07;
+  mix-blend-mode: multiply;
+}
+
+.slatSlot[data-zone="before"] .slat {
+  background: var(--color-glacier);
+}
+
+.slatSlot[data-zone="gap"] .slat {
+  background: var(--color-bubblegum);
+}
+
+.slatSlot[data-zone="after"] .slat {
+  background: #e9e9ef;
+}
+
+/* Entered slat inside the missing DST gap ghosts to an outlined state while time leaps ahead. */
+.slatSlot[data-zone="gap"][data-entered="true"] .slat {
+  background: transparent;
+  border: 1.5px dashed rgba(28, 28, 28, 0.55);
+  transform: translateY(3px);
+}
+
+.slatSlot[data-zone="gap"][data-entered="true"] .slat::after {
+  opacity: 0;
+}
+
+/* Landing slat (+30m ahead) rises cleanly in Electric Iris without distorting proportions. */
+.slatSlot[data-landed="true"] .slat {
+  background: var(--color-iris);
+  transform: translateY(calc(var(--slat-lift) * -1));
+}
+
+.slatSlot[data-landed="true"] .slat::after {
+  opacity: 0.1;
+  mix-blend-mode: soft-light;
+}
+
+.sculpture[data-interacted="false"] .slatSlot[data-landed="true"] {
+  animation: slat-land-lift 480ms 620ms var(--ease-out) both;
+}
+
+/* Outside the gap, the directly touched slat rises calmly in Charcoal. */
+.slatSlot[data-active="true"] .slat {
+  background: var(--color-text);
+  transform: translateY(calc(var(--slat-lift) * -1));
+}
+
+.slatSlot[data-near="true"] .slat {
+  transform: translateY(-2px);
+}
+
+/* Single ultra-minimal caption row beneath the slats. */
+.caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+  animation: ground-reveal 520ms 680ms var(--ease-out) both;
+}
+
+.readout {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.matchedTime {
+  color: var(--color-text);
+}
+
+.enteredTime {
+  position: relative;
+  color: #9696a0;
+}
+
+.enteredTime::after {
+  content: "";
+  position: absolute;
+  left: -3%;
+  right: -3%;
+  top: 52%;
+  height: 1.25px;
+  background: var(--color-bubblegum);
+  transform-origin: left center;
+  animation: strike-draw 460ms 620ms var(--ease-out) both;
+}
+
+.readoutGlyph {
+  width: 18px;
+  height: auto;
+  flex-shrink: 0;
+  color: var(--color-iris);
+  animation: arrow-extend 400ms 660ms var(--ease-out) both;
+}
+
+.resolvedTime {
+  color: var(--color-text);
+  transition: color 200ms var(--ease-out);
+  animation: resolved-snap 440ms 680ms var(--ease-out) both;
+}
+
+.sculpture:hover .resolvedTime,
+.sculpture:focus-within .resolvedTime,
+.sculpture[data-dragging="true"] .resolvedTime {
+  color: var(--color-iris);
+}
+
+.sculpture[data-interacted="true"] .enteredTime::after,
+.sculpture[data-interacted="true"] .readoutGlyph,
+.sculpture[data-interacted="true"] .resolvedTime {
+  animation: none;
+}
+
+.fixtureLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  margin-block: -15px;
+  text-decoration: none;
+  font-size: 12.5px;
+  color: var(--color-subtle);
+  transition: color 180ms var(--ease-out);
+}
+
+.fixtureLink:hover {
+  color: var(--color-iris);
+}
+
+.fixtureLink svg {
+  width: 13px;
+  height: 13px;
+  transition: transform 220ms var(--ease-out);
+}
+
+.fixtureLink:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* Individual, purpose-built keyframes */
+@keyframes line-rise {
+  from {
+    transform: translateY(125%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes word-shear {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(0.052em, 0.014em);
+  }
+}
+
+@keyframes datum-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes prose-unmask {
+  from {
+    opacity: 0;
+    clip-path: inset(0 14% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
+
+@keyframes cta-settle {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slat-rise {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes slat-shear {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(var(--slat-drop));
+  }
+}
+
+@keyframes slat-land-lift {
+  from {
+    transform: translateY(8px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes arc-draw {
+  from {
+    opacity: 0;
+    transform: scaleX(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes strike-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes arrow-extend {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
+
+@keyframes resolved-snap {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes ground-reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Mobile: deliberate 3-line poster headline, stepped datum rule and tactile 18-slat sculpture. */
+@media (max-width: 859px) {
+  .heroCanvas {
+    min-height: max(600px, calc(100svh - 76px));
+    padding: 36px var(--layout-gutter) 40px;
+    justify-content: center;
+    gap: 28px;
+  }
+
+  .registrationField {
+    inset: 14px 14px 20px;
+  }
+
+  .offsetBracket {
+    width: 18px;
+    height: 18px;
+  }
+
+  .title {
+    font-size: clamp(34px, 9.6vw, 48px);
+    line-height: 1.08;
+    letter-spacing: -0.038em;
+  }
+
+  .mobileBreak {
+    display: inline;
+  }
+
+  .desktopSpace {
+    display: none;
+  }
+
+  .titleRow {
+    display: inline;
+  }
+
+  .titleRowReturn {
+    text-align: left;
+    margin-top: 0;
+    padding-right: 0;
+  }
+
+  /* Mobile rises across three staggered lines: "There's more", "to code than", "what you expect." */
+  .riseLead {
+    animation-delay: 0ms;
+  }
+
+  .riseMiddle,
+  .riseConnector {
+    animation-delay: 85ms;
+  }
+
+  .riseEnd {
+    animation-delay: 170ms;
+  }
+
+  .titleConnector {
+    font-weight: 500;
+    letter-spacing: -0.038em;
+    color: var(--color-text);
+  }
+
+  .lowerRow {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: clamp(52px, 8vh, 76px);
+  }
+
+  .editorialFoot {
+    gap: 20px;
+    padding-bottom: 0;
+  }
+
+  .description {
+    font-size: 15px;
+    max-width: 34ch;
+  }
+
+  .actions {
+    width: 100%;
+  }
+
+  .primaryAction {
+    flex: 1;
+    max-width: 224px;
+  }
+
+  .sculpture {
+    padding-top: 2px;
+  }
+
+  .slatField {
+    --slat-height: 54px;
+    --slat-drop: 18px;
+    --slat-lift: 8px;
+    --arc-height: 28px;
+  }
+
+  .slats {
+    gap: 6px;
+  }
+
+  .caption {
+    margin-top: 16px;
+  }
+}
+
+@media (max-width: 374px) {
+  .title {
+    font-size: 31px;
+  }
+
+  .slats {
+    gap: 5px;
+  }
+}

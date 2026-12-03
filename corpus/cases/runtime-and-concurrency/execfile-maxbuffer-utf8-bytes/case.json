@@ -1,0 +1,49 @@
+{
+  "id": "execfile-maxbuffer-utf8-bytes",
+  "category": "runtime-and-concurrency",
+  "title": "execFile() maxBuffer counts bytes before decoding stdout",
+  "summary": "Node’s child process can exceed maxBuffer with a multibyte character even when the decoded string would fit by JavaScript length.",
+  "relatedCases": ["utf8-byte-length"],
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "Node.js: maxBuffer and Unicode",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/child_process.html#maxbuffer-and-unicode"
+    },
+    {
+      "kind": "documentation",
+      "title": "Node.js: child_process.execFile()",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/child_process.html#child_processexecfilefile-args-options-callback"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Spawns the same Node executable without a shell or a PATH lookup. The child writes only its argument to stdout."
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "description": "Two four-code-unit strings and a four-byte stdout budget.",
+      "format": "json",
+      "role": "input"
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "description": "The error code for an exceeded stdout buffer.",
+      "format": "json",
+      "role": "expected"
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "9dac6799ac39d7f9769dd48070bb64f0fab8efe88e5eac7acabd51d2f58c139a"
+    }
+  }
+}

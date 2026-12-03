@@ -1,0 +1,49 @@
+{
+  "id": "collator-base-sensitivity-by-locale",
+  "title": "Intl.Collator base sensitivity treats ä differently in German and Swedish",
+  "summary": "With sensitivity set to base, German collation can treat a and ä as equivalent while Swedish keeps them distinct and sorts ä after z.",
+  "category": "text-and-encoding",
+  "relatedCases": ["turkish-locale-lowercase", "unicode-normalized-keys"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMA-402: CompareStrings and locale-specific base letters",
+      "url": "https://tc39.es/ecma402/#sec-comparestrings"
+    },
+    {
+      "kind": "source-data",
+      "title": "Unicode CLDR 49: Swedish collation tailoring",
+      "url": "https://www.unicode.org/cldr/charts/49/collation/sv.html"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Requires ICU data for de and sv. Observed with ICU 79.1 and CLDR 49.0 using the default collation for each locale."
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "Two requested locales, a letter pair and a three-word list arranged to show the position of ä relative to z."
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "format": "json",
+      "role": "expected",
+      "description": "Comparison signs and sort order under base sensitivity with the default German and Swedish collations."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "0425c1d05dcb87b5eef4ed25aded63768c369f95500f6abb68c9c640bf67687c"
+    }
+  }
+}

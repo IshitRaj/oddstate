@@ -1,0 +1,49 @@
+{
+  "id": "json-merge-patch-replaces-arrays",
+  "category": "data-formats",
+  "title": "JSON Merge Patch replaces whole arrays",
+  "summary": "SQLite json_patch() merges object members recursively and replaces an entire array when the patch supplies one.",
+  "relatedCases": ["json-stringify-undefined"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "RFC 7396: JSON Merge Patch processing",
+      "url": "https://www.rfc-editor.org/rfc/rfc7396.html#section-2"
+    },
+    {
+      "kind": "documentation",
+      "title": "SQLite json_patch()",
+      "url": "https://www.sqlite.org/json1.html#jpatch"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Uses SQLite’s implementation of RFC 7396 through node:sqlite."
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "description": "A settings document and patch with parallel object and array updates.",
+      "format": "json",
+      "role": "input"
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "description": "The merged object and replacement array.",
+      "format": "json",
+      "role": "expected"
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "f75cd33d9e76c79b7344e3adee547bd9c22c37246e16e74595e99ae3d6826414"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "turkish-locale-lowercase",
+  "category": "text-and-encoding",
+  "title": "Turkish dotted and dotless I change lowercase matching",
+  "summary": "toLocaleLowerCase() with tr maps I and İ differently from JavaScript’s locale-independent toLowerCase().",
+  "relatedCases": ["unicode-normalized-keys"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMA-402: String.prototype.toLocaleLowerCase",
+      "url": "https://tc39.es/ecma402/#sup-string.prototype.tolocalelowercase"
+    },
+    {
+      "kind": "source-data",
+      "title": "Unicode Character Database 18.0.0: SpecialCasing",
+      "url": "https://www.unicode.org/Public/18.0.0/ucd/SpecialCasing.txt"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "The reproducer uses the tr locale explicitly and compares it with locale-independent lowercasing."
+  },
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "78ce5e7795a355a98f2eab5da0d1ccd7ba7af2e36fa14873839be02a5f3d7ef5"
+    }
+  },
+  "fixtures": [
+    {
+      "id": "dotted-and-dotless-inputs",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "Uppercase I and İ with both lowercase forms for testing text lookup."
+    },
+    {
+      "id": "lowercase-keys",
+      "file": "expected.json",
+      "format": "json",
+      "role": "expected",
+      "description": "Expected locale-independent and Turkish lowercase keys in input order."
+    }
+  ]
+}

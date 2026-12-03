@@ -1,0 +1,18 @@
+{
+  "de": {
+    "comparisonSign": 0,
+    "sorted": [
+      "Ähre",
+      "Apfel",
+      "Zoll"
+    ]
+  },
+  "sv": {
+    "comparisonSign": -1,
+    "sorted": [
+      "Apfel",
+      "Zoll",
+      "Ähre"
+    ]
+  }
+}

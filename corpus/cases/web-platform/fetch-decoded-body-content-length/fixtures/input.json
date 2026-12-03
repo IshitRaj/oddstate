@@ -1,0 +1,7 @@
+{
+  "origin": "https://example.test",
+  "encoded": "/encoded",
+  "plain": "/plain",
+  "line": "line: subscription active\n",
+  "rows": 12
+}

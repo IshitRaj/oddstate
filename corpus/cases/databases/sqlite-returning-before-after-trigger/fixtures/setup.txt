@@ -1,0 +1,5 @@
+CREATE TABLE documents (id INTEGER PRIMARY KEY, title TEXT, revision INTEGER);
+INSERT INTO documents VALUES (1, 'Draft', 1);
+CREATE TRIGGER bump_revision AFTER UPDATE OF title ON documents BEGIN
+  UPDATE documents SET revision = old.revision + 1 WHERE id = old.id;
+END;

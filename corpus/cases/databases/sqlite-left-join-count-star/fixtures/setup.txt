@@ -1,0 +1,4 @@
+CREATE TABLE projects (id TEXT PRIMARY KEY);
+CREATE TABLE issues (id INTEGER PRIMARY KEY, project_id TEXT NOT NULL);
+INSERT INTO projects VALUES ('active'), ('empty');
+INSERT INTO issues VALUES (1, 'active'), (2, 'active');

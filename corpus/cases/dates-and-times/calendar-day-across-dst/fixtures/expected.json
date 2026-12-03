@@ -1,0 +1,26 @@
+[
+  {
+    "calendarDay": {
+      "instant": "2024-03-10T13:00:00.000Z",
+      "localHour": 9,
+      "elapsedHours": 23
+    },
+    "after24Hours": {
+      "instant": "2024-03-10T14:00:00.000Z",
+      "localHour": 10,
+      "elapsedHours": 24
+    }
+  },
+  {
+    "calendarDay": {
+      "instant": "2024-11-03T14:00:00.000Z",
+      "localHour": 9,
+      "elapsedHours": 25
+    },
+    "after24Hours": {
+      "instant": "2024-11-03T13:00:00.000Z",
+      "localHour": 8,
+      "elapsedHours": 24
+    }
+  }
+]

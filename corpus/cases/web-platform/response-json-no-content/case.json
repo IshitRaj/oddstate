@@ -1,0 +1,54 @@
+{
+  "id": "response-json-no-content",
+  "title": "Response.json() rejects on a successful 204 response",
+  "summary": "HTTP 204 is successful but carries no body, so Response.json() rejects with SyntaxError. A response containing the JSON literal null parses successfully.",
+  "category": "web-platform",
+  "relatedCases": ["fetch-http-error"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "RFC 9110: 204 No Content",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.5"
+    },
+    {
+      "kind": "specification",
+      "title": "WHATWG Fetch Standard: Body.json()",
+      "url": "https://fetch.spec.whatwg.org/#dom-body-json"
+    },
+    {
+      "kind": "documentation",
+      "title": "WHATWG Fetch issue #113: 204 and json",
+      "url": "https://github.com/whatwg/fetch/issues/113"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Uses locally constructed Response objects to isolate body consumption from transport."
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "A 204 with no body and a 200 whose body holds the four-character JSON literal null."
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "format": "json",
+      "role": "expected",
+      "description": "Both responses are OK, but only the second parses to JavaScript null."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "3cabc00b016e53a17314c520704cbaf19540aa0309ae8778e727ed8642c99631"
+    }
+  }
+}

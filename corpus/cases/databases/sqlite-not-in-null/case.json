@@ -1,0 +1,48 @@
+{
+  "id": "sqlite-not-in-null",
+  "title": "A NULL in a SQLite NOT IN subquery can hide unmatched rows",
+  "summary": "NOT IN evaluates to NULL for an unmatched ID when the right-hand set contains NULL. WHERE then filters out that ID too.",
+  "category": "databases",
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "SQLite: IN and NOT IN result matrix",
+      "url": "https://www.sqlite.org/lang_expr.html#the_in_and_not_in_operators"
+    },
+    {
+      "kind": "documentation",
+      "title": "SQLite: WHERE clause filtering",
+      "url": "https://www.sqlite.org/lang_select.html#whereclause"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Uses Node’s built-in SQLite with an in-memory database. The left-hand IDs are non-null, and the right-hand column permits NULL."
+  },
+  "fixtures": [
+    {
+      "id": "schema-and-rows",
+      "file": "setup.txt",
+      "format": "text",
+      "role": "input",
+      "description": "SQLite SQL script for an in-memory database. It inserts two shipments and a hold list with one known ID and one NULL."
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "format": "json",
+      "role": "expected",
+      "description": "The shipment IDs returned by each anti-join with the NULL entry present or removed."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "4f1259e13d9d503c042e150af96dd97ecec2565a438bb6413f7ce47b12657c73"
+    }
+  }
+}

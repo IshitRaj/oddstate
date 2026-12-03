@@ -1,0 +1,7 @@
+{
+  "worker": {
+    "inherited": "draft",
+    "afterWrite": "worker-only"
+  },
+  "parentAfterWrite": "active"
+}

@@ -1,0 +1,55 @@
+{
+  "id": "filehandle-readfile-current-position",
+  "title": "FileHandle.readFile() starts at the current file position",
+  "summary": "Reading a header with a FileHandle can advance its cursor, leaving readFile() to return only the remaining bytes.",
+  "category": "filesystem-and-paths",
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "Node.js: FileHandle.read()",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/fs.html#filehandlereadbuffer-offset-length-position"
+    },
+    {
+      "kind": "documentation",
+      "title": "Node.js: FileHandle.readFile()",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/fs.html#filehandlereadfileoptions"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Uses a regular, seekable file. The reproducer opens independent handles for the two read modes."
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "Byte length of the fixed-width signature at the start of the file."
+    },
+    {
+      "id": "file",
+      "file": "records.txt",
+      "format": "text",
+      "role": "input",
+      "description": "ASCII signature EVT1 followed by a line feed and two records. The file ends with a line feed."
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "format": "json",
+      "role": "expected",
+      "description": "Header bytes and the text returned by readFile() after sequential and explicitly positioned reads."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "41ffb0a6eb7ec713ee4774fc6554612118e8e64a71fdfcb9f8c7223f4366276e"
+    }
+  }
+}

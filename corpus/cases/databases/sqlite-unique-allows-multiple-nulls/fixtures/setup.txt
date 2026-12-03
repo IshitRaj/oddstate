@@ -1,0 +1,1 @@
+CREATE TABLE outgoing (id INTEGER PRIMARY KEY, remote_ref TEXT UNIQUE);

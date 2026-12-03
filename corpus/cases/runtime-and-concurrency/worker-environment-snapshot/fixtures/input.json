@@ -1,0 +1,6 @@
+{
+  "key": "ODDSTATE_WORKER_MODE",
+  "original": "draft",
+  "updated": "active",
+  "workerWrite": "worker-only"
+}

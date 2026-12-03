@@ -1,0 +1,590 @@
+.section {
+  background: var(--color-background);
+}
+
+.inner {
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: clamp(64px, 9vh, 100px) var(--layout-gutter)
+    clamp(96px, 13.5vh, 148px);
+  display: grid;
+  grid-template-columns: minmax(260px, 0.72fr) minmax(0, 1.28fr);
+  align-items: start;
+  column-gap: clamp(48px, 8vw, 112px);
+  row-gap: 44px;
+}
+
+/* Left editorial invitation column poised quietly beside the typographic index. */
+.introColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 8px;
+}
+
+.header {
+  max-width: 28ch;
+}
+
+.heading {
+  margin: 0;
+  color: var(--color-text);
+}
+
+.countStage {
+  display: block;
+}
+
+.countMask {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.08em 0.14em 0.1em 0;
+  margin: -0.08em -0.14em -0.1em 0;
+}
+
+/* Primary proof anchor: poised sculptural numeral with a flat Glacier register behind its tail digit. */
+.countAnchor {
+  display: inline-flex;
+  align-items: baseline;
+  font-size: clamp(66px, 7.2vw, 90px);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.055em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+}
+
+.countTailSlot {
+  position: relative;
+  display: inline-block;
+}
+
+.countRegister {
+  position: absolute;
+  top: 0.06em;
+  bottom: 0.05em;
+  left: 0.06em;
+  right: -0.08em;
+  border-radius: 4px;
+  background: var(--color-glacier);
+  overflow: hidden;
+  z-index: 0;
+}
+
+.countRegister::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 120px 120px;
+  opacity: 0.075;
+  mix-blend-mode: multiply;
+}
+
+.countRegister::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 5px;
+  height: 5px;
+  background: var(--color-iris);
+}
+
+.countTailInk {
+  position: relative;
+  z-index: 1;
+}
+
+.headingMask {
+  display: block;
+  overflow: hidden;
+  margin-top: 12px;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.headingSupport {
+  display: inline-block;
+  font-size: clamp(24px, 2.4vw, 30px);
+  font-weight: 420;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: #3c3c44;
+}
+
+.subtitle {
+  margin: 18px 0 0;
+  max-width: 28ch;
+  font-size: 16px;
+  line-height: 1.56;
+  letter-spacing: -0.01em;
+  color: var(--color-muted);
+  text-wrap: pretty;
+}
+
+/* Playful "Surprise me" entry point inspired by Google's classic "I'm Feeling Lucky". */
+.luckyGroup {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.luckyButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 4px;
+  background: var(--color-text);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition:
+    background-color 240ms var(--ease-out),
+    transform 240ms var(--ease-out);
+}
+
+.luckyButton:hover,
+.luckyButton:focus-visible {
+  background: var(--color-iris);
+}
+
+.luckyButton:active {
+  transform: translateY(1px);
+}
+
+.luckyIcon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  transition: transform 340ms var(--ease-out);
+}
+
+.luckyButton:hover .luckyIcon,
+.luckyButton:focus-visible .luckyIcon {
+  transform: rotate(-14deg);
+}
+
+.luckyButton[data-rolling="true"] .luckyIcon {
+  animation: die-tumble 360ms var(--ease-out) infinite;
+}
+
+.luckyPreview {
+  display: block;
+  min-height: 1.4em;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12.5px;
+  font-weight: 450;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-iris);
+  opacity: 0;
+  transform: translateY(-3px);
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 240ms var(--ease-out);
+}
+
+.luckyPreview[data-active="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Right monumental typographic index: seven real domains with bespoke two-tone icons. */
+.indexColumn {
+  min-width: 0;
+}
+
+.categoryList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.categoryItem {
+  position: relative;
+}
+
+.rowRule {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: var(--color-line);
+  transform-origin: left center;
+}
+
+.rowRule::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-iris);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 340ms var(--ease-out);
+}
+
+.categoryItem[data-accent="bubblegum"] .rowRule::after {
+  background: #e158a0;
+}
+
+.categoryItem[data-accent="glacier"] .rowRule::after {
+  background: #3aa695;
+}
+
+.categoryItem:hover .rowRule::after,
+.categoryItem:focus-within .rowRule::after,
+.categoryItem[data-lucky="true"] .rowRule::after {
+  transform: scaleX(1);
+}
+
+.categoryLink {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 2px;
+  text-decoration: none;
+  color: var(--color-text);
+  transition: transform 280ms var(--ease-out);
+}
+
+.categoryLink:focus-visible {
+  outline: 2px solid var(--color-iris);
+  outline-offset: 6px;
+  border-radius: 2px;
+}
+
+.iconSlot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.categoryGlyph {
+  display: block;
+  width: 28px;
+  height: 28px;
+  color: var(--color-text);
+  overflow: visible;
+}
+
+.glyphAccentShift {
+  transition: transform 320ms var(--ease-out);
+}
+
+.categoryLink:hover .glyphAccentShift,
+.categoryLink:focus-visible .glyphAccentShift,
+.categoryItem[data-lucky="true"] .glyphAccentShift {
+  transform: translate(1.5px, -1.5px);
+}
+
+.titleMask {
+  display: block;
+  overflow: hidden;
+  padding-right: 10px;
+  margin-right: -10px;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.categoryTitle {
+  display: inline-block;
+  font-size: clamp(22px, 2.5vw, 30px);
+  font-weight: 460;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+  transition:
+    transform 300ms var(--ease-out),
+    color 200ms var(--ease-out);
+}
+
+.categoryLink:hover .categoryTitle,
+.categoryLink:focus-visible .categoryTitle,
+.categoryItem[data-lucky="true"] .categoryTitle {
+  transform: translateX(6px);
+}
+
+.categoryItem[data-lucky="true"] .categoryTitle {
+  color: var(--color-iris);
+}
+
+.rowTail {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.categoryCount {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12.5px;
+  font-weight: 450;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-subtle);
+  transition: color 200ms var(--ease-out);
+}
+
+.categoryLink:hover .categoryCount,
+.categoryLink:focus-visible .categoryCount,
+.categoryItem[data-lucky="true"] .categoryCount {
+  color: var(--color-text);
+}
+
+.rowEscape {
+  width: 15px;
+  height: 15px;
+  color: var(--color-subtle);
+  opacity: 0.45;
+  transition:
+    opacity 200ms var(--ease-out),
+    color 200ms var(--ease-out),
+    transform 240ms var(--ease-out);
+}
+
+.categoryLink:hover .rowEscape,
+.categoryLink:focus-visible .rowEscape,
+.categoryItem[data-lucky="true"] .rowEscape {
+  opacity: 1;
+  color: var(--color-iris);
+  transform: translate(2px, -2px);
+}
+
+/* Element-level scroll reveal choreography: each row and control unveils on arrival. */
+.header[data-reveal="armed"] .countAnchor {
+  transform: translateY(115%);
+}
+
+.header[data-reveal="armed"] .countRegister {
+  clip-path: inset(0 100% 0 0);
+}
+
+.header[data-reveal="armed"] .headingSupport {
+  transform: translateY(120%);
+}
+
+.header[data-reveal="armed"] .subtitle {
+  opacity: 0;
+  clip-path: inset(0 16% 0 0);
+}
+
+.header[data-reveal="visible"] .countAnchor {
+  animation: text-unmask 620ms 0ms var(--ease-out) both;
+}
+
+.header[data-reveal="visible"] .countRegister {
+  animation: register-wipe 500ms 140ms var(--ease-out) both;
+}
+
+.header[data-reveal="visible"] .headingSupport {
+  animation: text-unmask 560ms 110ms var(--ease-out) both;
+}
+
+.header[data-reveal="visible"] .subtitle {
+  animation: prose-unmask 540ms 200ms var(--ease-out) both;
+}
+
+.luckyGroup[data-reveal="armed"] {
+  opacity: 0;
+  transform: translateX(-8px);
+}
+
+.luckyGroup[data-reveal="visible"] {
+  animation: control-settle 500ms 0ms var(--ease-out) both;
+}
+
+.categoryItem[data-reveal="armed"] .rowRule {
+  transform: scaleX(0);
+}
+
+.categoryItem[data-reveal="armed"] .iconSlot {
+  clip-path: inset(100% 0 0 0);
+}
+
+.categoryItem[data-reveal="armed"] .titleMask {
+  clip-path: inset(0 0 100% 0);
+}
+
+.categoryItem[data-reveal="armed"] .rowTail {
+  opacity: 0;
+}
+
+.categoryItem[data-reveal="visible"] .rowRule {
+  animation: rule-draw 560ms 0ms var(--ease-out) both;
+}
+
+.categoryItem[data-reveal="visible"] .iconSlot {
+  animation: icon-unveil 400ms 70ms var(--ease-out) both;
+}
+
+.categoryItem[data-reveal="visible"] .titleMask {
+  animation: title-unveil 460ms 90ms var(--ease-out) both;
+}
+
+.categoryItem[data-reveal="visible"] .rowTail {
+  animation: fade-in 380ms 180ms var(--ease-out) both;
+}
+
+@keyframes die-tumble {
+  0% {
+    transform: rotate(-14deg);
+  }
+  50% {
+    transform: rotate(12deg) scale(1.06);
+  }
+  100% {
+    transform: rotate(-14deg);
+  }
+}
+
+@keyframes text-unmask {
+  from {
+    transform: translateY(120%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes register-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes prose-unmask {
+  from {
+    opacity: 0;
+    clip-path: inset(0 16% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
+
+@keyframes control-settle {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes rule-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes icon-unveil {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(-4px);
+  }
+}
+
+@keyframes title-unveil {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Mobile: clean vertical flow with generous touch rows and zero horizontal scroll. */
+@media (max-width: 859px) {
+  .inner {
+    padding: 52px var(--layout-gutter) 84px;
+    grid-template-columns: 1fr;
+    row-gap: 40px;
+  }
+
+  .introColumn {
+    padding-top: 0;
+  }
+
+  .countAnchor {
+    font-size: clamp(60px, 17vw, 76px);
+  }
+
+  .headingMask {
+    margin-top: 10px;
+  }
+
+  .headingSupport {
+    font-size: clamp(22px, 6.2vw, 26px);
+  }
+
+  .subtitle {
+    margin-top: 14px;
+    font-size: 15.5px;
+    max-width: 30ch;
+  }
+
+  .luckyGroup {
+    margin-top: 24px;
+    width: 100%;
+  }
+
+  .luckyButton {
+    width: 100%;
+    max-width: 224px;
+  }
+
+  .categoryLink {
+    grid-template-columns: 26px minmax(0, 1fr) auto;
+    gap: 14px;
+    padding: 18px 0;
+  }
+
+  .iconSlot,
+  .categoryGlyph {
+    width: 24px;
+    height: 24px;
+  }
+
+  .categoryTitle {
+    font-size: 20px;
+  }
+
+  .rowTail {
+    gap: 10px;
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "event-emitter-async-context",
+  "title": "An EventEmitter listener can run in a different async context",
+  "summary": "A normal EventEmitter calls listeners in the emitter’s current context. AsyncLocalStorage.snapshot() can restore the context captured when registering a callback.",
+  "category": "runtime-and-concurrency",
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "Node.js: passing arguments and this to EventEmitter listeners",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/events.html#passing-arguments-and-this-to-listeners"
+    },
+    {
+      "kind": "documentation",
+      "title": "Node.js: AsyncLocalStorage.snapshot()",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/async_context.html#static-method-asynclocalstoragesnapshot"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "An event and payload, with distinct request and queue context values for subscription and emission."
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "format": "json",
+      "role": "expected",
+      "description": "The respective context and event payload observed by ordinary and snapshot-wrapped listeners."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "359096fa64e9992ce1971a1012d2b8a6846dc4efee00d13ece93084b45197457"
+    }
+  }
+}

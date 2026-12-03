@@ -1,0 +1,9 @@
+{
+  "view": {
+    "density": "compact",
+    "theme": "dark"
+  },
+  "channels": [
+    "push"
+  ]
+}

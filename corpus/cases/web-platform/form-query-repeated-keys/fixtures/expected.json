@@ -1,0 +1,10 @@
+{
+  "entries": [
+    ["tag", "red tea"],
+    ["tag", "red+tea"],
+    ["flag", ""],
+    ["empty", ""],
+    ["tag", "green"]
+  ],
+  "tags": ["red tea", "red+tea", "green"]
+}

@@ -1,0 +1,1 @@
+INSERT INTO jobs VALUES (3, 'batch-first'), (4, 'existing');

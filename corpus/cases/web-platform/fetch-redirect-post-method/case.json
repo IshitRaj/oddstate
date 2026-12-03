@@ -1,0 +1,54 @@
+{
+  "id": "fetch-redirect-post-method",
+  "title": "Fetch turns a POST into GET on 303 and preserves it on 307",
+  "summary": "The redirect status determines whether Fetch drops the original body or sends the POST again to the redirected URL.",
+  "category": "web-platform",
+  "relatedCases": ["fetch-http-error"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "WHATWG Fetch Standard: HTTP-redirect fetch",
+      "url": "https://fetch.spec.whatwg.org/#http-redirect-fetch"
+    },
+    {
+      "kind": "specification",
+      "title": "RFC 9110: 303 See Other",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4.4"
+    },
+    {
+      "kind": "specification",
+      "title": "RFC 9110: 307 Temporary Redirect",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4.8"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Uses Node’s global fetch with the pinned Undici MockAgent, same-origin URLs and a replayable string body."
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "Two same-origin redirects from requests with the same method and replayable string body."
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "format": "json",
+      "role": "expected",
+      "description": "The required method and body at each redirect destination, plus the final response text and status."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "85277d228162d2525ea0619d6f86d990219223f4e7c4a376ab3770699a45e864"
+    }
+  }
+}

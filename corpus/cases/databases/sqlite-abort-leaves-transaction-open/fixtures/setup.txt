@@ -1,0 +1,2 @@
+CREATE TABLE jobs (id INTEGER PRIMARY KEY, code TEXT UNIQUE);
+INSERT INTO jobs VALUES (1, 'existing');

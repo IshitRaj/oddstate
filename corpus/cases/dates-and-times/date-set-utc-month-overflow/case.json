@@ -1,0 +1,47 @@
+{
+  "id": "date-set-utc-month-overflow",
+  "category": "dates-and-times",
+  "title": "Date.setUTCMonth() can skip February",
+  "summary": "Changing January 31 to February retains the day of the month and rolls into March.",
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript 2026: Date.prototype.setUTCMonth",
+      "url": "https://tc39.es/ecma262/2026/multipage/numbers-and-dates.html#sec-date.prototype.setutcmonth"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMAScript 2026: MakeDay",
+      "url": "https://tc39.es/ecma262/2026/multipage/numbers-and-dates.html#sec-makeday"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24
+  },
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "de586982cf7ce2bc4a5466dc6bb87cf607667b907bfb998927b63f9a4454b04a"
+    }
+  },
+  "fixtures": [
+    {
+      "id": "january-dates",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "January 31 in a common year and a leap year, with the requested UTC month index."
+    },
+    {
+      "id": "month-results",
+      "file": "expected.json",
+      "format": "json",
+      "role": "expected",
+      "description": "UTC results for the default day and for an explicit first day of the target month."
+    }
+  ]
+}

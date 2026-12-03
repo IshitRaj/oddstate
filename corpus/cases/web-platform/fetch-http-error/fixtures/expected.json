@@ -1,0 +1,8 @@
+{
+  "notFound": {
+    "status": 404,
+    "ok": false,
+    "body": "Product not found"
+  },
+  "networkError": "TypeError"
+}

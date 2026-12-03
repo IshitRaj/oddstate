@@ -1,0 +1,11 @@
+{
+  "before": "?q=red%20tea",
+  "after": "?q=red+tea",
+  "href": "https://example.com/search?q=red+tea",
+  "entries": [
+    [
+      "q",
+      "red tea"
+    ]
+  ]
+}

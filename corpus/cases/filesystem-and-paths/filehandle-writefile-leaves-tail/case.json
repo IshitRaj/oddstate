@@ -1,0 +1,54 @@
+{
+  "id": "filehandle-writefile-leaves-tail",
+  "category": "filesystem-and-paths",
+  "title": "FileHandle.writeFile() can leave bytes from a longer file",
+  "summary": "Writing a shorter document to an existing r+ handle leaves a stale suffix. Opening the pathname with the default w flag truncates it.",
+  "relatedCases": ["filehandle-readfile-current-position"],
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "Node.js: FileHandle.writeFile()",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/fs.html#filehandlewritefiledata-options"
+    },
+    {
+      "kind": "documentation",
+      "title": "Node.js: File system flags r+ and w",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/fs.html#file-system-flags"
+    },
+    {
+      "kind": "documentation",
+      "title": "Node.js issue #22554: writeFile on an existing descriptor",
+      "url": "https://github.com/nodejs/node/issues/22554"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Uses a fresh r+ handle at byte zero and two ASCII JSON strings without final newlines."
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "description": "Old and replacement JSON text, with a shorter replacement.",
+      "format": "json",
+      "role": "input"
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "description": "Byte-for-byte contents after writing through the existing handle.",
+      "format": "json",
+      "role": "expected"
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "e49c357f3c82c806185f5bd7257a63c1ca9ca333ee0a3d69e78d7960963db33b"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "sqlite-left-join-count-star",
+  "category": "databases",
+  "title": "COUNT(*) after a LEFT JOIN counts unmatched parent rows",
+  "summary": "An empty child join still yields a null-extended row for the parent. COUNT(child.id) excludes it when the child ID is non-nullable.",
+  "relatedCases": ["sqlite-not-in-null"],
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "SQLite SELECT: LEFT JOIN null-extension",
+      "url": "https://www.sqlite.org/lang_select.html#fromclause"
+    },
+    {
+      "kind": "documentation",
+      "title": "SQLite: COUNT aggregate",
+      "url": "https://www.sqlite.org/lang_aggfunc.html#count"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Uses SQLite with an explicit non-nullable issue ID."
+  },
+  "fixtures": [
+    {
+      "id": "projects-and-issues",
+      "file": "setup.txt",
+      "description": "Runnable SQLite script with one populated project and one project without issues.",
+      "format": "text",
+      "role": "input"
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "description": "Per-project ID, joined row count and non-null issue count.",
+      "format": "json",
+      "role": "expected"
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "4e6979ccd902656f8c429eb1406f76746c1f0d927afc7f1c49cd725b979e536c"
+    }
+  }
+}

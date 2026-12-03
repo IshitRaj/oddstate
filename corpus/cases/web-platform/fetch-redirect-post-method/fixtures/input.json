@@ -1,0 +1,17 @@
+{
+  "origin": "https://example.test",
+  "method": "POST",
+  "body": "quantity=2",
+  "redirects": [
+    {
+      "status": 303,
+      "from": "/submit",
+      "to": "/receipt"
+    },
+    {
+      "status": 307,
+      "from": "/old-submit",
+      "to": "/new-submit"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "sqlite-sum-empty-is-null",
+  "category": "databases",
+  "title": "SQLite SUM returns NULL when a group has no numeric values",
+  "summary": "SQLite SUM() returns NULL for zero non-null values, while TOTAL() returns zero and uses floating-point arithmetic.",
+  "relatedCases": ["sqlite-left-join-count-star"],
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "SQLite: SUM and TOTAL",
+      "url": "https://www.sqlite.org/lang_aggfunc.html#sumunc"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Uses integer cent values and SQLite’s built-in aggregates."
+  },
+  "fixtures": [
+    {
+      "id": "amounts",
+      "file": "setup.txt",
+      "description": "SQLite script with a charge, a refund and a pending entry with an unknown amount.",
+      "format": "text",
+      "role": "input"
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "description": "SUM, TOTAL and non-null count for settled, pending and missing filters.",
+      "format": "json",
+      "role": "expected"
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "bad9046cce1b1f1d2fc72d04f2979cf363788cb87ec7d7163fa535a7a40ba743"
+    }
+  }
+}

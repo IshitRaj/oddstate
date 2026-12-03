@@ -1,0 +1,53 @@
+{
+  "id": "fetch-http-error",
+  "category": "web-platform",
+  "title": "fetch() resolves on HTTP 404",
+  "summary": "A 404 fulfils the Fetch promise with Response.ok set to false. A network error rejects it.",
+  "references": [
+    {
+      "kind": "specification",
+      "title": "WHATWG Fetch Standard: fetch() method",
+      "url": "https://fetch.spec.whatwg.org/#fetch-method"
+    },
+    {
+      "kind": "specification",
+      "title": "WHATWG Fetch Standard: Response.ok",
+      "url": "https://fetch.spec.whatwg.org/#dom-response-ok"
+    },
+    {
+      "kind": "documentation",
+      "title": "Undici 7.30.2: MockAgent",
+      "url": "https://github.com/nodejs/undici/blob/v7.30.2/docs/docs/api/MockAgent.md"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Uses Node’s global fetch with Undici 7.30.2 MockAgent as the offline HTTP dispatcher."
+  },
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "94cac04827ca7b2fff7f27e886f37c9b2beb8c8433eefdb1e37180e1d1887604"
+    }
+  },
+  "fixtures": [
+    {
+      "id": "http-scenarios",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "One HTTP 404 response and one transport failure for the same request."
+    },
+    {
+      "id": "fetch-results",
+      "file": "expected.json",
+      "format": "json",
+      "role": "expected",
+      "description": "Status, ok flag and body for the fulfilled Response, and the rejection type for the network failure."
+    }
+  ]
+}

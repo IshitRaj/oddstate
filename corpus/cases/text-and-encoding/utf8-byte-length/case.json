@@ -1,0 +1,48 @@
+{
+  "id": "utf8-byte-length",
+  "category": "text-and-encoding",
+  "title": "JavaScript string length can undercount UTF-8 bytes",
+  "summary": "Use TextEncoder to measure a UTF-8 byte limit when JavaScript length only counts UTF-16 code units.",
+  "relatedCases": ["emoji-grapheme-length"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript 2026: The String type",
+      "url": "https://tc39.es/ecma262/2026/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type"
+    },
+    {
+      "kind": "specification",
+      "title": "WHATWG Encoding Standard: TextEncoder",
+      "url": "https://encoding.spec.whatwg.org/#interface-textencoder"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24
+  },
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "d1803c04a639bb4e1b941453dc90a4c6675409419fb4b758116f5ca9b46c86fd"
+    }
+  },
+  "fixtures": [
+    {
+      "id": "byte-limit-inputs",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "ASCII, accented, CJK and supplementary characters with a four-byte field budget."
+    },
+    {
+      "id": "length-and-budget-results",
+      "file": "expected.json",
+      "format": "json",
+      "role": "expected",
+      "description": "UTF-16 code unit counts, UTF-8 byte counts and whether each value fits."
+    }
+  ]
+}

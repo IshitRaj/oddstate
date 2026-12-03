@@ -1,0 +1,6 @@
+const { parentPort } = require("node:worker_threads");
+parentPort.once("message", ({ key, workerWrite }) => {
+  const inherited = process.env[key];
+  process.env[key] = workerWrite;
+  parentPort.postMessage({ inherited, afterWrite: process.env[key] });
+});

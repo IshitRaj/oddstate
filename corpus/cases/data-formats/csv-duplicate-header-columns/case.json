@@ -1,0 +1,49 @@
+{
+  "id": "csv-duplicate-header-columns",
+  "category": "data-formats",
+  "title": "Duplicate CSV headers can discard earlier columns",
+  "summary": "csv-parse with columns enabled keeps the last value for a repeated header unless group_columns_by_name collects all values.",
+  "relatedCases": ["csv-relaxed-column-count"],
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "CSV Parse: columns option",
+      "url": "https://csv.js.org/parse/options/columns/"
+    },
+    {
+      "kind": "documentation",
+      "title": "CSV Parse: group_columns_by_name option",
+      "url": "https://csv.js.org/parse/options/group_columns_by_name/"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Uses the workspace’s pinned csv-parse version with header-based object mapping."
+  },
+  "fixtures": [
+    {
+      "id": "contacts",
+      "file": "contacts.txt",
+      "description": "LF-terminated CSV with a repeated phone header and two contact numbers in order.",
+      "format": "text",
+      "role": "input"
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "description": "Default and grouped object results.",
+      "format": "json",
+      "role": "expected"
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "aed6e5cc2cfdaec273f31b83b8b8306a87290a2c63e9217bc50f32138575e12b"
+    }
+  }
+}

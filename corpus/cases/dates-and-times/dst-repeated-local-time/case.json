@@ -1,0 +1,51 @@
+{
+  "id": "dst-repeated-local-time",
+  "category": "dates-and-times",
+  "title": "Date picks the earlier instant when a local time occurs twice",
+  "summary": "During the New York DST fall-back, two instants display as 01:30. An offsetless Date picks the earlier one.",
+  "relatedCases": ["lord-howe-dst-gap", "calendar-day-across-dst"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript 2026: UTC conversion at local time transitions",
+      "url": "https://tc39.es/ecma262/2026/multipage/numbers-and-dates.html#sec-utc-t"
+    },
+    {
+      "kind": "source-data",
+      "title": "IANA time zone database 2026e: North America, US rules and New York",
+      "url": "https://data.iana.org/time-zones/tzdb-2026e/northamerica"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Uses America/New_York at the November 2024 transition."
+  },
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "7f638e0e3f63fd9ace22e0fdff81144f0aa9ff24dfcf8fa59d314ec938c2aebd",
+      "tzdataVersion": "2026e"
+    },
+    "timeZone": "America/New_York"
+  },
+  "fixtures": [
+    {
+      "id": "repeated-local-time",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "An ambiguous New York local time and two timestamps with explicit offsets."
+    },
+    {
+      "id": "repeated-time-results",
+      "file": "expected.json",
+      "format": "json",
+      "role": "expected",
+      "description": "Both UTC instants and their shared local clock fields."
+    }
+  ]
+}

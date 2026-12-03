@@ -1,0 +1,841 @@
+/* Fixtures search & minimal filter controls */
+.fixtureSearchBar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 0 8px;
+  border-bottom: 1px solid var(--color-line-strong);
+}
+
+.fixtureSearchBar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--color-iris);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 280ms var(--ease-out);
+  pointer-events: none;
+}
+
+.fixtureSearchBar:focus-within::after {
+  transform: scaleX(1);
+}
+
+.fixtureSearchIcon {
+  width: 18px;
+  height: 18px;
+  color: var(--color-iris);
+  flex-shrink: 0;
+}
+
+.fixtureSearchInput {
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  outline: none;
+  padding: 6px 0;
+  font-size: 17px;
+  color: var(--color-text);
+}
+
+.fixtureSearchInput::placeholder {
+  color: var(--color-subtle);
+}
+
+.fixtureControlsRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  margin-top: 18px;
+}
+
+.formatTabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 22px;
+}
+
+.formatTab {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 460;
+  color: var(--color-muted);
+  transition: color 160ms var(--ease-out);
+}
+
+.formatTab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--color-iris);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms var(--ease-out);
+}
+
+.formatTab:hover {
+  color: var(--color-text);
+}
+
+.formatTab[data-active="true"] {
+  color: var(--color-text);
+  font-weight: 540;
+}
+
+.formatTab[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+.formatSecondary {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.minimalSelect {
+  border: 0;
+  border-bottom: 1px solid var(--color-line-strong);
+  background: transparent;
+  padding: 5px 4px 5px 0;
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--color-text);
+}
+
+.minimalSelect:focus {
+  border-color: var(--color-iris);
+  outline: none;
+}
+
+.minimalToggle {
+  padding: 5px 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  font-size: 13.5px;
+  color: var(--color-muted);
+  transition:
+    color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out);
+}
+
+.minimalToggle:hover {
+  color: var(--color-text);
+}
+
+.minimalToggle[data-active="true"] {
+  color: var(--color-iris);
+  border-color: var(--color-iris);
+  font-weight: 500;
+}
+
+.fixtureCountLine {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12px;
+  color: var(--color-subtle);
+}
+
+/* Minimal tactile specimen cards with a die-cut corner echo and live payload peek. */
+.specimenGrid {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.specimenCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 196px;
+  padding: 18px 20px 18px;
+  border: 1px solid var(--color-line);
+  border-top: 2.5px solid var(--color-glacier);
+  border-radius: 4px;
+  background: #ffffff;
+  text-align: left;
+  overflow: hidden;
+  transition:
+    border-color 200ms var(--ease-out),
+    transform 220ms var(--ease-out),
+    background-color 200ms var(--ease-out);
+}
+
+.specimenCard[data-format="text"] {
+  border-top-color: var(--color-bubblegum);
+}
+
+.specimenCard[data-format="binary"] {
+  border-top-color: var(--color-iris);
+}
+
+/* Subtle folded-sheet corner tick echoing Oddstate's Fixtures emblem */
+.specimenCard::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  background: linear-gradient(
+    225deg,
+    var(--color-line) 0%,
+    var(--color-line) 48%,
+    transparent 50%
+  );
+  opacity: 0.65;
+  transition: opacity 200ms var(--ease-out);
+  pointer-events: none;
+}
+
+.specimenCard:hover {
+  border-color: var(--color-iris);
+  transform: translateY(-2px);
+  background: #fcfcff;
+}
+
+.specimenCard:hover::after {
+  opacity: 0;
+}
+
+.specimenTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.specimenFile {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 13.5px;
+  font-weight: 560;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+  transition: color 160ms var(--ease-out);
+}
+
+.specimenCard:hover .specimenFile {
+  color: var(--color-iris);
+}
+
+.specimenBytes {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11.5px;
+  color: var(--color-subtle);
+  white-space: nowrap;
+}
+
+.specimenPeek {
+  position: relative;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 4px;
+  background: #f7f7fb;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #363640;
+  overflow: hidden;
+  max-height: 74px;
+  white-space: pre;
+}
+
+.specimenPeek::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 20px;
+  background: linear-gradient(transparent, #f7f7fb);
+  pointer-events: none;
+}
+
+.specimenByteChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 8px 0;
+}
+
+.specimenByteChip {
+  padding: 3px 6px;
+  border-radius: 3px;
+  background: #f2f2ff;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11.5px;
+  font-weight: 520;
+  color: var(--color-iris);
+}
+
+.specimenCase {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--color-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.loadMoreBtn {
+  margin: 34px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 4px;
+  border: 0;
+  border-bottom: 1.5px solid var(--color-iris);
+  background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.loadMoreBtn:hover {
+  color: var(--color-iris);
+}
+
+/* Detailed Fixture Modal */
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 4vw, 36px);
+  background: rgba(28, 28, 28, 0.34);
+  animation: modal-fade-in 180ms var(--ease-out) both;
+}
+
+.modalDialog {
+  width: min(760px, 100%);
+  max-height: min(86vh, 780px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid var(--color-line-strong);
+  overflow: hidden;
+  animation: modal-rise 220ms var(--ease-out) both;
+}
+
+.modalTopBar {
+  height: 3px;
+  width: 100%;
+  background: var(--color-glacier);
+  flex-shrink: 0;
+}
+
+.modalTopBar[data-format="text"] {
+  background: var(--color-bubblegum);
+}
+
+.modalTopBar[data-format="binary"] {
+  background: var(--color-iris);
+}
+
+.modalHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 24px 18px;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.modalTitleGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.modalFilename {
+  margin: 0;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 20px;
+  font-weight: 560;
+  letter-spacing: -0.025em;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.modalMetaLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12px;
+  color: var(--color-subtle);
+}
+
+.modalCloseBtn {
+  width: 36px;
+  height: 36px;
+  display: inline-grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--color-muted);
+  flex-shrink: 0;
+  transition:
+    color 160ms var(--ease-out),
+    transform 220ms var(--ease-out);
+}
+
+.modalCloseBtn:hover {
+  color: var(--color-iris);
+  transform: rotate(90deg);
+}
+
+.modalBody {
+  padding: 20px 24px 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.modalContext {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modalDesc {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #2c2c34;
+}
+
+.modalCaseLink {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text);
+  text-decoration: none;
+  border-bottom: 1.5px solid var(--color-iris);
+  padding-bottom: 1px;
+  transition: color 160ms var(--ease-out);
+}
+
+.modalCaseLink svg {
+  width: 14px;
+  height: 14px;
+  color: var(--color-iris);
+  transition: transform 180ms var(--ease-out);
+}
+
+.modalCaseLink:hover {
+  color: var(--color-iris);
+}
+
+.modalCaseLink:hover svg {
+  transform: translateX(3px);
+}
+
+.modalPayloadStage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modalPayloadBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.modalPayloadLabel {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12px;
+  color: var(--color-subtle);
+}
+
+.modalPayloadActions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.modalToggleBtn {
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 3px;
+  background: #f4f4f8;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.modalToggleBtn[data-active="true"] {
+  background: var(--color-text);
+  color: #ffffff;
+}
+
+.modalPre {
+  margin: 0;
+  padding: 18px 20px;
+  border-radius: 5px;
+  background: var(--color-text);
+  color: #f4f5f8;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 13px;
+  line-height: 1.64;
+  overflow-x: auto;
+  max-height: 300px;
+}
+
+.modalCliStrip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: 4px;
+  background: #f7f7fb;
+}
+
+.modalCliCode {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12.5px;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.modalFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 24px;
+  border-top: 1px solid var(--color-line);
+  background: #fafafc;
+}
+
+.modalNavBtn {
+  padding: 6px 2px;
+  border: 0;
+  background: transparent;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--color-text);
+  transition: color 160ms var(--ease-out);
+}
+
+.modalNavBtn:hover:not(:disabled) {
+  color: var(--color-iris);
+}
+
+.modalNavBtn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.modalNavCount {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12px;
+  color: var(--color-subtle);
+}
+
+@keyframes modal-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Redesigned CLI command builder: borderless tabs inside Charcoal grain plate. */
+.builderTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding-bottom: 2px;
+}
+
+.builderTab {
+  position: relative;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.62);
+  transition: color 160ms var(--ease-out);
+}
+
+.builderTab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 2px;
+  background: var(--color-glacier);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms var(--ease-out);
+}
+
+.builderTab:hover {
+  color: #ffffff;
+}
+
+.builderTab[data-active="true"] {
+  color: var(--color-glacier);
+}
+
+.builderTab[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+.builderControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  margin-top: 18px;
+}
+
+.builderSelect,
+.builderInput {
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  background: transparent;
+  padding: 6px 4px 6px 0;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 13.5px;
+  color: #ffffff;
+  min-width: 190px;
+}
+
+.builderSelect option {
+  color: #1c1c1c;
+  background: #ffffff;
+}
+
+.builderSelect:focus,
+.builderInput:focus {
+  border-color: var(--color-glacier);
+  outline: none;
+}
+
+.builderFlag {
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+  background: transparent;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.72);
+  transition:
+    border-color 160ms var(--ease-out),
+    color 160ms var(--ease-out),
+    background-color 160ms var(--ease-out);
+}
+
+.builderFlag[data-active="true"] {
+  border-color: var(--color-glacier);
+  background: rgba(183, 233, 225, 0.14);
+  color: var(--color-glacier);
+}
+
+.builderOutput {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.builderCmd {
+  flex: 1 1 320px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--color-glacier);
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+/* Quiet next-page footer link */
+.nextToolRow {
+  position: relative;
+  margin-top: clamp(48px, 7vh, 72px);
+  padding-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.nextToolRow::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--color-line);
+  transform-origin: left center;
+}
+
+/* Scroll reveals for fixture specimens and adjacent tool navigation. */
+.specimenCard[data-reveal="armed"] {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.specimenCard[data-reveal="armed"]::before {
+  transform: scaleX(0);
+}
+
+.specimenCard[data-reveal="visible"] {
+  animation: toolCardSettle 480ms calc(var(--card-col, 0) * 55ms)
+    var(--ease-out) backwards;
+}
+
+.specimenCard[data-reveal="visible"]::before {
+  transform-origin: left center;
+  animation: toolRuleDraw 480ms calc(40ms + var(--card-col, 0) * 55ms)
+    var(--ease-out) backwards;
+}
+
+.nextToolRow[data-reveal="armed"]::before {
+  transform: scaleX(0);
+}
+
+.nextToolRow[data-reveal="armed"] a:first-child {
+  opacity: 0;
+  transform: translateX(-10px);
+}
+
+.nextToolRow[data-reveal="armed"] a:last-child {
+  opacity: 0;
+  transform: translateX(10px);
+}
+
+.nextToolRow[data-reveal="visible"]::before {
+  animation: toolRuleDraw 560ms var(--ease-out) backwards;
+}
+
+.nextToolRow[data-reveal="visible"] a:first-child {
+  animation: toolSlideLeft 460ms 80ms var(--ease-out) backwards;
+}
+
+.nextToolRow[data-reveal="visible"] a:last-child {
+  animation: toolSlideRight 460ms 140ms var(--ease-out) backwards;
+}
+
+@keyframes toolCardSettle {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toolRuleDraw {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes toolSlideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes toolSlideRight {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 960px) {
+  .specimenGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .specimenGrid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .modalHeader,
+  .modalBody,
+  .modalFooter {
+    padding-inline: 18px;
+  }
+}

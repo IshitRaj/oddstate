@@ -1,0 +1,55 @@
+{
+  "id": "truncate-extends-with-zeroes",
+  "category": "filesystem-and-paths",
+  "title": "fs.truncate() can grow a file and fill the new bytes with zeros",
+  "summary": "A requested length larger than the current file extends it with readable zero bytes, while a shorter length removes trailing bytes.",
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "Node.js fs.truncate() extends with null bytes",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/fs.html#fstruncatepath-len-callback"
+    },
+    {
+      "kind": "specification",
+      "title": "POSIX truncate(): file length changes",
+      "url": "https://pubs.opengroup.org/onlinepubs/9799919799/functions/truncate.html"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Uses a regular file and checks logical contents. Disk allocation is filesystem-dependent."
+  },
+  "fixtures": [
+    {
+      "id": "packet-prefix",
+      "file": "packet.bin",
+      "description": "Four raw bytes for a synthetic binary record. Copy to a writable file before truncating.",
+      "format": "binary",
+      "role": "input"
+    },
+    {
+      "id": "input",
+      "file": "input.json",
+      "description": "Requested lengths for extending and then shrinking the four-byte sample.",
+      "format": "json",
+      "role": "input"
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "description": "Exact bytes after each file length operation.",
+      "format": "json",
+      "role": "expected"
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "87c38185d78c891fab33d9769e72ce3857a8df57e6cd28d3382416e7bf15cb84"
+    }
+  }
+}

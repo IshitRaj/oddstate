@@ -1,0 +1,6 @@
+{
+  "event": "job-result",
+  "subscribeContext": "request:42",
+  "emitContext": "queue:worker-1",
+  "payload": "ready"
+}

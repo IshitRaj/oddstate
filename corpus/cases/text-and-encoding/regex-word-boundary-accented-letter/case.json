@@ -1,0 +1,54 @@
+{
+  "id": "regex-word-boundary-accented-letter",
+  "category": "text-and-encoding",
+  "title": "A JavaScript regex word boundary can miss an accented word",
+  "summary": "JavaScript’s regex word boundary follows the engine’s word-character rules. A Unicode word segmenter can find café where a whole-word regex misses it.",
+  "relatedCases": ["emoji-grapheme-length"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript: IsWordChar and WordCharacters",
+      "url": "https://tc39.es/ecma262/2026/multipage/text-processing.html#sec-iswordchar"
+    },
+    {
+      "kind": "specification",
+      "title": "Unicode UAX #29: Word boundaries",
+      "url": "https://unicode.org/reports/tr29/#Word_Boundaries"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMA-402: Intl.Segmenter",
+      "url": "https://tc39.es/ecma402/#segmenter-objects"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Uses the u flag without case folding and English word segmentation. Observed with ICU 79.1 and CLDR 49.0."
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "description": "Sentence with both accented and unaccented café/cafe tokens. The candidate words contain no regex metacharacters.",
+      "format": "json",
+      "role": "input"
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "description": "Regex and locale-segmenter hits in candidate order.",
+      "format": "json",
+      "role": "expected"
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "62d333c7bfaf8fb94c04c2f9c00dc46e8843f6a16861231581906aafc3bd1b54"
+    }
+  }
+}

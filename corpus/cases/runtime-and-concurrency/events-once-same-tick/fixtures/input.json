@@ -1,0 +1,10 @@
+{
+  "first": {
+    "name": "ready",
+    "payload": "job-42"
+  },
+  "second": {
+    "name": "finished",
+    "payload": "accepted"
+  }
+}

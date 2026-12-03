@@ -1,0 +1,43 @@
+{
+  "id": "mkdtemp-prefix-needs-separator",
+  "category": "filesystem-and-paths",
+  "title": "mkdtemp() appends to its prefix and can create a sibling",
+  "summary": "Passing a directory path as the mkdtemp() prefix creates a sibling whose name starts with that path. A trailing separator makes the result a child.",
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "Node.js fs.mkdtemp() prefix and directory separator",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/fs.html#fsmkdtempprefix-options-callback"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Uses the host platform’s directory separator. Random suffix contents are intentionally unspecified."
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "description": "Name of the existing subdirectory to pass with and without a trailing separator.",
+      "format": "json",
+      "role": "input"
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "description": "Whether the generated directory is directly inside the intended directory.",
+      "format": "json",
+      "role": "expected"
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "3523d5fe5b8f056d89bb59886f70259c5efa45757dfdb4bc88cdb74d0431ae7d"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "ordinary": {
+    "context": "queue:worker-1",
+    "payload": "ready"
+  },
+  "captured": {
+    "context": "request:42",
+    "payload": "ready"
+  }
+}

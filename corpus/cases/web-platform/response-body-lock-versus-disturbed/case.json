@@ -1,0 +1,49 @@
+{
+  "id": "response-body-lock-versus-disturbed",
+  "category": "web-platform",
+  "title": "A locked Response body can be unusable while bodyUsed is false",
+  "summary": "getReader() locks the stream without consuming it. Releasing an unread lock lets Response.text() work, but releasing after a read leaves the body disturbed.",
+  "relatedCases": ["readable-stream-tee-cancellation"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "WHATWG Fetch: Body mixin and unusable bodies",
+      "url": "https://fetch.spec.whatwg.org/#body-mixin"
+    },
+    {
+      "kind": "specification",
+      "title": "WHATWG Streams: getReader() and locks",
+      "url": "https://streams.spec.whatwg.org/#rs-get-reader"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Uses locally constructed Node Response objects, one unread and one read through its stream."
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "description": "The response text used for both lock and consumption paths.",
+      "format": "json",
+      "role": "input"
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "description": "bodyUsed before and after reading the stream.",
+      "format": "json",
+      "role": "expected"
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "769a18b9f53b97967e85d751567aa272941da50b1c51cfc491874565fedbb6de"
+    }
+  }
+}

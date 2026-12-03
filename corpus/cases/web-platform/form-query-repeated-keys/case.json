@@ -1,0 +1,52 @@
+{
+  "id": "form-query-repeated-keys",
+  "title": "URLSearchParams.get() returns the first repeated value",
+  "summary": "Use URLSearchParams.getAll() to read duplicate query parameters in the order they appeared.",
+  "category": "web-platform",
+  "references": [
+    {
+      "kind": "specification",
+      "title": "WHATWG URL Standard — application/x-www-form-urlencoded parsing",
+      "url": "https://url.spec.whatwg.org/#urlencoded-parsing"
+    },
+    {
+      "kind": "specification",
+      "title": "WHATWG URL Standard: URLSearchParams.get",
+      "url": "https://url.spec.whatwg.org/#dom-urlsearchparams-get"
+    },
+    {
+      "kind": "specification",
+      "title": "WHATWG URL Standard — URLSearchParams.getAll",
+      "url": "https://url.spec.whatwg.org/#dom-urlsearchparams-getall"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24
+  },
+  "fixtures": [
+    {
+      "id": "raw-query",
+      "file": "query.txt",
+      "format": "text",
+      "role": "input",
+      "description": "Raw query with repeated tags, bare and encoded plus signs, and two kinds of empty field. Pass the bytes as UTF-8 text directly to URLSearchParams."
+    },
+    {
+      "id": "decoded-query",
+      "file": "expected.json",
+      "format": "json",
+      "role": "expected",
+      "description": "Decoded entries in encounter order and all values for the tag key."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "fdcb0b57718088a5bf258972f7b33c7e4fae9e5845f60fcd579d09a034ace5d3"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "noContent": {
+    "status": 204
+  },
+  "jsonNull": {
+    "status": 200,
+    "body": "null"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "sqlite-foreign-keys-per-connection",
+  "title": "SQLite foreign key enforcement belongs to each connection",
+  "summary": "Two SQLite connections to one database can enforce its foreign keys differently. A connection with enforcement disabled can write an orphan that both can read.",
+  "category": "databases",
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "SQLite: enabling foreign key support",
+      "url": "https://www.sqlite.org/foreignkeys.html#fk_enable"
+    },
+    {
+      "kind": "documentation",
+      "title": "SQLite: PRAGMA foreign_key_check",
+      "url": "https://www.sqlite.org/pragma.html#pragma_foreign_key_check"
+    },
+    {
+      "kind": "documentation",
+      "title": "Node.js: DatabaseSync constructor options",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/sqlite.html#new-databasesyncpath-options"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Uses Node’s built-in SQLite with explicit enableForeignKeyConstraints options, a temporary database file and a runtime that supports foreign keys."
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "An invoice and a customer ID that has no matching row in setup.txt."
+    },
+    {
+      "id": "schema",
+      "file": "setup.txt",
+      "format": "text",
+      "role": "input",
+      "description": "SQLite SQL script creating a customer and an invoice table with a foreign key. Use one database file for both connections."
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "format": "json",
+      "role": "expected",
+      "description": "The connection settings, SQLite’s extended foreign key error code and the persisted violation reported by foreign_key_check."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "5cb4d56b0b79126a6b1f34500187c3bb1dd5348feaaa86aab92d5bfeea47e750"
+    }
+  }
+}

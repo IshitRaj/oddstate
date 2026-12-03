@@ -1,0 +1,938 @@
+.section {
+  background: var(--color-background);
+}
+
+.inner {
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: 0 var(--layout-gutter) clamp(104px, 14vh, 152px);
+}
+
+/* Subtle centered hairline marking the transition into the homepage closing chapter. */
+.topRuleWrap {
+  width: 100%;
+}
+
+.topRule {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: var(--color-line);
+  transform-origin: center center;
+}
+
+/* Centered architectural finale contrasting cleanly with the flush-left sections above. */
+.stage {
+  padding-top: clamp(72px, 10.5vh, 116px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 680px;
+}
+
+.heading {
+  margin: 0;
+  font-size: clamp(44px, 6vw, 74px);
+  line-height: 1.03;
+  letter-spacing: -0.046em;
+  color: var(--color-text);
+}
+
+.headingMask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.headingLineTop,
+.headingLineBottom {
+  display: inline-block;
+}
+
+.headingCuriosity {
+  font-weight: 540;
+  color: var(--color-text);
+}
+
+.headingLineBottom {
+  margin-top: 0.02em;
+}
+
+.headingVerb {
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  color: #80808d;
+}
+
+/* Lighter weight and breathing tracking physically open the heading around the word "open". */
+.headingOpenWord {
+  display: inline-block;
+  font-weight: 360;
+  letter-spacing: -0.024em;
+  color: var(--color-iris);
+}
+
+.headingSource {
+  font-weight: 540;
+  color: var(--color-text);
+}
+
+.summary {
+  margin: 22px 0 0;
+  max-width: 48ch;
+  font-size: 16px;
+  line-height: 1.56;
+  letter-spacing: -0.01em;
+  color: var(--color-muted);
+  text-wrap: balance;
+}
+
+/* Interactive growing corpus shelf: trailing real specimens followed by the open next slot. */
+.collectionStage {
+  width: 100%;
+  margin-top: clamp(44px, 6.2vh, 64px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.shelfTrack {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+}
+
+.shelfRow {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 14px;
+  padding: 8px 18px 0;
+}
+
+.shelfBaseline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 24px;
+  height: 1px;
+  background: var(--color-line);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.archiveLead {
+  width: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.archiveTicks {
+  height: 56px;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding-bottom: 10px;
+}
+
+.archiveTick {
+  display: block;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--color-text);
+}
+
+.archiveTick[data-depth="0"] {
+  height: 14px;
+  opacity: 0.1;
+}
+
+.archiveTick[data-depth="1"] {
+  height: 20px;
+  opacity: 0.18;
+}
+
+.archiveTick[data-depth="2"] {
+  height: 27px;
+  opacity: 0.28;
+}
+
+.archiveTick[data-depth="3"] {
+  height: 34px;
+  opacity: 0.42;
+}
+
+.archiveTick[data-depth="4"] {
+  height: 41px;
+  opacity: 0.58;
+}
+
+.specimenSlot,
+.openSlot {
+  width: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.tileFrame {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 10px;
+  box-sizing: content-box;
+}
+
+/* Individual Oddstate specimen tiles: restrained geometry and print grain strictly on solid fills. */
+.tile {
+  position: relative;
+  display: block;
+  width: 54px;
+  height: 54px;
+  border-radius: 3px;
+  overflow: hidden;
+  transition: transform 280ms var(--ease-out);
+}
+
+.tileGlacier::after,
+.tileIrisSpark::after,
+.tileGlacierNested::after,
+.tileBubblegumCorner::after,
+.shearTop::after,
+.shearBottom::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 120px 120px;
+  opacity: 0.08;
+  mix-blend-mode: multiply;
+}
+
+.tileIrisSpark::after {
+  opacity: 0.11;
+  mix-blend-mode: soft-light;
+}
+
+.tileNeutral {
+  background: #f0f0f5;
+}
+
+.neutralNotch {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 15px;
+  height: 15px;
+  background: var(--color-background);
+  border-left: 1.5px solid var(--color-text);
+  border-bottom: 1.5px solid var(--color-text);
+}
+
+.tileGlacier {
+  background: var(--color-glacier);
+}
+
+.glacierRule {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  right: 14px;
+  width: 1.5px;
+  background: rgba(28, 28, 28, 0.52);
+}
+
+.tileShear {
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: transparent;
+}
+
+.shearTop,
+.shearBottom {
+  position: relative;
+  display: block;
+  width: 100%;
+  background: var(--color-bubblegum);
+  overflow: hidden;
+}
+
+.shearTop {
+  height: 29px;
+  border-radius: 3px 3px 1px 1px;
+}
+
+.shearBottom {
+  height: 22px;
+  border-radius: 1px 1px 3px 3px;
+  transform: translateX(4px);
+}
+
+.tileCharcoalTilt {
+  background: var(--color-text);
+  transform: rotate(7deg);
+}
+
+.charcoalPip {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--color-background);
+}
+
+/* Newly contributed specimens added by the visitor. */
+.tileIrisSpark {
+  background: var(--color-iris);
+  transform: rotate(-5.5deg);
+}
+
+.irisSparkDot {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-background);
+}
+
+.tileGlacierNested {
+  background: var(--color-glacier);
+}
+
+.nestedCore {
+  position: absolute;
+  inset: 15px;
+  border-radius: 1.5px;
+  background: var(--color-text);
+  transform: rotate(13deg);
+}
+
+.tileBubblegumCorner {
+  background: var(--color-bubblegum);
+  transform: rotate(5deg);
+}
+
+.cornerMark {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  width: 14px;
+  height: 14px;
+  border-left: 2px solid var(--color-text);
+  border-bottom: 2px solid var(--color-text);
+}
+
+.tileCharcoalDot {
+  background: var(--color-text);
+  transform: rotate(-4deg);
+}
+
+.charcoalIrisDot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--color-iris);
+  transform: translate(-50%, -50%);
+}
+
+.specimenSlot[data-added="true"] .tileFrame {
+  animation: specimen-drop 420ms var(--ease-out) both;
+}
+
+.specimenSlot[data-added="true"] .slotIndex {
+  animation: index-pop 340ms 80ms var(--ease-out) both;
+}
+
+@media (hover: hover) {
+  .specimenSlot:hover .tile {
+    transform: translateY(-4px);
+  }
+
+  .specimenSlot:hover .tileCharcoalTilt {
+    transform: translateY(-4px) rotate(11deg);
+  }
+
+  .specimenSlot:hover .tileIrisSpark {
+    transform: translateY(-4px) rotate(-9deg);
+  }
+
+  .specimenSlot:hover .tileBubblegumCorner {
+    transform: translateY(-4px) rotate(9deg);
+  }
+
+  .specimenSlot:hover .tileCharcoalDot {
+    transform: translateY(-4px) rotate(-8deg);
+  }
+}
+
+/* Open interactive "+" slot inviting the visitor to place the next edge case into the shelf. */
+.addTileButton {
+  width: 54px;
+  height: 54px;
+  margin-bottom: 10px;
+  padding: 0;
+  border: 1.5px dashed var(--color-iris);
+  border-radius: 3px;
+  background: var(--color-background);
+  color: var(--color-iris);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 200ms var(--ease-out),
+    transform 240ms var(--ease-out),
+    border-color 200ms var(--ease-out);
+}
+
+.addPlusIcon {
+  width: 18px;
+  height: 18px;
+  transition: transform 280ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .addTileButton:hover {
+    background: #f3f4ff;
+    transform: translateY(-3px);
+  }
+
+  .addTileButton:hover .addPlusIcon {
+    transform: rotate(90deg);
+  }
+}
+
+.addTileButton:active {
+  transform: scale(0.95);
+}
+
+.slotIndex,
+.openIndex {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11.5px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.slotIndex {
+  font-weight: 450;
+  color: var(--color-subtle);
+}
+
+.specimenSlot[data-added="true"] .slotIndex {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.openIndex {
+  font-weight: 500;
+  color: var(--color-iris);
+}
+
+.shelfStatus {
+  margin-top: 20px;
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+}
+
+.statusHint {
+  color: var(--color-subtle);
+}
+
+.statusText {
+  color: var(--color-muted);
+}
+
+.statusNumber {
+  font-weight: 550;
+  color: var(--color-iris);
+}
+
+.resetButton {
+  padding: 2px 6px;
+  border: 0;
+  border-bottom: 1px solid var(--color-line-strong);
+  background: transparent;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--color-subtle);
+  transition:
+    color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .resetButton:hover {
+    color: var(--color-text);
+    border-color: var(--color-text);
+  }
+}
+
+/* Closing action pair anchored calmly beneath the growing collection. */
+.actionsReveal {
+  margin-top: clamp(32px, 4.5vh, 44px);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.githubAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 22px;
+  border-radius: 4px;
+  background: var(--color-text);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: background-color 220ms var(--ease-out);
+}
+
+.githubIcon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.actionEscape {
+  width: 14px;
+  height: 14px;
+  margin-left: 2px;
+  flex-shrink: 0;
+  opacity: 0.85;
+  transition:
+    transform 240ms var(--ease-out),
+    opacity 200ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .githubAction:hover {
+    background: var(--color-iris);
+  }
+
+  .githubAction:hover .actionEscape {
+    opacity: 1;
+    transform: translate(2px, -2px);
+  }
+}
+
+.contributeLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+  transition: color 220ms var(--ease-out);
+}
+
+.contributeLink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  height: 1px;
+  background: var(--color-line-strong);
+  transition: background-color 220ms var(--ease-out);
+}
+
+.contributeIcon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  transition: transform 240ms var(--ease-out);
+}
+
+/* Once the visitor places a specimen onto the shelf, gently illuminate the real contribution link. */
+.section:has(.collectionStage[data-contributed="true"]) .contributeLink {
+  color: var(--color-iris);
+}
+
+.section:has(.collectionStage[data-contributed="true"]) .contributeLink::after {
+  background: var(--color-iris);
+}
+
+@media (hover: hover) {
+  .contributeLink:hover {
+    color: var(--color-iris);
+  }
+
+  .contributeLink:hover::after {
+    background: var(--color-iris);
+  }
+
+  .contributeLink:hover .contributeIcon {
+    transform: translate(2px, -2px);
+  }
+}
+
+/* Purpose-built progressive scroll reveal choreography driven by ScrollRevealObserver. */
+.topRuleWrap[data-reveal="armed"] .topRule {
+  transform: scaleX(0);
+}
+
+.topRuleWrap[data-reveal="visible"] .topRule {
+  animation: rule-open-center 680ms 0ms var(--ease-out) both;
+}
+
+.header[data-reveal="armed"] .headingLineTop,
+.header[data-reveal="armed"] .headingLineBottom {
+  transform: translateY(120%);
+}
+
+.header[data-reveal="armed"] .headingOpenWord {
+  letter-spacing: -0.06em;
+}
+
+.header[data-reveal="armed"] .summary {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.header[data-reveal="visible"] .headingLineTop {
+  animation: line-unmask 580ms 0ms var(--ease-out) both;
+}
+
+.header[data-reveal="visible"] .headingLineBottom {
+  animation: line-unmask 600ms 90ms var(--ease-out) both;
+}
+
+.header[data-reveal="visible"] .headingOpenWord {
+  animation: word-open 680ms 150ms var(--ease-out) both;
+}
+
+.header[data-reveal="visible"] .summary {
+  animation: soft-rise 520ms 200ms var(--ease-out) both;
+}
+
+.collectionStage[data-reveal="armed"] .shelfBaseline {
+  transform: scaleX(0);
+}
+
+.collectionStage[data-reveal="armed"] .archiveLead,
+.collectionStage[data-reveal="armed"] .specimenSlot[data-added="false"],
+.collectionStage[data-reveal="armed"] .openSlot,
+.collectionStage[data-reveal="armed"] .shelfStatus {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.collectionStage[data-reveal="visible"] .shelfBaseline {
+  animation: rule-extend-left 620ms 0ms var(--ease-out) both;
+}
+
+.collectionStage[data-reveal="visible"] .archiveLead {
+  animation: soft-rise 460ms 60ms var(--ease-out) both;
+}
+
+.collectionStage[data-reveal="visible"] .specimenSlot[data-added="false"] {
+  animation: soft-rise 480ms calc(110ms + var(--slot-order, 0) * 55ms)
+    var(--ease-out) both;
+}
+
+.collectionStage[data-reveal="visible"] .openSlot {
+  animation: open-slot-arrive 540ms 340ms var(--ease-out) both;
+}
+
+.collectionStage[data-reveal="visible"] .shelfStatus {
+  animation: soft-rise 460ms 410ms var(--ease-out) both;
+}
+
+.actionsReveal[data-reveal="armed"] .actions {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.actionsReveal[data-reveal="visible"] .actions {
+  animation: soft-rise 500ms 120ms var(--ease-out) both;
+}
+
+@keyframes rule-open-center {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes rule-extend-left {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes line-unmask {
+  from {
+    transform: translateY(120%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes word-open {
+  from {
+    letter-spacing: -0.06em;
+  }
+  to {
+    letter-spacing: -0.024em;
+  }
+}
+
+@keyframes soft-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes open-slot-arrive {
+  from {
+    opacity: 0;
+    transform: translate(10px, -6px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes specimen-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes index-pop {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile & narrow tablet: balanced centered finale with compact, touch-friendly growing shelf. */
+@media (max-width: 859px) {
+  .inner {
+    padding: 0 var(--layout-gutter) 88px;
+  }
+
+  .stage {
+    padding-top: 56px;
+  }
+
+  .heading {
+    font-size: clamp(36px, 10vw, 48px);
+    line-height: 1.05;
+  }
+
+  .summary {
+    margin-top: 16px;
+    font-size: 15.5px;
+    max-width: 32ch;
+  }
+
+  .collectionStage {
+    margin-top: 38px;
+  }
+
+  .shelfRow {
+    gap: 8px;
+    padding: 6px 8px 0;
+  }
+
+  .shelfBaseline {
+    bottom: 24px;
+  }
+
+  .archiveLead {
+    width: 30px;
+    gap: 14px;
+  }
+
+  .archiveTicks {
+    height: 46px;
+    gap: 4px;
+    padding-bottom: 10px;
+  }
+
+  .archiveTick[data-depth="0"] {
+    display: none;
+  }
+
+  .archiveTick[data-depth="1"] {
+    height: 14px;
+  }
+
+  .archiveTick[data-depth="2"] {
+    height: 20px;
+  }
+
+  .archiveTick[data-depth="3"] {
+    height: 27px;
+  }
+
+  .archiveTick[data-depth="4"] {
+    height: 34px;
+  }
+
+  .specimenSlot,
+  .openSlot {
+    width: 48px;
+    gap: 14px;
+  }
+
+  /* Keep narrow viewports cleanly inside 342px while still visually growing on the first tap. */
+  .collectionStage[data-added-count="0"] .specimenSlot:nth-last-child(n + 5) {
+    display: none;
+  }
+
+  .specimenSlot:nth-last-child(n + 6) {
+    display: none;
+  }
+
+  .tileFrame {
+    width: 46px;
+    height: 46px;
+    padding-bottom: 10px;
+  }
+
+  .tile {
+    width: 44px;
+    height: 44px;
+  }
+
+  .neutralNotch {
+    width: 12px;
+    height: 12px;
+  }
+
+  .glacierRule {
+    top: 8px;
+    bottom: 8px;
+    right: 11px;
+  }
+
+  .shearTop {
+    height: 23px;
+  }
+
+  .shearBottom {
+    height: 18px;
+    transform: translateX(3px);
+  }
+
+  .nestedCore {
+    inset: 12px;
+  }
+
+  .cornerMark {
+    left: 8px;
+    bottom: 8px;
+    width: 11px;
+    height: 11px;
+  }
+
+  .addTileButton {
+    width: 46px;
+    height: 46px;
+    margin-bottom: 10px;
+  }
+
+  .slotIndex,
+  .openIndex {
+    font-size: 11px;
+  }
+
+  .shelfStatus {
+    margin-top: 18px;
+    font-size: 11.5px;
+  }
+
+  .actionsReveal {
+    margin-top: 30px;
+    width: 100%;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .githubAction {
+    width: 100%;
+    max-width: 244px;
+  }
+}

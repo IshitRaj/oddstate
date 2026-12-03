@@ -1,0 +1,47 @@
+{
+  "id": "abort-signal-late-listener",
+  "title": "An AbortSignal does not replay abort for late listeners",
+  "summary": "An abort listener added after cancellation never sees the past event. Check the signal’s current state before starting work.",
+  "category": "web-platform",
+  "references": [
+    {
+      "kind": "specification",
+      "title": "DOM Standard: AbortSignal interface",
+      "url": "https://dom.spec.whatwg.org/#abortsignal"
+    },
+    {
+      "kind": "specification",
+      "title": "DOM Standard: Signal abort",
+      "url": "https://dom.spec.whatwg.org/#abortsignal-signal-abort"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "A cancellation reason passed unchanged to AbortController.abort()."
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "format": "json",
+      "role": "expected",
+      "description": "Listener call counts for registration before and after abort, and the state stored on the signal."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "3c9f0cac47e2fac2082d96d2fdcd59c4136bd2576100031f402d0787f01386d5"
+    }
+  }
+}

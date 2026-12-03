@@ -1,0 +1,53 @@
+{
+  "id": "formdata-blob-filename",
+  "title": "FormData gives an unnamed Blob the filename blob",
+  "summary": "Appending a bare Blob creates a multipart file part named blob. Pass a filename explicitly when the receiving service uses it.",
+  "category": "web-platform",
+  "references": [
+    {
+      "kind": "specification",
+      "title": "XMLHttpRequest Standard: FormData.append()",
+      "url": "https://xhr.spec.whatwg.org/#dom-formdata-append"
+    },
+    {
+      "kind": "specification",
+      "title": "HTML Standard: creating a form entry",
+      "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#create-an-entry"
+    },
+    {
+      "kind": "specification",
+      "title": "RFC 7578: Content-Disposition and filenames",
+      "url": "https://www.rfc-editor.org/rfc/rfc7578.html#section-4.2"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Tests Node’s Request multipart serialisation and parsing. The generated boundary is intentionally unspecified."
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "CSV content, media type, multipart field and explicit filename. Both variants send the same bytes."
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "format": "json",
+      "role": "expected",
+      "description": "The filename that appears in each file part and its Content-Disposition header."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "fd0f85e98c4aaea39046cc724fc28a7023461c79ce792a1fd64c5db056e6cb0b"
+    }
+  }
+}

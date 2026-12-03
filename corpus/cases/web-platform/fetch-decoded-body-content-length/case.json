@@ -1,0 +1,61 @@
+{
+  "id": "fetch-decoded-body-content-length",
+  "category": "web-platform",
+  "title": "Fetch can decode a gzip body while retaining its encoded Content-Length",
+  "summary": "Node’s fetch exposes decoded bytes for a gzip response. Content-Length stays the size of the encoded representation.",
+  "relatedCases": ["gzip-concatenated-members"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "RFC 9110: Content-Length",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-8.6"
+    },
+    {
+      "kind": "specification",
+      "title": "WHATWG Fetch: handling content codings",
+      "url": "https://fetch.spec.whatwg.org/#concept-http-network-fetch"
+    },
+    {
+      "kind": "documentation",
+      "title": "Undici issue #2514: compressed response headers after decoding",
+      "url": "https://github.com/nodejs/undici/issues/2514"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Uses Node’s global fetch with the workspace’s pinned Undici MockAgent. Both responses are offline."
+  },
+  "fixtures": [
+    {
+      "id": "gzip-response",
+      "file": "body.bin",
+      "description": "Exact gzip bytes for twelve repetitions of the sample line. Serve with Content-Encoding gzip and a Content-Length of 51.",
+      "format": "binary",
+      "role": "input"
+    },
+    {
+      "id": "input",
+      "file": "input.json",
+      "description": "Origin, request paths and the plaintext line and repetition count.",
+      "format": "json",
+      "role": "input"
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "description": "Encoded and decoded lengths in bytes.",
+      "format": "json",
+      "role": "expected"
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "6e6f4e19412e3a152e6ff29a936ca6e7a6b60642bdf1235f1a39967793746c4f"
+    }
+  }
+}

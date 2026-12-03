@@ -1,0 +1,1 @@
+CREATE TABLE imports (row_id INTEGER PRIMARY KEY, text_id TEXT, numeric_id NUMERIC);

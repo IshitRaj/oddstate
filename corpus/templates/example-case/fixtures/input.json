@@ -1,0 +1,4 @@
+{
+  "bare": "q=a+b",
+  "encoded": "q=a%2Bb"
+}

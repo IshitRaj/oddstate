@@ -1,0 +1,56 @@
+{
+  "id": "sqlite-unique-allows-multiple-nulls",
+  "category": "databases",
+  "title": "SQLite UNIQUE allows multiple NULL values",
+  "summary": "A UNIQUE constraint rejects a repeated assigned reference and permits multiple rows whose reference is NULL.",
+  "relatedCases": ["sqlite-not-in-null"],
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "SQLite: UNIQUE constraints and NULL handling",
+      "url": "https://www.sqlite.org/lang_createtable.html#uniqueconst"
+    },
+    {
+      "kind": "documentation",
+      "title": "SQLite: NULL handling compared across engines",
+      "url": "https://www.sqlite.org/nulls.html"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Exercises a single nullable reference column in SQLite. Other databases can have different defaults."
+  },
+  "fixtures": [
+    {
+      "id": "queue-schema",
+      "file": "setup.txt",
+      "description": "SQLite schema for an outgoing queue with a nullable unique remote reference.",
+      "format": "text",
+      "role": "input"
+    },
+    {
+      "id": "input",
+      "file": "input.json",
+      "description": "Two jobs without a remote reference and two attempts to use the same assigned reference.",
+      "format": "json",
+      "role": "input"
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "description": "Stored references, in insertion order, and the duplicate constraint code.",
+      "format": "json",
+      "role": "expected"
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "6c62fa8d834aa1f286c20eb50c2c816ed76621fd5c34a93318e70bbfa9d335f9"
+    }
+  }
+}

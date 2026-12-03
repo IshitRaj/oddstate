@@ -1,0 +1,2 @@
+CREATE TABLE payments (kind TEXT, cents INTEGER);
+INSERT INTO payments VALUES ('settled', 200), ('settled', -200), ('pending', NULL);

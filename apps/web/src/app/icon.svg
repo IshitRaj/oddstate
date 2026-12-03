@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <style>
+    .mark {
+      fill: #1c1c1c;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .mark {
+        fill: #ffffff;
+      }
+    }
+  </style>
+  <g transform="translate(2 7)">
+    <path
+      class="mark"
+      d="M0 0h17.3v6.8H7.7v36.4h9.6V50H0V0ZM42.7 0H60v50H42.7v-6.8h9.6V6.8h-9.6V0Z"
+    />
+    <rect
+      class="mark"
+      x="17.4"
+      y="20.4"
+      width="19.5"
+      height="19.5"
+      transform="rotate(13.2 27.15 30.15)"
+    />
+    <circle cx="41.7" cy="15.1" r="4.25" fill="#4145F5" />
+  </g>
+</svg>

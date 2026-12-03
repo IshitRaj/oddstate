@@ -1,0 +1,53 @@
+{
+  "id": "url-idna-unicode-hostname",
+  "category": "web-platform",
+  "title": "A Unicode HTTPS hostname serialises as ASCII in new URL()",
+  "summary": "WHATWG URL parsing applies domain-to-ASCII conversion to HTTPS hosts. A Unicode spelling and its Punycode form can produce the same hostname and origin.",
+  "references": [
+    {
+      "kind": "specification",
+      "title": "WHATWG URL: domain to ASCII",
+      "url": "https://url.spec.whatwg.org/#concept-domain-to-ascii"
+    },
+    {
+      "kind": "specification",
+      "title": "Unicode UTS #46: IDNA Compatibility Processing",
+      "url": "https://www.unicode.org/reports/tr46/"
+    },
+    {
+      "kind": "documentation",
+      "title": "Node.js: URL constructor and domainToUnicode()",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/url.html#new-urlinput-base"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Uses HTTPS example domains without network activity. Node’s domainToUnicode() is used for the reverse display conversion."
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "description": "A Unicode HTTPS URL, its ASCII spelling and a distinct ASCII control.",
+      "format": "json",
+      "role": "input"
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "description": "Canonical ASCII host, canonical URL, origin and decoded display host.",
+      "format": "json",
+      "role": "expected"
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "afb39a5f80e0194cfa0906b6d6f4e1bf2ef6156fd207f4d6e9d412e1d8350682"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+# Preserve the deliberate formatting in the agent instructions' code examples.
+AGENTS.md
+pnpm-lock.yaml
+# Case and template fixture bytes are authoritative, including whitespace and line endings.
+corpus/**/fixtures/**
+
+# Release outputs are generated and checksummed.
+/artifacts/
+# Preserve original license texts.
+/licenses/

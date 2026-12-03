@@ -1,0 +1,4 @@
+{
+  "remote": "file://nas/exports/orders.csv",
+  "local": "file:///C:/exports/orders.csv"
+}

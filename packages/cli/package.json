@@ -1,0 +1,41 @@
+{
+  "name": "oddstate",
+  "version": "0.1.0",
+  "description": "Offline CLI for software edge cases and byte-exact test fixtures",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/IshitRaj/oddstate.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/IshitRaj/oddstate/tree/main/packages/cli",
+  "bugs": {
+    "url": "https://github.com/IshitRaj/oddstate/issues"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "files": [
+    "dist",
+    "LICENSE"
+  ],
+  "bin": {
+    "oddstate": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc && node -e \"require('node:fs').chmodSync('dist/index.js', 0o755)\"",
+    "typecheck": "pnpm --filter @oddstate/core declarations && tsc --noEmit",
+    "test": "pnpm --filter oddstate... build && pnpm test:built",
+    "test:built": "tsc --project test/tsconfig.json && node --test test/*.test.mts",
+    "prepack": "node ../../scripts/release/require-preparation.mts",
+    "prepublishOnly": "node ../../scripts/release/require-preparation.mts"
+  },
+  "dependencies": {
+    "@oddstate/core": "workspace:0.1.0"
+  }
+}

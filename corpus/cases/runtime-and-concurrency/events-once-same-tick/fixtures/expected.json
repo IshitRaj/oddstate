@@ -1,0 +1,9 @@
+{
+  "first": [
+    "job-42"
+  ],
+  "second": [
+    "accepted"
+  ],
+  "lateError": "AbortError"
+}

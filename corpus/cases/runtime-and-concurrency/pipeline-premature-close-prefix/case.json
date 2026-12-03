@@ -1,0 +1,49 @@
+{
+  "id": "pipeline-premature-close-prefix",
+  "category": "runtime-and-concurrency",
+  "title": "A stream pipeline can receive bytes and still fail with premature close",
+  "summary": "Destroying the source before its normal end makes pipeline() reject with ERR_STREAM_PREMATURE_CLOSE, even after some bytes reached the destination.",
+  "relatedCases": ["writable-backpressure-accepted-chunk"],
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "Node.js: stream.pipeline()",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/stream.html#streampipelinesource-transforms-destination-callback"
+    },
+    {
+      "kind": "documentation",
+      "title": "Node.js: ERR_STREAM_PREMATURE_CLOSE",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/errors.html#err_stream_premature_close"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Uses in-memory PassThrough streams. The test waits for a delivered chunk before ending or destroying the source."
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "description": "A common prefix sent before clean end or premature destruction.",
+      "format": "json",
+      "role": "input"
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "description": "The pipeline error code when the source closes without ending.",
+      "format": "json",
+      "role": "expected"
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "c80552ec5af4b2719cf8909162d23fc987e506cac862b1e056650c9f75c18b3b"
+    }
+  }
+}

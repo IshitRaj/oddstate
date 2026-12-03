@@ -1,0 +1,17 @@
+{
+  "defaultRows": [
+    {
+      "customer": "A41",
+      "phone": "555-0142"
+    }
+  ],
+  "groupedRows": [
+    {
+      "customer": "A41",
+      "phone": [
+        "555-0101",
+        "555-0142"
+      ]
+    }
+  ]
+}

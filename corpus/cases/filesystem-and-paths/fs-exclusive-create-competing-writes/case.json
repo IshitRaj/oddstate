@@ -1,0 +1,48 @@
+{
+  "id": "fs-exclusive-create-competing-writes",
+  "category": "filesystem-and-paths",
+  "title": "The wx flag lets one writer create a shared destination",
+  "summary": "Competing writes with the wx flag cannot both win. One creates the file and the other fails with EEXIST without overwriting it.",
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "Node.js: File system flags w and wx",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/fs.html#file-system-flags"
+    },
+    {
+      "kind": "specification",
+      "title": "POSIX open(): O_CREAT and O_EXCL",
+      "url": "https://pubs.opengroup.org/onlinepubs/9799919799/functions/open.html"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Uses two concurrent writes to a new path on a local temporary filesystem. The winner is intentionally unspecified."
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "description": "Two different candidate contents for one output file.",
+      "format": "json",
+      "role": "input"
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "description": "Counts and error code for losing a create race.",
+      "format": "json",
+      "role": "expected"
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "b31dacb05858fd10b55e80e63d2010816915ef3e0aad0c5c0750202f0bf0683b"
+    }
+  }
+}

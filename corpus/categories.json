@@ -1,0 +1,37 @@
+[
+  {
+    "id": "data-formats",
+    "title": "Data formats",
+    "description": "How structured data changes when it crosses format and parser boundaries."
+  },
+  {
+    "id": "databases",
+    "title": "Databases",
+    "description": "How query semantics, constraints and connection settings affect stored data and query results."
+  },
+  {
+    "id": "dates-and-times",
+    "title": "Dates and times",
+    "description": "Calendar values, instants, time zones and clock changes."
+  },
+  {
+    "id": "filesystem-and-paths",
+    "title": "Filesystem and paths",
+    "description": "Path interpretation, file URLs and the behaviour of open file handles."
+  },
+  {
+    "id": "runtime-and-concurrency",
+    "title": "Runtime and concurrency",
+    "description": "How memory views, event ordering and execution contexts affect programs."
+  },
+  {
+    "id": "text-and-encoding",
+    "title": "Text and encoding",
+    "description": "How byte sequences, code points and string representations affect text processing."
+  },
+  {
+    "id": "web-platform",
+    "title": "Web platform",
+    "description": "Behaviour specified by web APIs and formats."
+  }
+]

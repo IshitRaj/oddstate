@@ -1,0 +1,5 @@
+{
+  "base": "C:\\jobs\\nightly",
+  "driveRelative": "C:reports\\daily.csv",
+  "driveAbsolute": "C:\\reports\\daily.csv"
+}

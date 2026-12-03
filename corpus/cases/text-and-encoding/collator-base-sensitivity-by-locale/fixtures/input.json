@@ -1,0 +1,15 @@
+{
+  "locales": [
+    "de",
+    "sv"
+  ],
+  "comparison": [
+    "a",
+    "ä"
+  ],
+  "words": [
+    "Zoll",
+    "Ähre",
+    "Apfel"
+  ]
+}

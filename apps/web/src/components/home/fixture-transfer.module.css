@@ -1,0 +1,654 @@
+.section {
+  background: var(--color-background);
+}
+
+.inner {
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: clamp(64px, 9vh, 108px) var(--layout-gutter)
+    clamp(104px, 13vh, 152px);
+}
+
+/* Unified editorial header: light lead stepping into crisp Charcoal + mono focal word. */
+.header {
+  max-width: 560px;
+}
+
+.heading {
+  margin: 0;
+  font-size: clamp(32px, 3.8vw, 46px);
+  line-height: 1.08;
+  letter-spacing: -0.038em;
+  color: var(--color-text);
+}
+
+.headingMask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.headingLead,
+.headingTurn {
+  display: inline-block;
+}
+
+.headingLead {
+  font-weight: 340;
+  letter-spacing: -0.034em;
+  color: #70707c;
+}
+
+.headingTurn {
+  margin-top: 0.04em;
+  font-weight: 530;
+  color: var(--color-text);
+}
+
+.headingCodeWord {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.93em;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  color: var(--color-text);
+}
+
+.headingCodeRule {
+  position: absolute;
+  right: 0;
+  bottom: 0.04em;
+  left: 0;
+  height: 2.5px;
+  background: var(--color-iris);
+  transform-origin: left center;
+}
+
+.summary {
+  margin: 18px 0 0;
+  max-width: 48ch;
+  font-size: 16px;
+  line-height: 1.56;
+  letter-spacing: -0.01em;
+  color: var(--color-muted);
+  text-wrap: pretty;
+}
+
+/* Open hairline-anchored 3-way band with bespoke Oddstate icons and no card boxes. */
+.tracksBand {
+  position: relative;
+  margin-top: clamp(36px, 5vh, 48px);
+}
+
+.bandRule {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: var(--color-line);
+  transform-origin: left center;
+}
+
+.tracks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(28px, 4.5vw, 56px);
+}
+
+.trackSlot {
+  min-width: 0;
+}
+
+.trackButton {
+  position: relative;
+  width: 100%;
+  padding: 28px 0 30px;
+  border: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  color: var(--color-text);
+}
+
+.trackButton:focus-visible {
+  outline: 2px solid var(--color-iris);
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
+/* Precision active rule riding directly on top of the continuous band hairline. */
+.activeRule {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--color-text);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 320ms var(--ease-out);
+}
+
+.trackButton[data-active="true"] .activeRule {
+  transform: scaleX(1);
+}
+
+.emblemFrame {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  transition: transform 280ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .trackButton:hover .emblemFrame {
+    transform: translateY(-2px);
+  }
+}
+
+.trackEmblem {
+  width: 36px;
+  height: 36px;
+  display: block;
+}
+
+.trackTitle {
+  margin-top: 20px;
+  font-size: 19px;
+  font-weight: 520;
+  line-height: 1.2;
+  letter-spacing: -0.024em;
+  color: #545460;
+  transition: color 200ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .trackButton:hover .trackTitle {
+    color: var(--color-text);
+  }
+}
+
+.trackButton[data-active="true"] .trackTitle {
+  color: var(--color-text);
+}
+
+.trackDescription {
+  margin-top: 8px;
+  max-width: 28ch;
+  font-size: 14.5px;
+  line-height: 1.54;
+  letter-spacing: -0.008em;
+  color: var(--color-muted);
+  text-wrap: pretty;
+}
+
+.mobileDescription {
+  display: none;
+}
+
+/* Shared concrete corpus detail strip: pure hairlines and crisp monospace, no fake chrome. */
+.detailStrip {
+  position: relative;
+}
+
+.detailRuleTop,
+.detailRuleBottom {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: var(--color-line);
+  transform-origin: left center;
+}
+
+.detailContent {
+  padding: 18px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.detailContent[hidden] {
+  display: none;
+}
+
+.detailContent[data-switched="true"] {
+  animation: detail-enter 280ms var(--ease-out) both;
+}
+
+.snippetReveal {
+  min-width: 0;
+}
+
+.actionsReveal {
+  flex-shrink: 0;
+}
+
+.snippetGroup {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.accentSquare {
+  width: 8px;
+  height: 8px;
+  border-radius: 1.5px;
+  flex-shrink: 0;
+}
+
+.accentSquare[data-accent="glacier"] {
+  background: var(--color-glacier);
+  box-shadow: inset 0 0 0 1px rgba(28, 28, 28, 0.16);
+}
+
+.accentSquare[data-accent="bubblegum"] {
+  background: var(--color-bubblegum);
+  box-shadow: inset 0 0 0 1px rgba(28, 28, 28, 0.14);
+}
+
+.accentSquare[data-accent="iris"] {
+  background: var(--color-iris);
+}
+
+.snippetPrefix {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--color-subtle);
+  flex-shrink: 0;
+}
+
+.snippetCode {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.detailActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.copyButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--color-muted);
+  transition: color 180ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .copyButton:hover {
+    color: var(--color-text);
+  }
+}
+
+.copyIcon {
+  width: 14px;
+  height: 14px;
+}
+
+.actionDivider {
+  width: 1px;
+  height: 14px;
+  background: var(--color-line-strong);
+}
+
+.docsLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+  transition: color 180ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .docsLink:hover {
+    color: var(--color-iris);
+  }
+}
+
+.docsIcon {
+  width: 14px;
+  height: 14px;
+  transition: transform 220ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .docsLink:hover .docsIcon {
+    transform: translate(2px, -2px);
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Element-level scroll reveal choreography: crisp line draws and structural reveals. */
+.header[data-reveal="armed"] .headingLead,
+.header[data-reveal="armed"] .headingTurn {
+  transform: translateY(120%);
+}
+
+.header[data-reveal="armed"] .headingCodeRule {
+  transform: scaleX(0);
+}
+
+.header[data-reveal="armed"] .summary {
+  opacity: 0;
+  clip-path: inset(0 14% 0 0);
+}
+
+.header[data-reveal="visible"] .headingLead {
+  animation: text-unmask 580ms 0ms var(--ease-out) both;
+}
+
+.header[data-reveal="visible"] .headingTurn {
+  animation: text-unmask 580ms 90ms var(--ease-out) both;
+}
+
+.header[data-reveal="visible"] .headingCodeRule {
+  animation: rule-draw 460ms 280ms var(--ease-out) both;
+}
+
+.header[data-reveal="visible"] .summary {
+  animation: prose-unmask 520ms 200ms var(--ease-out) both;
+}
+
+.tracksBand[data-reveal="armed"] .bandRule {
+  transform: scaleX(0);
+}
+
+.tracksBand[data-reveal="armed"] .trackSlot,
+.tracksBand[data-reveal="armed"] .mobileDescription {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.tracksBand[data-reveal="visible"] .bandRule {
+  animation: rule-draw 560ms 0ms var(--ease-out) both;
+}
+
+.tracksBand[data-reveal="visible"] .trackSlot {
+  animation: track-rise 460ms calc(90ms + var(--track-index, 0) * 85ms)
+    var(--ease-out) both;
+}
+
+.tracksBand[data-reveal="visible"] .mobileDescription {
+  animation: track-rise 420ms 240ms var(--ease-out) both;
+}
+
+.detailStrip[data-reveal="armed"] .detailRuleTop,
+.detailStrip[data-reveal="armed"] .detailRuleBottom {
+  transform: scaleX(0);
+}
+
+.detailStrip[data-reveal="armed"] .snippetReveal {
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+}
+
+.detailStrip[data-reveal="armed"] .actionsReveal {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.detailStrip[data-reveal="visible"] .detailRuleTop {
+  animation: rule-draw 580ms 0ms var(--ease-out) both;
+}
+
+.detailStrip[data-reveal="visible"] .detailRuleBottom {
+  animation: rule-draw 580ms 110ms var(--ease-out) both;
+}
+
+.detailStrip[data-reveal="visible"] .snippetReveal {
+  animation: datum-scan 640ms 150ms var(--ease-out) both;
+}
+
+.detailStrip[data-reveal="visible"] .actionsReveal {
+  animation: actions-rise 480ms 300ms var(--ease-out) both;
+}
+
+/* Keep subsequent tab switches snappy once the initial scroll reveal has completed. */
+.detailStrip[data-reveal="visible"]
+  .detailContent[data-switched="true"]
+  .snippetReveal,
+.detailStrip[data-reveal="visible"]
+  .detailContent[data-switched="true"]
+  .actionsReveal {
+  animation: none;
+}
+
+@keyframes text-unmask {
+  from {
+    transform: translateY(120%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes prose-unmask {
+  from {
+    opacity: 0;
+    clip-path: inset(0 14% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
+
+@keyframes rule-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes track-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes detail-enter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes datum-scan {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
+
+@keyframes actions-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile & compact tablet: compact 3-up icon selector above active description & datum line. */
+@media (max-width: 859px) {
+  .inner {
+    padding: 56px var(--layout-gutter) 88px;
+  }
+
+  .header {
+    max-width: 420px;
+  }
+
+  .heading {
+    font-size: clamp(28px, 7.6vw, 36px);
+    line-height: 1.1;
+  }
+
+  .headingCodeRule {
+    height: 2px;
+  }
+
+  .summary {
+    margin-top: 14px;
+    max-width: 34ch;
+    font-size: 15px;
+  }
+
+  .tracksBand {
+    margin-top: 32px;
+  }
+
+  .tracks {
+    column-gap: 14px;
+  }
+
+  .trackButton {
+    padding: 20px 0 18px;
+  }
+
+  .emblemFrame,
+  .trackEmblem {
+    width: 30px;
+    height: 30px;
+  }
+
+  .trackTitle {
+    margin-top: 12px;
+    font-size: 15px;
+    letter-spacing: -0.02em;
+  }
+
+  .trackDescription {
+    display: none;
+  }
+
+  .mobileDescription {
+    display: block;
+    margin: 2px 0 20px;
+    font-size: 14.5px;
+    line-height: 1.54;
+    color: var(--color-muted);
+    max-width: 34ch;
+  }
+
+  .detailContent {
+    padding: 16px 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .snippetGroup {
+    gap: 10px;
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+
+  .snippetCode {
+    font-size: 12.5px;
+  }
+
+  .detailActions {
+    gap: 14px;
+  }
+}
+
+/* When scripting is disabled, reveal all three examples and documentation links cleanly. */
+@media (scripting: none) {
+  .detailContent[hidden] {
+    display: flex;
+  }
+
+  .detailContent + .detailContent {
+    border-top: 1px solid var(--color-line);
+  }
+
+  .copyButton,
+  .actionDivider {
+    display: none;
+  }
+
+  .activeRule {
+    display: none;
+  }
+
+  .trackTitle {
+    color: var(--color-text);
+  }
+}
+
+@media (max-width: 859px) and (scripting: none) {
+  .tracks {
+    grid-template-columns: 1fr;
+  }
+
+  .trackButton {
+    padding: 18px 0;
+  }
+
+  .trackDescription {
+    display: block;
+  }
+
+  .mobileDescription {
+    display: none;
+  }
+}

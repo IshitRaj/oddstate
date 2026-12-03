@@ -1,0 +1,55 @@
+{
+  "id": "worker-environment-snapshot",
+  "title": "A Worker keeps the environment from when it was created",
+  "summary": "By default, a Node Worker gets its own process.env copy. Updating the parent after Worker construction leaves the worker’s value unchanged.",
+  "category": "runtime-and-concurrency",
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "Node.js: Worker environment options",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/worker_threads.html#new-workerfilename-options"
+    },
+    {
+      "kind": "documentation",
+      "title": "Node.js: process.env",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/process.html#processenv"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Uses a Node worker thread with the default env option. A message gates worker reads so the ordering is independent of startup timing."
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "A synthetic environment key and values written before creation, after creation and inside the worker."
+    },
+    {
+      "id": "worker",
+      "file": "worker.txt",
+      "format": "text",
+      "role": "input",
+      "description": "CommonJS worker source. Start it with Worker’s eval option, then post the input key and workerWrite fields."
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "format": "json",
+      "role": "expected",
+      "description": "The value read and then written by the worker, alongside the parent’s independent value."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "ad551f521312be49cfd80c6b972320c4a4f3b11040aa1d4fe8ca129cbad74514"
+    }
+  }
+}

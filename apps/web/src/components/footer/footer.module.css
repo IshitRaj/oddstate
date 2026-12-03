@@ -1,0 +1,477 @@
+.footer {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-background);
+}
+
+/* Calm full-footer digital field starting strictly below the stepped top seam. */
+.pixelField {
+  position: absolute;
+  inset: 12px 0 0 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.pixelDesktop,
+.pixelMobile {
+  position: absolute;
+  display: block;
+}
+
+.pixelDesktop {
+  left: 50%;
+  bottom: 0;
+  width: 1920px;
+  height: 352px;
+  transform: translateX(-50%);
+}
+
+.pixelMobile {
+  display: none;
+}
+
+.inner {
+  --footer-identity-width: clamp(220px, 27%, 288px);
+  --footer-column-gap: clamp(32px, 5vw, 64px);
+  position: relative;
+  z-index: 1;
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: 0 var(--layout-gutter) clamp(72px, 9.5vh, 92px);
+}
+
+/* Stepped architectural closing seam echoing the Hero's fault datum rule, aligned to the index spine. */
+.seam {
+  position: relative;
+  height: 11px;
+  display: grid;
+  grid-template-columns:
+    calc(var(--footer-identity-width) + var(--footer-column-gap)) 1.5px
+    minmax(0, 1fr);
+  align-items: start;
+}
+
+.seamLow {
+  align-self: end;
+  display: block;
+  height: 1px;
+  background: var(--color-line);
+  transform-origin: right center;
+}
+
+.seamStep {
+  display: block;
+  width: 1.5px;
+  height: 11px;
+  background: var(--color-iris);
+  opacity: 0.72;
+  transform-origin: bottom center;
+}
+
+.seamHigh {
+  align-self: start;
+  display: block;
+  height: 1px;
+  background: var(--color-line);
+  transform-origin: left center;
+}
+
+/* Two-part architectural colophon: identity anchored left, compact horizontal index rows right. */
+.mainBand {
+  padding-top: clamp(28px, 4vh, 38px);
+  display: grid;
+  grid-template-columns: var(--footer-identity-width) minmax(0, 1fr);
+  column-gap: var(--footer-column-gap);
+  align-items: start;
+}
+
+.identityColumn {
+  display: flex;
+  align-items: flex-start;
+  padding-top: 2px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  color: var(--color-text);
+  transition: color 180ms var(--ease-out);
+}
+
+.mark {
+  width: 27px;
+  height: 22.5px;
+  color: var(--color-text);
+  transition: transform 320ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .brand:hover .mark {
+    transform: translateY(-1.5px);
+  }
+}
+
+/* Horizontal specimen-index rows replacing tall multi-column SaaS link blocks. */
+.indexColumn {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.indexRow {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 24px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.indexRow:first-child {
+  padding-top: 0;
+}
+
+.rowLabel {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12px;
+  font-weight: 450;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  color: var(--color-subtle);
+  transition: color 200ms var(--ease-out);
+}
+
+.indexRow:has(a:hover) .rowLabel,
+.indexRow:has(a:focus-visible) .rowLabel {
+  color: var(--color-text);
+}
+
+.linkList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: clamp(20px, 2.8vw, 34px);
+  row-gap: 2px;
+}
+
+.linkItem {
+  display: flex;
+}
+
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 480;
+  letter-spacing: -0.012em;
+  color: var(--color-text);
+  transition: color 180ms var(--ease-out);
+}
+
+.internalLink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  height: 1.25px;
+  background: var(--color-iris);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 240ms var(--ease-out);
+}
+
+.githubIcon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--color-text);
+  transition: color 180ms var(--ease-out);
+}
+
+.escapeIcon {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  opacity: 0.48;
+  transition:
+    transform 220ms var(--ease-out),
+    opacity 180ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .link:hover {
+    color: var(--color-iris);
+  }
+
+  .internalLink:hover::after {
+    transform: scaleX(1);
+  }
+
+  .link:hover .githubIcon {
+    color: var(--color-iris);
+  }
+
+  .link:hover .escapeIcon {
+    opacity: 1;
+    transform: translate(2px, -2px);
+  }
+}
+
+/* Quiet bottom baseline pairing the palette register colophon with a stepped back-to-top anchor. */
+.bottomBar {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.colophon {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.paletteRegister {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.chipGlacier,
+.chipBubblegum,
+.chipIris {
+  display: block;
+  width: 9px;
+  height: 3px;
+  border-radius: 1px;
+}
+
+.chipGlacier {
+  background: var(--color-glacier);
+}
+
+.chipBubblegum {
+  background: var(--color-bubblegum);
+}
+
+.chipIris {
+  background: var(--color-iris);
+}
+
+.colophonText {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11.5px;
+  font-weight: 450;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-subtle);
+}
+
+.topLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  text-decoration: none;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12px;
+  font-weight: 450;
+  letter-spacing: -0.015em;
+  color: var(--color-subtle);
+  transition: color 180ms var(--ease-out);
+}
+
+.topIcon {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  transition: transform 240ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .topLink:hover {
+    color: var(--color-iris);
+  }
+
+  .topLink:hover .topIcon {
+    transform: translateY(-2px);
+  }
+}
+
+/* Progressive scroll reveal choreography matching Oddstate's architectural datum grammar. */
+.seam[data-reveal="armed"] .seamLow,
+.seam[data-reveal="armed"] .seamHigh {
+  transform: scaleX(0);
+}
+
+.seam[data-reveal="armed"] .seamStep {
+  transform: scaleY(0);
+}
+
+.seam[data-reveal="visible"] .seamStep {
+  animation: step-rise 360ms 0ms var(--ease-out) both;
+}
+
+.seam[data-reveal="visible"] .seamLow {
+  animation: rule-draw 560ms 80ms var(--ease-out) both;
+}
+
+.seam[data-reveal="visible"] .seamHigh {
+  animation: rule-draw 620ms 100ms var(--ease-out) both;
+}
+
+.pixelField[data-reveal="armed"] {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.pixelField[data-reveal="visible"] {
+  animation: field-settle 760ms 120ms var(--ease-out) both;
+}
+
+.identityColumn[data-reveal="armed"],
+.indexRow[data-reveal="armed"],
+.bottomBar[data-reveal="armed"] {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.identityColumn[data-reveal="visible"] {
+  animation: footer-settle 460ms 80ms var(--ease-out) both;
+}
+
+.indexRow[data-reveal="visible"] {
+  animation: footer-settle 440ms calc(110ms + var(--row-order, 0) * 65ms)
+    var(--ease-out) both;
+}
+
+.bottomBar[data-reveal="visible"] {
+  animation: footer-settle 420ms 260ms var(--ease-out) both;
+}
+
+@keyframes step-rise {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes rule-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes footer-settle {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes field-settle {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Intentional mobile composition: stepped left seam, clean identity lead, crisp 2-column index bands. */
+@media (max-width: 859px) {
+  .inner {
+    --footer-identity-width: 36px;
+    --footer-column-gap: 0px;
+    padding: 0 var(--layout-gutter)
+      max(72px, calc(56px + env(safe-area-inset-bottom)));
+  }
+
+  .mainBand {
+    padding-top: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .identityColumn {
+    padding-top: 0;
+  }
+
+  .indexRow {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 14px 0 8px;
+  }
+
+  .indexRow:first-child {
+    border-top: 1px solid var(--color-line);
+    padding-top: 14px;
+  }
+
+  .rowLabel {
+    font-size: 11.5px;
+  }
+
+  .linkList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+    row-gap: 0;
+  }
+
+  .link {
+    width: 100%;
+    font-size: 14px;
+  }
+
+  .bottomBar {
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 599px) {
+  .pixelDesktop {
+    display: none;
+  }
+
+  .pixelMobile {
+    display: block;
+    left: 50%;
+    bottom: 0;
+    width: 600px;
+    height: 600px;
+    transform: translateX(-50%);
+  }
+}

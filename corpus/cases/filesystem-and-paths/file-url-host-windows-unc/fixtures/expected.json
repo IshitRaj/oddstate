@@ -1,0 +1,6 @@
+{
+  "remoteWindows": "\\\\nas\\exports\\orders.csv",
+  "localWindows": "C:\\exports\\orders.csv",
+  "localPosix": "/C:/exports/orders.csv",
+  "error": "ERR_INVALID_FILE_URL_HOST"
+}

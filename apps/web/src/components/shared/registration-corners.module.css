@@ -1,0 +1,36 @@
+.corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  animation: cornerIn 700ms 520ms var(--ease-out) backwards;
+}
+
+.start {
+  top: 0;
+  left: -22px;
+}
+
+.end {
+  bottom: 0;
+  right: -22px;
+}
+
+@keyframes cornerIn {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* The corners sit in the gutter, which is too narrow on phones. */
+@media (max-width: 680px) {
+  .corner {
+    display: none;
+  }
+}

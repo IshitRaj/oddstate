@@ -1,0 +1,54 @@
+{
+  "id": "emoji-grapheme-length",
+  "category": "text-and-encoding",
+  "title": "Emoji string length can differ from grapheme count",
+  "summary": "JavaScript length counts UTF-16 code units. Intl.Segmenter can count a joined emoji as one grapheme cluster.",
+  "relatedCases": ["unicode-normalized-keys"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript 2026: The String type",
+      "url": "https://tc39.es/ecma262/2026/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-string-type"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMA-402: Intl.Segmenter.prototype.segment",
+      "url": "https://tc39.es/ecma402/#sec-intl.segmenter.prototype.segment"
+    },
+    {
+      "kind": "specification",
+      "title": "Unicode Standard Annex #29: Default grapheme cluster boundaries",
+      "url": "https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "The reproducer uses Node's Intl.Segmenter with English locale and grapheme granularity."
+  },
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "ccb91c1493d6e6d8fc30214936fc9649df039ad77e74b3eaef4975276d5fe517"
+    }
+  },
+  "fixtures": [
+    {
+      "id": "display-labels",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "A joined emoji alone and followed by punctuation."
+    },
+    {
+      "id": "text-counts",
+      "file": "expected.json",
+      "format": "json",
+      "role": "expected",
+      "description": "Code unit counts, code point counts and grapheme segments for each label."
+    }
+  ]
+}

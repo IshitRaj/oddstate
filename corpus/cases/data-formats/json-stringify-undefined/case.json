@@ -1,0 +1,47 @@
+{
+  "id": "json-stringify-undefined",
+  "category": "data-formats",
+  "title": "JSON.stringify() omits undefined object properties",
+  "summary": "An undefined object property disappears from JSON, while an undefined array entry becomes null.",
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript 2026: JSON.stringify",
+      "url": "https://tc39.es/ecma262/2026/multipage/structured-data.html#sec-json.stringify"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMAScript 2026: SerializeJSONObject and SerializeJSONArray",
+      "url": "https://tc39.es/ecma262/2026/multipage/structured-data.html#sec-serializejsonobject"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24
+  },
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "5eb41f9018ddcf10b43e2712f90268a9895f5a081e9aa71357bc4e1e2d1e1760"
+    }
+  },
+  "fixtures": [
+    {
+      "id": "property-and-array-inputs",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "Set the named property to undefined and replace the array placeholder at undefinedIndex with undefined before serialising."
+    },
+    {
+      "id": "serialised-values",
+      "file": "expected.json",
+      "format": "json",
+      "role": "expected",
+      "description": "Exact JSON output for an undefined object property, an explicit null and an undefined array entry."
+    }
+  ]
+}

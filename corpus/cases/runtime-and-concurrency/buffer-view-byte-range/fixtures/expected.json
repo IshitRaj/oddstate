@@ -1,0 +1,13 @@
+{
+  "wholeBackingBytes": [
+    162,
+    0,
+    42,
+    255
+  ],
+  "payloadBytes": [
+    0,
+    42
+  ],
+  "payloadValue": 42
+}

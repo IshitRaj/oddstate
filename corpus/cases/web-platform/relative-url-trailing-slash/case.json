@@ -1,0 +1,47 @@
+{
+  "id": "relative-url-trailing-slash",
+  "category": "web-platform",
+  "title": "new URL() drops the last base segment without a trailing slash",
+  "summary": "Resolving a relative endpoint against /api/v1 gives a different path from resolving it against /api/v1/.",
+  "references": [
+    {
+      "kind": "specification",
+      "title": "WHATWG URL Standard: URL constructor",
+      "url": "https://url.spec.whatwg.org/#dom-url-url"
+    },
+    {
+      "kind": "specification",
+      "title": "WHATWG URL Standard: Basic URL parser, relative state",
+      "url": "https://url.spec.whatwg.org/#relative-state"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24
+  },
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "3b8cf78ddff4dffd8e439ab3645cfd5b5cb591497a12dd1c55f0b2226c5e31dc"
+    }
+  },
+  "fixtures": [
+    {
+      "id": "api-base-urls",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "A relative endpoint and two HTTPS bases that differ only by a trailing slash."
+    },
+    {
+      "id": "resolved-endpoints",
+      "file": "expected.json",
+      "format": "json",
+      "role": "expected",
+      "description": "Resolved endpoints with and without the version path segment."
+    }
+  ]
+}

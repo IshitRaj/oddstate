@@ -1,0 +1,48 @@
+{
+  "id": "json-reviver-deletes-array-slot",
+  "category": "data-formats",
+  "title": "A JSON.parse() reviver can leave a hole in an array",
+  "summary": "Returning undefined from the reviver deletes an array property while preserving the length and later indices.",
+  "relatedCases": ["json-stringify-undefined"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript: InternalizeJSONProperty",
+      "url": "https://tc39.es/ecma262/2026/multipage/structured-data.html#sec-internalizejsonproperty"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Array.prototype.map",
+      "url": "https://tc39.es/ecma262/2026/multipage/indexed-collections.html#sec-array.prototype.map"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24
+  },
+  "fixtures": [
+    {
+      "id": "queue-json",
+      "file": "queue.json",
+      "description": "Raw JSON with an explicit null between two job IDs. Feed the text to JSON.parse() with a reviver.",
+      "format": "json",
+      "role": "input"
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "description": "The preserved length and callback indices for the dense and sparse forms.",
+      "format": "json",
+      "role": "expected"
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "5dd4eb1c25bd9abdf4a0f237ea90b8775c1079255a04de2a1dc6494ee6f6876e"
+    }
+  }
+}

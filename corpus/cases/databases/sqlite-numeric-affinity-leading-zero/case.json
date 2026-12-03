@@ -1,0 +1,51 @@
+{
+  "id": "sqlite-numeric-affinity-leading-zero",
+  "category": "databases",
+  "title": "SQLite NUMERIC affinity can strip leading zeros from text IDs",
+  "summary": "Binding a JavaScript string does not guarantee text storage in a NUMERIC column. The same input in a TEXT column keeps its original digits.",
+  "relatedCases": ["json-integer-precision"],
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "SQLite: Type affinity and conversion rules",
+      "url": "https://www.sqlite.org/datatype3.html#type_affinity"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Uses ordinary SQLite tables with TEXT and NUMERIC affinity and string bindings."
+  },
+  "fixtures": [
+    {
+      "id": "columns",
+      "file": "setup.txt",
+      "description": "SQLite schema with a text identifier and a parallel NUMERIC column.",
+      "format": "text",
+      "role": "input"
+    },
+    {
+      "id": "input",
+      "file": "input.json",
+      "description": "Two digit-only labels that differ by padding and one alphanumeric control.",
+      "format": "json",
+      "role": "input"
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "description": "Stored values and SQLite storage types for the two affinities.",
+      "format": "json",
+      "role": "expected"
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "8427e932478f4b3bbe90e4af6614b944f7a9fc6949b538103cc1e383972c665f"
+    }
+  }
+}

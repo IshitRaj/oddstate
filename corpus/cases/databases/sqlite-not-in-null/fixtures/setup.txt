@@ -1,0 +1,5 @@
+CREATE TABLE shipments (id INTEGER PRIMARY KEY);
+CREATE TABLE holds (shipment_id INTEGER);
+
+INSERT INTO shipments (id) VALUES (101), (102);
+INSERT INTO holds (shipment_id) VALUES (101), (NULL);

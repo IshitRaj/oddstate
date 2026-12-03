@@ -1,0 +1,56 @@
+{
+  "id": "sqlite-abort-leaves-transaction-open",
+  "category": "databases",
+  "title": "A SQLite constraint error can leave earlier transaction writes in place",
+  "summary": "SQLite’s default ABORT conflict policy rolls back the failing statement and leaves the transaction active with earlier writes.",
+  "relatedCases": ["sqlite-replace-cascades-delete"],
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "SQLite: ABORT conflict resolution",
+      "url": "https://www.sqlite.org/lang_conflict.html"
+    },
+    {
+      "kind": "documentation",
+      "title": "SQLite transaction behaviour on errors",
+      "url": "https://www.sqlite.org/lang_transaction.html#response_to_errors_within_a_transaction"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Exercises a default UNIQUE conflict in a single explicit transaction using node:sqlite."
+  },
+  "fixtures": [
+    {
+      "id": "batch-setup",
+      "file": "setup.txt",
+      "description": "SQLite schema for an import and a row already present before the transaction.",
+      "format": "text",
+      "role": "input"
+    },
+    {
+      "id": "conflicting-batch",
+      "file": "batch.txt",
+      "description": "One multi-row INSERT. Its second row conflicts with the seeded code.",
+      "format": "text",
+      "role": "input"
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "description": "Rows before the transaction, and visible after the conflicting statement fails.",
+      "format": "json",
+      "role": "expected"
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "0fdee9c4a04030c90a1484be4da13609460c234f7b9b7403a8f5c2b0b83368c7"
+    }
+  }
+}

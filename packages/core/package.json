@@ -1,0 +1,48 @@
+{
+  "name": "@oddstate/core",
+  "version": "0.1.0",
+  "description": "Verified software edge cases, test fixtures, and browser search",
+  "type": "module",
+  "license": "MIT AND CC-BY-4.0 AND CC0-1.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/IshitRaj/oddstate.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/IshitRaj/oddstate/tree/main/packages/core",
+  "bugs": {
+    "url": "https://github.com/IshitRaj/oddstate/issues"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE.md",
+    "licenses"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./search": {
+      "types": "./dist/search.d.ts",
+      "import": "./dist/search.js"
+    }
+  },
+  "scripts": {
+    "build": "node ../../scripts/corpus/generate-core-data.mts && tsc",
+    "declarations": "tsc --emitDeclarationOnly",
+    "typecheck": "tsc --noEmit",
+    "test": "pnpm run build && pnpm test:built",
+    "test:built": "tsc --project test/tsconfig.json && node --test test/*.test.mts",
+    "prepack": "node ../../scripts/release/require-preparation.mts",
+    "prepublishOnly": "node ../../scripts/release/require-preparation.mts"
+  }
+}

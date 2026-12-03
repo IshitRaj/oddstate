@@ -1,0 +1,551 @@
+.section {
+  background: var(--color-background);
+}
+
+.inner {
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: clamp(44px, 6.5vh, 72px) var(--layout-gutter) clamp(48px, 7vh, 80px);
+}
+
+.statementRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(32px, 5vw, 64px);
+}
+
+/* Monumental typography-led statement anchoring the narrative pivot into the 80-case collection. */
+.statementGroup {
+  max-width: 810px;
+}
+
+.statement {
+  margin: 0;
+  font-size: clamp(30px, 3.8vw, 48px);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  color: var(--color-text);
+}
+
+.lineMask {
+  display: block;
+  overflow: hidden;
+  padding: 0.06em 0.08em 0.16em 0;
+  margin: -0.06em -0.08em -0.16em 0;
+}
+
+.line {
+  display: inline-block;
+}
+
+.lineMuted {
+  font-weight: 330;
+  letter-spacing: -0.034em;
+  color: #777784;
+}
+
+.lineMiddle {
+  margin-top: 0.03em;
+}
+
+.wordFocus {
+  font-weight: 530;
+  color: var(--color-text);
+}
+
+/* Tactile grained Bubblegum register tilted gently behind "break" as a restrained Oddstate signature. */
+.breakCluster {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.breakWord {
+  position: relative;
+  display: inline-block;
+  padding-inline: 0.08em;
+  margin-inline: -0.04em;
+}
+
+.breakPlate {
+  position: absolute;
+  inset: 0.08em -0.02em 0.06em;
+  border-radius: 3px;
+  background: var(--color-bubblegum);
+  overflow: hidden;
+  transform: rotate(-1.5deg);
+  transform-origin: left center;
+  z-index: 0;
+}
+
+.breakPlate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 120px 120px;
+  opacity: 0.085;
+  mix-blend-mode: multiply;
+}
+
+.breakInk {
+  position: relative;
+  z-index: 1;
+  font-weight: 540;
+  color: var(--color-text);
+}
+
+.lineTurn {
+  margin-top: 0.14em;
+  font-weight: 530;
+  color: var(--color-text);
+}
+
+/* Minimal Oddstate right-side echo: expected hairline square, 13.2-degree Glacier square, Iris dot. */
+.markWrap {
+  flex-shrink: 0;
+}
+
+.markSvg {
+  display: block;
+  overflow: visible;
+}
+
+.grainMultiply {
+  mix-blend-mode: multiply;
+}
+
+.markTiltedReveal {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: translate(6px, -3px) rotate(13.2deg);
+}
+
+.markTiltedHover,
+.markDot {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 320ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .markWrap:hover .markTiltedHover,
+  .section:has(.breakWord:hover) .markTiltedHover {
+    transform: translate(2px, -1px) rotate(3.8deg);
+  }
+
+  .markWrap:hover .markDot,
+  .section:has(.breakWord:hover) .markDot {
+    transform: translate(1.5px, -1.5px) scale(1.12);
+  }
+}
+
+/* Minimal "Primary sources" label paired inline with the Oddstate [ ] aperture strip. */
+.sourceStrip {
+  margin-top: clamp(36px, 5vh, 52px);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 18px;
+}
+
+.stripLabel {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12px;
+  font-weight: 480;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  color: var(--color-subtle);
+  white-space: nowrap;
+}
+
+.stripAperture {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 11px minmax(0, 1fr) 11px;
+  align-items: stretch;
+}
+
+.apertureBracket {
+  display: block;
+  border-top: 1.5px solid rgba(28, 28, 28, 0.28);
+  border-bottom: 1.5px solid rgba(28, 28, 28, 0.28);
+  pointer-events: none;
+}
+
+.apertureLeft {
+  border-left: 1.5px solid rgba(28, 28, 28, 0.28);
+}
+
+.apertureRight {
+  border-right: 1.5px solid rgba(28, 28, 28, 0.28);
+}
+
+.stripViewport {
+  overflow: hidden;
+  padding: 5px 0;
+}
+
+.stripTrack {
+  display: flex;
+  width: max-content;
+  animation: source-drift 38s linear infinite;
+}
+
+.stripViewport:hover .stripTrack,
+.stripViewport:focus-within .stripTrack {
+  animation-play-state: paused;
+}
+
+.stripGroup {
+  display: flex;
+  align-items: center;
+}
+
+/* Single-line borderless authority typography that snaps into Electric Iris [ ] brackets on hover. */
+.sourceLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  text-decoration: none;
+  color: var(--color-muted);
+  transition: color 180ms var(--ease-out);
+}
+
+.sourceLink::before,
+.sourceLink::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  bottom: 7px;
+  width: 5px;
+  border-top: 1.5px solid var(--color-iris);
+  border-bottom: 1.5px solid var(--color-iris);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 220ms var(--ease-out);
+}
+
+.sourceLink::before {
+  left: 2px;
+  border-left: 1.5px solid var(--color-iris);
+  transform: translateX(4px);
+}
+
+.sourceLink::after {
+  right: 2px;
+  border-right: 1.5px solid var(--color-iris);
+  transform: translateX(-4px);
+}
+
+.sourceName {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: clamp(14.5px, 1.35vw, 17px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+
+.sourceEscape {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  color: var(--color-iris);
+  opacity: 0;
+  transform: translate(-3px, 2px);
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 220ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .sourceLink:hover,
+  .sourceLink:focus-visible {
+    color: var(--color-text);
+  }
+
+  .sourceLink:hover::before,
+  .sourceLink:hover::after,
+  .sourceLink:focus-visible::before,
+  .sourceLink:focus-visible::after {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .sourceLink:hover .sourceEscape,
+  .sourceLink:focus-visible .sourceEscape {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+/* Signature Oddstate inner-mark divider (13.2-degree rotated square + Electric Iris dot). */
+.oddDivider {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  flex-shrink: 0;
+}
+
+.oddSquare {
+  fill: rgba(28, 28, 28, 0.24);
+}
+
+.oddDivider[data-accent="glacier"] .oddSquare {
+  fill: var(--color-glacier);
+}
+
+.oddDivider[data-accent="bubblegum"] .oddSquare {
+  fill: var(--color-bubblegum);
+}
+
+.oddDot {
+  fill: var(--color-iris);
+  opacity: 0.78;
+}
+
+/* Purpose-built progressive scroll reveal choreography picked up by ScrollRevealObserver. */
+.statementGroup[data-reveal="armed"] .line {
+  transform: translateY(120%);
+}
+
+.statementGroup[data-reveal="armed"] .breakPlate {
+  opacity: 0;
+  transform: scaleX(0) rotate(-1.5deg);
+}
+
+.statementGroup[data-reveal="visible"] .lineMask:nth-child(1) .line {
+  animation: line-unmask 580ms 0ms var(--ease-out) both;
+}
+
+.statementGroup[data-reveal="visible"] .lineMask:nth-child(2) .line {
+  animation: line-unmask 600ms 95ms var(--ease-out) both;
+}
+
+.statementGroup[data-reveal="visible"] .lineMask:nth-child(3) .line {
+  animation: line-unmask 620ms 195ms var(--ease-out) both;
+}
+
+.statementGroup[data-reveal="visible"] .breakPlate {
+  animation: plate-sweep 460ms 300ms var(--ease-out) both;
+}
+
+.markWrap[data-reveal="armed"] .markBase {
+  opacity: 0;
+}
+
+.markWrap[data-reveal="armed"] .markTiltedReveal {
+  opacity: 0;
+  transform: translate(0, 0) rotate(0deg);
+}
+
+.markWrap[data-reveal="armed"] .markDotReveal {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.35);
+}
+
+.markWrap[data-reveal="visible"] .markBase {
+  animation: soft-fade 420ms 160ms var(--ease-out) both;
+}
+
+.markWrap[data-reveal="visible"] .markTiltedReveal {
+  animation: mark-tilt-in 580ms 280ms var(--ease-out) both;
+}
+
+.markWrap[data-reveal="visible"] .markDotReveal {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dot-pop 400ms 480ms var(--ease-out) both;
+}
+
+.sourceStrip[data-reveal="armed"] {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.sourceStrip[data-reveal="visible"] {
+  animation: strip-settle 540ms 240ms var(--ease-out) both;
+}
+
+@keyframes line-unmask {
+  from {
+    transform: translateY(120%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes plate-sweep {
+  from {
+    opacity: 0;
+    transform: scaleX(0) rotate(-1.5deg);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1) rotate(-1.5deg);
+  }
+}
+
+@keyframes mark-tilt-in {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(6px, -3px) rotate(13.2deg);
+  }
+}
+
+@keyframes dot-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes soft-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes strip-settle {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes source-drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Reduced motion: stop automatic drift, hide duplicate loop and allow calm horizontal scroll. */
+@media (prefers-reduced-motion: reduce) {
+  .stripViewport {
+    overflow-x: auto;
+  }
+
+  .stripTrack {
+    animation: none;
+  }
+
+  .stripDuplicate {
+    display: none;
+  }
+}
+
+/* Mobile & narrow tablet: typography leads cleanly above the labelled bracket-framed source strip. */
+@media (max-width: 859px) {
+  .inner {
+    padding: 32px var(--layout-gutter) 40px;
+  }
+
+  .markWrap {
+    display: none;
+  }
+
+  .statement {
+    font-size: clamp(25px, 6.8vw, 34px);
+    line-height: 1.18;
+    letter-spacing: -0.036em;
+  }
+
+  .lineMask {
+    display: inline;
+    overflow: visible;
+    padding: 0;
+    margin: 0;
+  }
+
+  .line {
+    display: inline;
+  }
+
+  .lineMiddle::before {
+    content: " ";
+  }
+
+  .lineTurn {
+    display: block;
+    margin-top: 0.36em;
+  }
+
+  .statementGroup[data-reveal="armed"] .line {
+    transform: none;
+  }
+
+  .statementGroup[data-reveal="armed"] .statement {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  .statementGroup[data-reveal="visible"] .lineMask:nth-child(n) .line {
+    animation: none;
+  }
+
+  .statementGroup[data-reveal="visible"] .statement {
+    animation: strip-settle 540ms 40ms var(--ease-out) both;
+  }
+
+  .sourceStrip {
+    margin-top: 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .stripLabel {
+    font-size: 11.5px;
+  }
+
+  .stripAperture {
+    grid-template-columns: 9px minmax(0, 1fr) 9px;
+  }
+
+  .sourceLink {
+    padding: 0 10px;
+  }
+
+  .sourceName {
+    font-size: 14px;
+  }
+
+  .oddDivider {
+    width: 38px;
+  }
+}

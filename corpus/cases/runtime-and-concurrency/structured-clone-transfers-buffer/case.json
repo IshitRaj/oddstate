@@ -1,0 +1,54 @@
+{
+  "id": "structured-clone-transfers-buffer",
+  "title": "Transferring an ArrayBuffer detaches every source view",
+  "summary": "structuredClone() with a transfer list moves the backing buffer. Sibling typed arrays become empty and an existing DataView can no longer read it.",
+  "category": "runtime-and-concurrency",
+  "relatedCases": ["buffer-view-byte-range"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "HTML Standard: StructuredSerializeWithTransfer",
+      "url": "https://html.spec.whatwg.org/multipage/structured-data.html#structuredserializewithtransfer"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMAScript: DataView get operations",
+      "url": "https://tc39.es/ecma262/2026/multipage/structured-data.html#sec-getviewvalue"
+    },
+    {
+      "kind": "documentation",
+      "title": "Node.js: transferring TypedArrays and Buffers",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/worker_threads.html#considerations-when-transferring-typedarrays-and-buffers"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Transfers a dedicated ArrayBuffer with structuredClone(). SharedArrayBuffer and pooled Node Buffers are outside this test."
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "Bytes for a dedicated ArrayBuffer and the offset of a second view that shares its storage."
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "format": "json",
+      "role": "expected",
+      "description": "The transferred contents, the original sibling contents before transfer and the detached byte length."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "a7565fc0cab3fa62b15bdb6f9705de8b17dc6f61546e1824e285a0c8db2f8bbe"
+    }
+  }
+}

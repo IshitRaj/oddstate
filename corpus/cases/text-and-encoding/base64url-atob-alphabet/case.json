@@ -1,0 +1,53 @@
+{
+  "id": "base64url-atob-alphabet",
+  "category": "text-and-encoding",
+  "title": "Buffer accepts base64url characters that atob() rejects",
+  "summary": "Buffer.from(value, \"base64\") accepts both alphabets. atob() handles unpadded standard Base64 but rejects Base64url-specific characters.",
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "Node.js: Buffer encodings for base64 and base64url",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/buffer.html#buffers-and-character-encodings"
+    },
+    {
+      "kind": "specification",
+      "title": "WHATWG Infra: forgiving-base64 decode",
+      "url": "https://infra.spec.whatwg.org/#forgiving-base64-decode"
+    },
+    {
+      "kind": "specification",
+      "title": "RFC 4648: URL-safe Base64 alphabet",
+      "url": "https://www.rfc-editor.org/rfc/rfc4648.html#section-5"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Compares Node Buffer conversion with Node’s web-compatible atob()."
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "description": "Standard padded, standard unpadded and URL-safe unpadded encodings for the same two bytes.",
+      "format": "json",
+      "role": "input"
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "description": "The two decoded byte values.",
+      "format": "json",
+      "role": "expected"
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "f573333765325fcfe714c4aa741a2c5f7c520940a2f21c94753e26af9ec7dfc4"
+    }
+  }
+}

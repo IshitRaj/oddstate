@@ -1,0 +1,49 @@
+{
+  "id": "worker-message-drops-class-prototype",
+  "category": "runtime-and-concurrency",
+  "title": "A Node message channel drops custom class prototypes",
+  "summary": "MessagePort.postMessage() clones a custom instance as a plain object. Its own data survives, along with supported nested built-in types such as Date.",
+  "relatedCases": ["structured-clone-transfers-buffer"],
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "Node.js: cloning objects with prototypes and accessors",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/worker_threads.html#considerations-when-cloning-objects-with-prototypes-classes-and-accessors"
+    },
+    {
+      "kind": "specification",
+      "title": "HTML: StructuredSerializeInternal",
+      "url": "https://html.spec.whatwg.org/multipage/structured-data.html#structuredserializeinternal"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Uses Node’s MessageChannel in one process to exercise the structured clone used for worker messages."
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "description": "Data for an invoice instance with a computed label and Date field.",
+      "format": "json",
+      "role": "input"
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "description": "The original prototype getter’s label and whether the clone has that property.",
+      "format": "json",
+      "role": "expected"
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "b9cfa7d09c587fb9ee1e9071a61124a7fb52b915fbac952f2cda7ec92609b0dd"
+    }
+  }
+}

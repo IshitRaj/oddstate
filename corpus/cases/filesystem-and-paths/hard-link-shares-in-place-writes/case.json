@@ -1,0 +1,46 @@
+{
+  "id": "hard-link-shares-in-place-writes",
+  "category": "filesystem-and-paths",
+  "title": "A hard-linked file sees in-place writes through its other name",
+  "summary": "fs.link() creates another name for the same file. Editing one name changes the contents read through the other, while a byte copy keeps its original contents.",
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "Node.js: fs.link()",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/fs.html#fslinkexistingpath-newpath-callback"
+    },
+    {
+      "kind": "specification",
+      "title": "POSIX link(): creating a new link to an existing file",
+      "url": "https://pubs.opengroup.org/onlinepubs/9799919799/functions/link.html"
+    },
+    {
+      "kind": "documentation",
+      "title": "Node.js: fs.copyFile()",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/fs.html#fscopyfilesrc-dest-mode-callback"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Requires a temporary filesystem that supports hard links to regular files. The source and links are created on the same volume."
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "description": "Names for a working file, hard link and independent copy, with the contents before and after editing.",
+      "format": "json",
+      "role": "input"
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "dfc28abd69a50b1bf83ba89bbf47fe980410c6dfafa8fcdd991dc3ddb7df53f0"
+    }
+  }
+}

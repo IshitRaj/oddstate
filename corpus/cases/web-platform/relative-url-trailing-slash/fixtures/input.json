@@ -1,0 +1,5 @@
+{
+  "endpoint": "users",
+  "baseWithoutSlash": "https://example.com/api/v1",
+  "baseWithSlash": "https://example.com/api/v1/"
+}

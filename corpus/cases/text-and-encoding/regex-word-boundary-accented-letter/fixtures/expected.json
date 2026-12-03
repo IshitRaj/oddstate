@@ -1,0 +1,10 @@
+{
+  "regex": [
+    false,
+    true
+  ],
+  "segments": [
+    true,
+    true
+  ]
+}

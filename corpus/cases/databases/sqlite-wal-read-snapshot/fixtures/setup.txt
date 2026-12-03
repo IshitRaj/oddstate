@@ -1,0 +1,3 @@
+PRAGMA journal_mode=WAL;
+CREATE TABLE jobs (id INTEGER PRIMARY KEY, state TEXT);
+INSERT INTO jobs VALUES (1, 'queued');

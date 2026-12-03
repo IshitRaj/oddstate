@@ -1,0 +1,48 @@
+{
+  "id": "csv-quoted-newline",
+  "category": "data-formats",
+  "title": "A quoted newline can belong to one CSV field",
+  "summary": "Splitting CSV on line breaks breaks multiline fields such as delivery notes.",
+  "references": [
+    {
+      "kind": "specification",
+      "title": "RFC 4180 §2: CSV records and quoted fields",
+      "url": "https://www.rfc-editor.org/rfc/rfc4180.html#section-2"
+    },
+    {
+      "kind": "documentation",
+      "title": "CSV Parse: synchronous API",
+      "url": "https://csv.js.org/parse/api/sync/"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "The reproducer uses csv-parse 7.0.3 with CRLF record separators and a header row."
+  },
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "7398e4066e06fcd84cbc37c01c82d2735dc3db5497aa92828115db23f8f88dc1"
+    }
+  },
+  "fixtures": [
+    {
+      "id": "multiline-deliveries",
+      "file": "deliveries.txt",
+      "format": "text",
+      "role": "input",
+      "description": "Export with CRLF record separators and a CRLF inside a quoted delivery note. The final record ends with CRLF."
+    },
+    {
+      "id": "parsed-deliveries",
+      "file": "expected.json",
+      "format": "json",
+      "role": "expected",
+      "description": "Two delivery records with the embedded CRLF retained in the first note."
+    }
+  ]
+}

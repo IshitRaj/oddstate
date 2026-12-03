@@ -1,0 +1,24 @@
+{
+  "id": "example-case",
+  "title": "Form query decoding turns a bare plus into a space",
+  "summary": "The form query parser decodes a bare plus as a space and percent-encoded plus as a literal plus.",
+  "category": "web-platform",
+  "references": [
+    {
+      "kind": "specification",
+      "title": "WHATWG URL Standard — form query parsing",
+      "url": "https://url.spec.whatwg.org/#urlencoded-parsing"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "Raw query strings with a bare plus and a percent-encoded plus."
+    }
+  ],
+  "verification": {}
+}

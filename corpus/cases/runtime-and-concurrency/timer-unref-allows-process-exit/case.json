@@ -1,0 +1,50 @@
+{
+  "id": "timer-unref-allows-process-exit",
+  "category": "runtime-and-concurrency",
+  "title": "An unref() timer alone cannot keep a Node process alive",
+  "summary": "A pending setTimeout callback can disappear at process exit after unref(). A referenced timer lets the callback run before exit.",
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "Node.js: timeout.unref() and the event loop",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/timers.html#timeoutunref"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Spawns the same Node executable with an otherwise idle script. The test checks exit status and output without asserting elapsed time."
+  },
+  "fixtures": [
+    {
+      "id": "child-program",
+      "file": "child.txt",
+      "description": "Run via node -e with arguments: ref or unref, delay in milliseconds, and the message to write.",
+      "format": "text",
+      "role": "input"
+    },
+    {
+      "id": "input",
+      "file": "input.json",
+      "description": "Delay and output for both child runs.",
+      "format": "json",
+      "role": "input"
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "description": "The stdout contents after a clean exit for each timer mode.",
+      "format": "json",
+      "role": "expected"
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "290311bd2d64b80ffb8c3cfeed2291e3ed81d103ebeb3eb0b57475e103173f4a"
+    }
+  }
+}

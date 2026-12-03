@@ -1,0 +1,61 @@
+{
+  "id": "sqlite-replace-cascades-delete",
+  "category": "databases",
+  "title": "SQLite INSERT OR REPLACE can delete dependent rows",
+  "summary": "On a primary key conflict, SQLite REPLACE deletes the conflicting row before inserting its replacement. An update-style UPSERT preserves its dependent rows.",
+  "relatedCases": ["sqlite-foreign-keys-per-connection"],
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "SQLite: ON CONFLICT and REPLACE",
+      "url": "https://www.sqlite.org/lang_conflict.html"
+    },
+    {
+      "kind": "documentation",
+      "title": "SQLite: ON DELETE CASCADE",
+      "url": "https://www.sqlite.org/foreignkeys.html#fk_actions"
+    },
+    {
+      "kind": "documentation",
+      "title": "SQLite: UPSERT",
+      "url": "https://www.sqlite.org/lang_upsert.html"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Uses in-memory SQLite with foreign keys explicitly enabled."
+  },
+  "fixtures": [
+    {
+      "id": "account-and-invoice",
+      "file": "setup.txt",
+      "description": "Runnable SQLite schema and data. Account 7 has one invoice and ON DELETE CASCADE is part of its foreign key.",
+      "format": "text",
+      "role": "input"
+    },
+    {
+      "id": "input",
+      "file": "input.json",
+      "description": "Existing account ID and replacement name.",
+      "format": "json",
+      "role": "input"
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "description": "Final account name and invoice IDs for each operation.",
+      "format": "json",
+      "role": "expected"
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "42962156f491b3c68b9a581e072a21035e289c40fca335a61bff6a94e5d1a57f"
+    }
+  }
+}

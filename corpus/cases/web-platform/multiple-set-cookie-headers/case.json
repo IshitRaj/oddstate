@@ -1,0 +1,53 @@
+{
+  "id": "multiple-set-cookie-headers",
+  "category": "web-platform",
+  "title": "Multiple Set-Cookie headers cannot be split on commas",
+  "summary": "An Expires date contains a comma. Headers.getSetCookie() preserves each Set-Cookie field value separately.",
+  "references": [
+    {
+      "kind": "specification",
+      "title": "WHATWG Fetch Standard: Headers.getSetCookie()",
+      "url": "https://fetch.spec.whatwg.org/#dom-headers-getsetcookie"
+    },
+    {
+      "kind": "specification",
+      "title": "WHATWG Fetch Standard: Forbidden response-header names",
+      "url": "https://fetch.spec.whatwg.org/#forbidden-response-header-name"
+    },
+    {
+      "kind": "specification",
+      "title": "RFC 6265: Set-Cookie examples and syntax",
+      "url": "https://www.rfc-editor.org/rfc/rfc6265.html#section-3"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Verified with Node’s Headers. Browser fetch filters Set-Cookie from network responses."
+  },
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "45c36cd9f0b35c98e57678714e80c1ec6077d8191b6ed198ed38be0d492540bd"
+    }
+  },
+  "fixtures": [
+    {
+      "id": "cookie-header-fields",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "Two separate Set-Cookie values. The first has an Expires attribute containing a comma."
+    },
+    {
+      "id": "cookie-header-results",
+      "file": "expected.json",
+      "format": "json",
+      "role": "expected",
+      "description": "Results of reading each field value separately and of splitting the combined string on commas."
+    }
+  ]
+}

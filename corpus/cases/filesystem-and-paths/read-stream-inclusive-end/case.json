@@ -1,0 +1,55 @@
+{
+  "id": "read-stream-inclusive-end",
+  "category": "filesystem-and-paths",
+  "title": "createReadStream() treats the end offset as inclusive",
+  "summary": "A file stream includes the byte at end. Buffer.subarray() uses an exclusive end, so the same indices select different bytes.",
+  "relatedCases": ["buffer-view-byte-range"],
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "Node.js fs.createReadStream() start and end offsets",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/fs.html#fscreatereadstreampath-options"
+    },
+    {
+      "kind": "documentation",
+      "title": "Node.js Buffer.subarray() end offset",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/buffer.html#bufsubarraystart-end"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24
+  },
+  "fixtures": [
+    {
+      "id": "letters",
+      "file": "letters.txt",
+      "description": "Six ASCII letters followed by LF. All offsets are zero-based.",
+      "format": "text",
+      "role": "input"
+    },
+    {
+      "id": "input",
+      "file": "input.json",
+      "description": "Two byte ranges including a single byte when start equals end.",
+      "format": "json",
+      "role": "input"
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "description": "The UTF-8 text selected by the stream and by the same offsets in subarray().",
+      "format": "json",
+      "role": "expected"
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "47ffd8064d0b6e71de900d7c59a9d14250ec19ca3b17e648842d7b962ad102f0"
+    }
+  }
+}

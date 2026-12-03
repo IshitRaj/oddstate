@@ -1,0 +1,9 @@
+{
+  "persisted": [
+    "existing"
+  ],
+  "afterFailure": [
+    "existing",
+    "prepared"
+  ]
+}

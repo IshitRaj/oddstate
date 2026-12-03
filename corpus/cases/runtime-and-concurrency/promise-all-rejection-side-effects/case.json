@@ -1,0 +1,42 @@
+{
+  "id": "promise-all-rejection-side-effects",
+  "title": "Promise.all() can reject before another task writes",
+  "summary": "A rejected input settles the aggregate promise while sibling operations continue. Their writes can happen after the caller starts handling the error.",
+  "category": "runtime-and-concurrency",
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript: PerformPromiseAll",
+      "url": "https://tc39.es/ecma262/2026/multipage/control-abstraction-objects.html#sec-performpromiseall"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "A pending audit record and the error message for the independent operation."
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "format": "json",
+      "role": "expected",
+      "description": "The append-only audit log at aggregate rejection and after the pending operation is explicitly released."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "1334ff4648f0653be23dd2a372eedff4eaafa874a25c269f5f255891d430dbaa"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "calendar-day-across-dst",
+  "category": "dates-and-times",
+  "title": "Adding 24 hours can change tomorrow’s local time",
+  "summary": "Across a daylight-saving transition, Date.setDate() can preserve the local hour while 24 elapsed hours shift it.",
+  "relatedCases": ["lord-howe-dst-gap", "date-set-utc-month-overflow"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript 2026: Date.prototype.setDate",
+      "url": "https://tc39.es/ecma262/2026/multipage/numbers-and-dates.html#sec-date.prototype.setdate"
+    },
+    {
+      "kind": "source-data",
+      "title": "IANA time zone database 2026e: North America, US rules and New York",
+      "url": "https://data.iana.org/time-zones/tzdb-2026e/northamerica"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Uses America/New_York at the March and November 2024 transitions."
+  },
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "55344d6f0c2877085e9116c242140a4fd4dc1c8d8be7409cb0eeba7fed22f5b0",
+      "tzdataVersion": "2026e"
+    },
+    "timeZone": "America/New_York"
+  },
+  "fixtures": [
+    {
+      "id": "daily-reminder-starts",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "09:00 local on the day before each 2024 New York DST transition."
+    },
+    {
+      "id": "next-reminder-results",
+      "file": "expected.json",
+      "format": "json",
+      "role": "expected",
+      "description": "UTC instants, local hours and elapsed hours for both approaches."
+    }
+  ]
+}

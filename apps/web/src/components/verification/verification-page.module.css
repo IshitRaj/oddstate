@@ -1,0 +1,1009 @@
+.page {
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: clamp(56px, 9vh, 104px) var(--layout-gutter) clamp(88px, 12vh, 128px);
+}
+
+/* Opening stage framed by the hero's registration corners. */
+.stage {
+  position: relative;
+  padding-block: clamp(18px, 3.5vh, 36px) clamp(32px, 5vh, 52px);
+}
+
+.heading {
+  margin: 0;
+  font-size: clamp(44px, 6vw, 80px);
+  font-weight: 530;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  color: var(--color-text);
+}
+
+.headingLine {
+  display: block;
+}
+
+.headingReturn {
+  padding-left: 1.4em;
+}
+
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0.04em 0.08em 0.2em;
+  margin: -0.04em -0.08em -0.2em;
+}
+
+.rise {
+  display: inline-block;
+  animation: verifyRise 780ms var(--ease-out) both;
+}
+
+.riseReturn {
+  animation-delay: 105ms;
+}
+
+.headingLead {
+  font-weight: 340;
+  letter-spacing: -0.032em;
+  color: #3c3c44;
+}
+
+/* Glacier verification plate printed slightly off register; aligns cleanly on hover. */
+.verifiedWord {
+  position: relative;
+  display: inline-block;
+}
+
+.verifiedPlate {
+  position: absolute;
+  top: 0.28em;
+  bottom: 0.2em;
+  left: -0.06em;
+  right: -0.04em;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--color-glacier);
+  transform-origin: left center;
+  animation: verifyPlateWipe 560ms 240ms var(--ease-out) backwards;
+}
+
+.verifiedPlate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 120px 120px;
+  opacity: 0.09;
+  mix-blend-mode: multiply;
+}
+
+.verifiedInk {
+  position: relative;
+  display: inline-block;
+  transform: translateY(0.06em);
+  transition: transform 360ms var(--ease-out);
+  animation: verifyInkStep 600ms 740ms var(--ease-out) backwards;
+}
+
+.verifiedWord:hover .verifiedInk {
+  transform: translateY(0);
+}
+
+.headingDot {
+  display: inline-block;
+  margin-left: 0.03em;
+  color: var(--color-iris);
+}
+
+.lead {
+  max-width: 44ch;
+  margin: clamp(24px, 3.6vh, 36px) 0 0;
+  font-size: clamp(16.5px, 1.5vw, 19px);
+  line-height: 1.58;
+  letter-spacing: -0.012em;
+  color: var(--color-muted);
+  text-wrap: pretty;
+  animation: verifyPrint 700ms 380ms var(--ease-out) backwards;
+}
+
+/* Open borderless typographic proof strip directly on the white canvas. */
+.proofStrip {
+  position: relative;
+  margin-top: clamp(28px, 4.5vh, 48px);
+  padding: clamp(28px, 4.2vh, 40px) 0 clamp(22px, 3.2vh, 30px);
+}
+
+.proofStrip::before,
+.proofStrip::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--color-line);
+  transform-origin: left center;
+}
+
+.proofStrip::before {
+  top: 0;
+}
+
+.proofStrip::after {
+  bottom: 0;
+}
+
+.proofRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px 48px;
+  flex-wrap: wrap;
+}
+
+.proofRatio {
+  margin: 0;
+  display: inline-flex;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+}
+
+.ratioFigure {
+  display: inline-flex;
+  align-items: baseline;
+  font-size: clamp(54px, 7vw, 86px);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.055em;
+  color: var(--color-text);
+}
+
+.ratioTail {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+
+.ratioTail::before {
+  content: "";
+  position: absolute;
+  inset: 0.06em -0.08em 0.04em 0.06em;
+  border-radius: 4px;
+  background: var(--color-glacier);
+  z-index: -1;
+}
+
+.ratioTail::after {
+  content: "";
+  position: absolute;
+  top: 0.06em;
+  right: -0.08em;
+  width: 5px;
+  height: 5px;
+  background: var(--color-iris);
+}
+
+.ratioSlash {
+  margin-inline: 0.14em 0.08em;
+  font-size: clamp(32px, 4.2vw, 50px);
+  font-weight: 300;
+  color: var(--color-line-strong);
+}
+
+.ratioTotal {
+  font-size: clamp(32px, 4.2vw, 50px);
+  font-weight: 420;
+  letter-spacing: -0.045em;
+  color: var(--color-subtle);
+}
+
+.ratioLabel {
+  margin-left: 16px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12.5px;
+  color: var(--color-muted);
+}
+
+.proofCounts {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 20px 40px;
+  flex-wrap: wrap;
+}
+
+.proofCounts > div {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.proofCounts dd {
+  order: -1;
+  margin: 0;
+  font-size: clamp(24px, 2.8vw, 34px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+}
+
+.proofCounts dt {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12px;
+  color: var(--color-subtle);
+}
+
+.proofMeta {
+  margin: 22px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  flex-wrap: wrap;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12px;
+  color: var(--color-subtle);
+}
+
+/* Pure typographic statement band: one connected idea + one minimal runnable command. */
+.statementBand {
+  max-width: 780px;
+  margin-top: clamp(72px, 11vh, 124px);
+}
+
+.statement {
+  margin: 0;
+  font-size: clamp(30px, 4.1vw, 48px);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.038em;
+  color: var(--color-text);
+  text-wrap: balance;
+}
+
+.statementLine {
+  display: block;
+}
+
+.statementMuted {
+  font-weight: 340;
+  letter-spacing: -0.032em;
+  color: #54545e;
+}
+
+.thereWord {
+  position: relative;
+  display: inline-block;
+  padding-inline: 0.08em;
+  margin-inline: -0.04em;
+  isolation: isolate;
+}
+
+.therePlate {
+  position: absolute;
+  inset: 0.14em -0.02em 0.06em;
+  border-radius: 3px;
+  background: var(--color-bubblegum);
+  transform: rotate(-1.6deg);
+  transform-origin: left center;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.therePlate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 120px 120px;
+  opacity: 0.085;
+  mix-blend-mode: multiply;
+}
+
+.statementNote {
+  margin: 24px 0 0;
+  max-width: 54ch;
+  font-size: 16.5px;
+  line-height: 1.66;
+  color: var(--color-muted);
+  text-wrap: pretty;
+}
+
+.statementNote code {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.87em;
+  padding: 0.08em 0.32em;
+  border-radius: 3px;
+  background: rgba(65, 69, 245, 0.06);
+  color: var(--color-text);
+}
+
+/* Single borderless command datum line sitting directly under the statement. */
+.commandLine {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 34px;
+  padding: 16px 0;
+}
+
+.commandLine::before,
+.commandLine::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--color-line-strong);
+  transform-origin: left center;
+}
+
+.commandLine::before {
+  top: 0;
+  background: var(--color-line);
+}
+
+.commandLine::after {
+  bottom: 0;
+}
+
+.commandText {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  overflow-x: auto;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: clamp(14.5px, 1.5vw, 17px);
+  letter-spacing: -0.015em;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.commandPip {
+  width: 8px;
+  height: 8px;
+  background: var(--color-glacier);
+  flex-shrink: 0;
+}
+
+.commandPrompt {
+  color: var(--color-iris);
+  user-select: none;
+}
+
+.detailsWrap {
+  margin-top: 22px;
+}
+
+.sectionHeading {
+  margin: 0;
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 510;
+  line-height: 1.12;
+  letter-spacing: -0.036em;
+  color: var(--color-text);
+  text-wrap: balance;
+}
+
+/* Open borderless domain verification ledger on the white canvas. */
+.ledgerSection {
+  margin-top: clamp(72px, 10.5vh, 116px);
+}
+
+.ledgerHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px 32px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(20px, 3.2vh, 32px);
+}
+
+.ledgerMeta {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12.5px;
+  color: var(--color-subtle);
+}
+
+.domainList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.domainRow {
+  position: relative;
+}
+
+.domainRow::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--color-line);
+  transform-origin: left center;
+}
+
+.domainRow::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--row-ink, var(--color-iris));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 380ms var(--ease-out);
+}
+
+.domainRow[data-accent="bubblegum"] {
+  --row-ink: #e158a0;
+  --row-bar: var(--color-bubblegum);
+}
+
+.domainRow[data-accent="glacier"] {
+  --row-ink: #3aa695;
+  --row-bar: var(--color-glacier);
+}
+
+.domainRow[data-accent="iris"] {
+  --row-bar: var(--color-iris);
+}
+
+.domainRow:hover::after,
+.domainRow:focus-within::after {
+  transform: scaleX(1);
+}
+
+.domainLink {
+  display: grid;
+  grid-template-columns: 28px minmax(180px, 1fr) minmax(90px, 160px) auto 16px;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 0;
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.domainGlyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+}
+
+.domainGlyph svg {
+  width: 24px;
+  height: 24px;
+}
+
+.domainTitle {
+  font-size: clamp(18px, 2vw, 23px);
+  font-weight: 470;
+  letter-spacing: -0.028em;
+  transition:
+    color 180ms var(--ease-out),
+    transform 280ms var(--ease-out);
+}
+
+.domainLink:hover .domainTitle,
+.domainLink:focus-visible .domainTitle {
+  color: var(--color-iris);
+  transform: translateX(5px);
+}
+
+.barTrack {
+  display: block;
+  height: 6px;
+  background: #f2f2f7;
+  overflow: hidden;
+}
+
+.barFill {
+  display: block;
+  height: 100%;
+  background: var(--row-bar);
+  transform-origin: left center;
+}
+
+.domainStats {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12.5px;
+  color: var(--color-subtle);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.domainArrow {
+  width: 15px;
+  height: 15px;
+  color: var(--color-subtle);
+  transition:
+    transform 200ms var(--ease-out),
+    color 180ms var(--ease-out);
+}
+
+.domainLink:hover .domainArrow,
+.domainLink:focus-visible .domainArrow {
+  transform: translateX(3px);
+  color: var(--color-iris);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+  margin-top: clamp(44px, 6.5vh, 68px);
+}
+
+/* Scroll reveals: armed blocks stay hidden until scrolled into view. */
+.proofStrip[data-reveal="armed"]::before,
+.proofStrip[data-reveal="armed"]::after {
+  transform: scaleX(0);
+}
+
+.proofStrip[data-reveal="armed"] .proofRatio {
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(16px);
+}
+
+.proofStrip[data-reveal="armed"] .ratioTail::before {
+  clip-path: inset(0 100% 0 0);
+}
+
+.proofStrip[data-reveal="armed"] .ratioTail::after {
+  transform: scale(0);
+}
+
+.proofStrip[data-reveal="armed"] .proofCounts > div {
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+}
+
+.proofStrip[data-reveal="armed"] .proofMeta {
+  opacity: 0;
+}
+
+.proofStrip[data-reveal="visible"]::before {
+  animation: verifyRuleDraw 560ms var(--ease-out) backwards;
+}
+
+.proofStrip[data-reveal="visible"]::after {
+  animation: verifyRuleDraw 600ms 140ms var(--ease-out) backwards;
+}
+
+.proofStrip[data-reveal="visible"] .proofRatio {
+  animation: verifyTitleUnmask 580ms 40ms var(--ease-out) backwards;
+}
+
+.proofStrip[data-reveal="visible"] .ratioTail::before {
+  animation: verifyRegisterWipe 480ms 180ms var(--ease-out) backwards;
+}
+
+.proofStrip[data-reveal="visible"] .ratioTail::after {
+  animation: verifyDotPop 300ms 340ms var(--ease-out) backwards;
+}
+
+.proofStrip[data-reveal="visible"] .proofCounts > div {
+  animation: verifyPrintFade 460ms 160ms var(--ease-out) backwards;
+}
+
+.proofStrip[data-reveal="visible"] .proofCounts > div:nth-child(2) {
+  animation-delay: 230ms;
+}
+
+.proofStrip[data-reveal="visible"] .proofCounts > div:nth-child(3) {
+  animation-delay: 300ms;
+}
+
+.proofStrip[data-reveal="visible"] .proofMeta {
+  animation: verifyFade 440ms 280ms var(--ease-out) backwards;
+}
+
+.statement[data-reveal="armed"] .statementLine {
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(14px);
+}
+
+.statement[data-reveal="armed"] .therePlate {
+  transform: rotate(-1.6deg) scaleX(0);
+}
+
+.statement[data-reveal="visible"] .statementLine {
+  animation: verifyTitleUnmask 560ms var(--ease-out) backwards;
+}
+
+.statement[data-reveal="visible"] .statementLine:nth-child(2) {
+  animation-delay: 90ms;
+}
+
+.statement[data-reveal="visible"] .statementLine:nth-child(3) {
+  animation-delay: 180ms;
+}
+
+.statement[data-reveal="visible"] .therePlate {
+  animation: verifyThereWipe 480ms 240ms var(--ease-out) backwards;
+}
+
+.statementNote[data-reveal="armed"] {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.statementNote[data-reveal="visible"] {
+  animation: verifyProseUnmask 520ms 120ms var(--ease-out) backwards;
+}
+
+.commandLine[data-reveal="armed"]::before,
+.commandLine[data-reveal="armed"]::after {
+  transform: scaleX(0);
+}
+
+.commandLine[data-reveal="armed"] .commandText {
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+}
+
+.commandLine[data-reveal="visible"]::before {
+  animation: verifyRuleDraw 520ms var(--ease-out) backwards;
+}
+
+.commandLine[data-reveal="visible"]::after {
+  animation: verifyRuleDraw 560ms 100ms var(--ease-out) backwards;
+}
+
+.commandLine[data-reveal="visible"] .commandText {
+  animation: verifyPrintFade 560ms 140ms var(--ease-out) backwards;
+}
+
+.detailsWrap[data-reveal="armed"] {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.detailsWrap[data-reveal="visible"] {
+  animation: verifyPlateEnter 460ms var(--ease-out) backwards;
+}
+
+.ledgerHeader[data-reveal="armed"] .sectionHeading {
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(12px);
+}
+
+.ledgerHeader[data-reveal="armed"] .ledgerMeta {
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+}
+
+.ledgerHeader[data-reveal="visible"] .sectionHeading {
+  animation: verifyTitleUnmask 560ms var(--ease-out) backwards;
+}
+
+.ledgerHeader[data-reveal="visible"] .ledgerMeta {
+  animation: verifyPrintFade 460ms 140ms var(--ease-out) backwards;
+}
+
+.domainRow[data-reveal="armed"]::before {
+  transform: scaleX(0);
+}
+
+.domainRow[data-reveal="armed"] .domainGlyph {
+  opacity: 0;
+  clip-path: inset(100% 0 0 0);
+}
+
+.domainRow[data-reveal="armed"] .domainTitle {
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
+}
+
+.domainRow[data-reveal="armed"] .barFill {
+  transform: scaleX(0);
+}
+
+.domainRow[data-reveal="armed"] .domainStats,
+.domainRow[data-reveal="armed"] .domainArrow {
+  opacity: 0;
+}
+
+.domainRow[data-reveal="visible"]::before {
+  animation: verifyRuleDraw 540ms var(--ease-out) backwards;
+}
+
+.domainRow[data-reveal="visible"] .domainGlyph {
+  animation: verifyGlyphUnveil 400ms 70ms var(--ease-out) backwards;
+}
+
+.domainRow[data-reveal="visible"] .domainTitle {
+  animation: verifyTitleUnmask 480ms 100ms var(--ease-out) backwards;
+}
+
+.domainRow[data-reveal="visible"] .barFill {
+  animation: verifyRuleDraw 560ms 160ms var(--ease-out) backwards;
+}
+
+.domainRow[data-reveal="visible"] .domainStats,
+.domainRow[data-reveal="visible"] .domainArrow {
+  animation: verifyFade 380ms 210ms var(--ease-out) backwards;
+}
+
+.actions[data-reveal="armed"] {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.actions[data-reveal="visible"] {
+  animation: verifyPlateEnter 480ms var(--ease-out) backwards;
+}
+
+@keyframes verifyRise {
+  from {
+    transform: translateY(104%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes verifyPlateWipe {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes verifyThereWipe {
+  from {
+    transform: rotate(-1.6deg) scaleX(0);
+  }
+
+  to {
+    transform: rotate(-1.6deg) scaleX(1);
+  }
+}
+
+@keyframes verifyInkStep {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(0.06em);
+  }
+}
+
+@keyframes verifyPrint {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes verifyPrintFade {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes verifyPlateEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes verifyRegisterWipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes verifyDotPop {
+  from {
+    transform: scale(0);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes verifyTitleUnmask {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes verifyProseUnmask {
+  from {
+    opacity: 0;
+    clip-path: inset(0 14% 0 0);
+  }
+
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes verifyRuleDraw {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes verifyGlyphUnveil {
+  from {
+    opacity: 0;
+    clip-path: inset(100% 0 0 0);
+  }
+
+  to {
+    opacity: 1;
+    clip-path: inset(-4px);
+  }
+}
+
+@keyframes verifyFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 900px) {
+  .domainLink {
+    grid-template-columns: 26px minmax(0, 1fr) auto 16px;
+  }
+
+  .barTrack {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .page {
+    padding-top: 32px;
+    padding-bottom: 72px;
+  }
+
+  .stage {
+    padding-block: 10px 22px;
+  }
+
+  .heading {
+    font-size: clamp(34px, 10vw, 46px);
+  }
+
+  .headingReturn {
+    padding-left: 0;
+  }
+
+  .ratioLabel {
+    margin-left: 10px;
+  }
+
+  .statementBand {
+    margin-top: 44px;
+  }
+
+  .statement {
+    font-size: clamp(23px, 6.4vw, 29px);
+    line-height: 1.26;
+    letter-spacing: -0.03em;
+    text-wrap: pretty;
+  }
+
+  .statementLine {
+    display: inline;
+  }
+
+  .statementLine:first-child::after {
+    content: " ";
+  }
+
+  .statementLine:last-child {
+    display: block;
+    margin-top: 4px;
+  }
+
+  .statementMuted {
+    font-weight: 420;
+    letter-spacing: -0.025em;
+    color: var(--color-muted);
+  }
+
+  .thereWord {
+    padding-inline: 0.14em;
+    margin-inline: 0;
+  }
+
+  .therePlate {
+    inset: 0.1em 0 0.04em;
+    transform: none;
+    background: rgba(255, 159, 210, 0.48);
+  }
+
+  .statement[data-reveal="armed"] .therePlate {
+    transform: scaleX(0);
+  }
+
+  .statement[data-reveal="visible"] .therePlate {
+    animation-name: verifyPlateWipe;
+  }
+
+  .statementNote {
+    margin-top: 16px;
+    font-size: 15.5px;
+    line-height: 1.62;
+  }
+
+  .commandLine {
+    margin-top: 24px;
+  }
+
+  .ledgerSection {
+    margin-top: 56px;
+  }
+
+  .domainLink {
+    gap: 12px;
+    padding: 16px 0;
+  }
+
+  .domainTitle {
+    font-size: 18px;
+  }
+}

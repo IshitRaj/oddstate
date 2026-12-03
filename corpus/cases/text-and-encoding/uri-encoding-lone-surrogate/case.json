@@ -1,0 +1,53 @@
+{
+  "id": "uri-encoding-lone-surrogate",
+  "category": "text-and-encoding",
+  "title": "URI APIs handle a lone UTF-16 surrogate differently",
+  "summary": "encodeURIComponent() throws URIError for an unpaired surrogate. URLSearchParams converts the same input to U+FFFD before percent encoding.",
+  "relatedCases": ["utf8-split-sequence"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Encode (URI)",
+      "url": "https://tc39.es/ecma262/2026/multipage/global-object.html#sec-encode"
+    },
+    {
+      "kind": "specification",
+      "title": "Web IDL: USVString conversion",
+      "url": "https://webidl.spec.whatwg.org/#idl-USVString"
+    },
+    {
+      "kind": "specification",
+      "title": "WHATWG URL: URLSearchParams",
+      "url": "https://url.spec.whatwg.org/#interface-urlsearchparams"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "description": "UTF-16 code units for a lone high surrogate and a valid surrogate pair. Build the strings with String.fromCharCode().",
+      "format": "json",
+      "role": "input"
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "description": "The original percent-encoded scalar value and the replacement value used by URLSearchParams.",
+      "format": "json",
+      "role": "expected"
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "bc21b3adc9876580d8457ec390d1a71ea0610e054f4ae28290704cf61e477336"
+    }
+  }
+}

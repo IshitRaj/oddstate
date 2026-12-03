@@ -1,0 +1,48 @@
+{
+  "id": "rfc3339-sort-different-offsets",
+  "category": "dates-and-times",
+  "title": "RFC 3339 text can sort differently from its instants",
+  "summary": "Lexical timestamp sorting can reverse chronological order when UTC offsets differ. Normalising to UTC gives consistent sort keys for the fixture.",
+  "references": [
+    {
+      "kind": "specification",
+      "title": "RFC 3339: ordering conditions",
+      "url": "https://www.rfc-editor.org/rfc/rfc3339.html#section-5.1"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Date.prototype.toISOString",
+      "url": "https://tc39.es/ecma262/2026/multipage/numbers-and-dates.html#sec-date.prototype.toisostring"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "The fixtures use four-digit years and whole seconds. The normalised keys have a common offset and fractional precision."
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "description": "Two timestamps with different offsets whose displayed hours suggest the opposite order.",
+      "format": "json",
+      "role": "input"
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "description": "The lexical order of the inputs and the chronological order of the UTC keys.",
+      "format": "json",
+      "role": "expected"
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "0637b1b51fe83fcc6795a8c1e586bc207660be6fe5810a4dcb516075f1f3faaa"
+    }
+  }
+}

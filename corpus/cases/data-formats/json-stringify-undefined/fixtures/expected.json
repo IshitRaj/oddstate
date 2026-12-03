@@ -1,0 +1,5 @@
+{
+  "undefinedProperty": "{}",
+  "nullProperty": "{\"nickname\":null}",
+  "undefinedArrayEntry": "[\"tea\",null,\"coffee\"]"
+}

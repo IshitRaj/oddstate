@@ -1,0 +1,48 @@
+{
+  "id": "windows-drive-relative-path",
+  "title": "A Windows path with a drive letter can still be relative",
+  "summary": "path.win32 resolves C:reports\\daily.csv against a directory on C:, while C:\\reports\\daily.csv starts at the drive root.",
+  "category": "filesystem-and-paths",
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "Microsoft Learn: Traditional DOS paths",
+      "url": "https://learn.microsoft.com/en-us/dotnet/standard/io/file-path-formats#traditional-dos-paths"
+    },
+    {
+      "kind": "documentation",
+      "title": "Node.js: Windows and POSIX path handling",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/path.html#windows-vs-posix"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Uses explicit path.win32 and path.posix operations. The test supplies a base directory and makes no Windows filesystem calls."
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "Two Windows paths distinguished by the separator after C:, with a fixed working directory on the same drive."
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "format": "json",
+      "role": "expected",
+      "description": "The Windows resolution of both paths and the basename of the rooted path under each path grammar."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "9b169c554438dbe9b8bcbf7dcfeaa6e696aa525ee281064435d558e63b378dc9"
+    }
+  }
+}

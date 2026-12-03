@@ -1,0 +1,2 @@
+CREATE TABLE payments (id INTEGER PRIMARY KEY, recorded INTEGER, cents INTEGER);
+INSERT INTO payments VALUES (1, 100, 10), (2, 200, 20), (3, 200, 5);

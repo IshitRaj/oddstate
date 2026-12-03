@@ -1,0 +1,56 @@
+{
+  "id": "sqlite-wal-read-snapshot",
+  "category": "databases",
+  "title": "A SQLite WAL reader can keep seeing old data after a writer commits",
+  "summary": "An open read transaction in SQLite WAL mode sees its original snapshot until it ends. Another connection can commit changes in the meantime.",
+  "relatedCases": ["sqlite-foreign-keys-per-connection"],
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "SQLite: isolation and WAL snapshot reads",
+      "url": "https://www.sqlite.org/isolation.html"
+    },
+    {
+      "kind": "documentation",
+      "title": "SQLite: read and write transactions",
+      "url": "https://www.sqlite.org/lang_transaction.html#read_transactions_versus_write_transactions"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Requires a locally writable temporary filesystem that supports SQLite WAL locking and sidecar files."
+  },
+  "fixtures": [
+    {
+      "id": "wal-queue",
+      "file": "setup.txt",
+      "description": "SQLite script placing a local file database in WAL mode and inserting one queued job.",
+      "format": "text",
+      "role": "input"
+    },
+    {
+      "id": "input",
+      "file": "input.json",
+      "description": "The next state committed by the writer.",
+      "format": "json",
+      "role": "input"
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "description": "State seen by the reader before the commit, during the old snapshot and after it ends.",
+      "format": "json",
+      "role": "expected"
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "ab45e1a82242c6cfee2f36b62602527b990a1c4cad81381d80a51390ff16afe0"
+    }
+  }
+}

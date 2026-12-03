@@ -1,0 +1,7 @@
+{
+  "storedKey": "caf\u00e9",
+  "lookupKey": "cafe\u0301",
+  "value": "menu",
+  "ligature": "\ufb03",
+  "letters": "ffi"
+}

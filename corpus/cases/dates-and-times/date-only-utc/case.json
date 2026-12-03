@@ -1,0 +1,46 @@
+{
+  "id": "date-only-utc",
+  "title": "Date-only strings can display as the previous day",
+  "summary": "JavaScript parses YYYY-MM-DD as UTC. In a time zone west of UTC, a birthday can display a day early.",
+  "category": "dates-and-times",
+  "relatedCases": ["lord-howe-dst-gap"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript 2026 — Date.parse",
+      "url": "https://tc39.es/ecma262/2026/multipage/numbers-and-dates.html#sec-date.parse"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "The fixture's local dates and instants use America/Los_Angeles in January 2024."
+  },
+  "fixtures": [
+    {
+      "id": "date-inputs",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "Three forms of January 15, 2024 with and without a time and UTC offset."
+    },
+    {
+      "id": "parsed-dates",
+      "file": "expected.json",
+      "format": "json",
+      "role": "expected",
+      "description": "UTC instants and the local day of month in Los Angeles."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "bcb9d6579fbb2b1702d2f85ffd0c3870c50a1b38c518fd62a7f8ed3ac773e4eb",
+      "tzdataVersion": "2026e"
+    },
+    "timeZone": "America/Los_Angeles"
+  }
+}

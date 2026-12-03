@@ -1,0 +1,54 @@
+{
+  "id": "utf8-split-sequence",
+  "title": "TextDecoder can corrupt UTF-8 decoded chunk by chunk",
+  "summary": "Streaming keeps a character intact across a byte boundary where separate decodes insert replacement characters.",
+  "category": "text-and-encoding",
+  "references": [
+    {
+      "kind": "specification",
+      "title": "WHATWG Encoding Standard — TextDecoder",
+      "url": "https://encoding.spec.whatwg.org/#interface-textdecoder"
+    },
+    {
+      "kind": "specification",
+      "title": "WHATWG Encoding Standard — UTF-8 decoder",
+      "url": "https://encoding.spec.whatwg.org/#utf-8-decoder"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24
+  },
+  "fixtures": [
+    {
+      "id": "first-chunk",
+      "file": "first-chunk.bin",
+      "format": "binary",
+      "role": "input",
+      "description": "ASCII A followed by the first two bytes of U+1F4A1."
+    },
+    {
+      "id": "second-chunk",
+      "file": "second-chunk.bin",
+      "format": "binary",
+      "role": "input",
+      "description": "The final two bytes of U+1F4A1 followed by ASCII B and LF."
+    },
+    {
+      "id": "decoded-strings",
+      "file": "expected.json",
+      "format": "json",
+      "role": "expected",
+      "description": "The decoded stream and the strings obtained by decoding each chunk separately."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "97e107dab21bc6a483bc504139e6b0d592af19b218b449d0bce3c90e0ddd935a"
+    }
+  }
+}

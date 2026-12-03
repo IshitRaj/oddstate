@@ -1,0 +1,48 @@
+{
+  "id": "buffer-view-byte-range",
+  "title": "Buffer.buffer can include bytes outside a Buffer view",
+  "summary": "A view’s ArrayBuffer can contain framing bytes before and after its payload. Preserve byteOffset and byteLength when passing the view to a binary API.",
+  "category": "runtime-and-concurrency",
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "Node.js: Buffer byteOffset",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/buffer.html#bufbyteoffset"
+    },
+    {
+      "kind": "documentation",
+      "title": "Node.js: Buffer subarray()",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/buffer.html#bufsubarraystart-end"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Uses a dedicated backing array so the extra bytes are deterministic and independent of Node’s Buffer pool."
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "A synthetic frame with a one-byte prefix, a two-byte big-endian payload and a one-byte suffix. The payload end is exclusive."
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "format": "json",
+      "role": "expected",
+      "description": "The byte sequences exposed by the backing store and by the payload view, and the decoded payload."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "afa38a3702a41f047e8fb9d73e4464b2eb15c31f1640ee9d437ff2ecb59c1c9e"
+    }
+  }
+}

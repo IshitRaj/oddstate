@@ -1,0 +1,13 @@
+{
+  "checked": 1,
+  "unchecked": 0,
+  "errorCode": 787,
+  "violations": [
+    {
+      "table": "invoices",
+      "rowid": 1,
+      "parent": "customers",
+      "fkid": 0
+    }
+  ]
+}

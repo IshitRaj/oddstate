@@ -1,0 +1,52 @@
+{
+  "id": "date-timeclip-range",
+  "category": "dates-and-times",
+  "title": "A Date outside the TimeClip range serialises to null",
+  "summary": "One millisecond beyond ±8.64 × 10¹⁵ yields an invalid Date. toISOString() throws a RangeError, while toJSON() returns null.",
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript: TimeClip",
+      "url": "https://tc39.es/ecma262/2026/multipage/numbers-and-dates.html#sec-timeclip"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Date.prototype.toISOString",
+      "url": "https://tc39.es/ecma262/2026/multipage/numbers-and-dates.html#sec-date.prototype.toisostring"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Date.prototype.toJSON",
+      "url": "https://tc39.es/ecma262/2026/multipage/numbers-and-dates.html#sec-date.prototype.tojson"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "description": "Positive and negative millisecond boundaries plus the adjacent out-of-range values.",
+      "format": "json",
+      "role": "input"
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "description": "Expected ISO strings at both limits and null for invalid dates.",
+      "format": "json",
+      "role": "expected"
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "1dea198715f21a57ab1da1fbbf80619d23015be4949764749b1c879df840a6a4"
+    }
+  }
+}

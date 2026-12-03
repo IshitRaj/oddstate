@@ -1,0 +1,49 @@
+{
+  "id": "csv-relaxed-column-count",
+  "title": "Relaxed CSV column counts can drop fields during object mapping",
+  "summary": "In csv-parse, relaxed column counts with a header can yield missing properties and silently discard extra fields.",
+  "category": "data-formats",
+  "relatedCases": ["csv-quoted-newline"],
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "CSV Parse: relax_column_count with columns",
+      "url": "https://csv.js.org/parse/options/relax_column_count/"
+    },
+    {
+      "kind": "documentation",
+      "title": "CSV Parse: inconsistent columns issue #73",
+      "url": "https://github.com/adaltas/node-csv-parse/issues/73"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Uses the workspace’s pinned csv-parse 7.0.3 with and without header mapping."
+  },
+  "fixtures": [
+    {
+      "id": "deliveries",
+      "file": "deliveries.txt",
+      "format": "text",
+      "role": "input",
+      "description": "Header and three LF-terminated delivery rows. The rows have an explicit empty note, an absent note, and a surplus field respectively."
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "format": "json",
+      "role": "expected",
+      "description": "The strict parsing error and relaxed results with and without object mapping."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "c1e721b34db3054f8a9a56bcb4dcc2821915b621eb9fe3cabbe02c9b0ec343b7"
+    }
+  }
+}

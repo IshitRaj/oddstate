@@ -1,0 +1,55 @@
+{
+  "id": "sqlite-returning-before-after-trigger",
+  "category": "databases",
+  "title": "SQLite RETURNING reports values before AFTER triggers change them",
+  "summary": "UPDATE RETURNING emits values from the top-level statement. A later SELECT can observe additional changes made by an AFTER trigger.",
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "SQLite: RETURNING limitations and trigger changes",
+      "url": "https://www.sqlite.org/lang_returning.html#limitations_and_caveats"
+    },
+    {
+      "kind": "documentation",
+      "title": "SQLite: CREATE TRIGGER",
+      "url": "https://www.sqlite.org/lang_createtrigger.html"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Uses node:sqlite and an AFTER UPDATE OF trigger that modifies a different column."
+  },
+  "fixtures": [
+    {
+      "id": "revision-trigger",
+      "file": "setup.txt",
+      "description": "SQLite schema with an AFTER UPDATE OF title trigger that increments the row’s revision.",
+      "format": "text",
+      "role": "input"
+    },
+    {
+      "id": "input",
+      "file": "input.json",
+      "description": "The edited title supplied to the update.",
+      "format": "json",
+      "role": "input"
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "description": "Title and revision returned by UPDATE RETURNING and by the subsequent SELECT.",
+      "format": "json",
+      "role": "expected"
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "4daffa49a81767f29c9206bb47f82419f5b350bbe5190944f46fed89ca73bce5"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "readable-stream-tee-cancellation",
+  "title": "Cancelling one teed stream leaves its sibling readable",
+  "summary": "ReadableStream.tee() keeps the original source alive for the other branch. A branch’s cancel promise can remain pending while the sibling is active.",
+  "category": "web-platform",
+  "references": [
+    {
+      "kind": "specification",
+      "title": "WHATWG Streams Standard: ReadableStream.tee()",
+      "url": "https://streams.spec.whatwg.org/#rs-tee"
+    },
+    {
+      "kind": "specification",
+      "title": "WHATWG Streams Standard: ReadableStreamDefaultTee",
+      "url": "https://streams.spec.whatwg.org/#readable-stream-default-tee"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "One queued chunk and two distinct reasons for cancelling the tee’s branches."
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "format": "json",
+      "role": "expected",
+      "description": "Source cancellation calls before and after cancelling both branches, plus the chunk read by the surviving branch."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "db0578ea71c7ba7bf1728d718b19bd3004ea3aae385933ad34378b5e83f689d3"
+    }
+  }
+}

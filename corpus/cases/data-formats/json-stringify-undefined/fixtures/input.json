@@ -1,0 +1,9 @@
+{
+  "property": "nickname",
+  "array": [
+    "tea",
+    "replace me",
+    "coffee"
+  ],
+  "undefinedIndex": 1
+}

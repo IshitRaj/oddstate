@@ -1,0 +1,6 @@
+{
+  "field": "attachment",
+  "name": "daily.csv",
+  "type": "text/csv",
+  "text": "queue,count\npending,2\n"
+}

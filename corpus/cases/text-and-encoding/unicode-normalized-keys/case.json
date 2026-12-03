@@ -1,0 +1,40 @@
+{
+  "id": "unicode-normalized-keys",
+  "title": "A Map lookup can miss canonically equivalent Unicode keys",
+  "summary": "A composed key and a decomposed spelling of café can require NFC normalisation to match in a JavaScript Map.",
+  "category": "text-and-encoding",
+  "references": [
+    {
+      "kind": "specification",
+      "title": "Unicode Standard Annex #15 — Normalization Forms",
+      "url": "https://www.unicode.org/reports/tr15/#Norm_Forms"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMAScript 2026: Map.prototype.get",
+      "url": "https://tc39.es/ecma262/2026/multipage/keyed-collections.html#sec-map.prototype.get"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24
+  },
+  "fixtures": [
+    {
+      "id": "equivalent-keys",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "Two canonically equivalent spellings and a ligature with a compatibility equivalent."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "06a047242f6c72909c6da11679b4b567bee430a7b34ab82efe76d62eb4d8c513"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "path-join-versus-resolve-root",
+  "category": "filesystem-and-paths",
+  "title": "path.join() and path.resolve() handle a later absolute segment differently",
+  "summary": "Node’s POSIX join appends the segment, while resolve starts from a later absolute path and discards earlier segments.",
+  "relatedCases": ["windows-drive-relative-path"],
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "Node.js: path.join()",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/path.html#pathjoinpaths"
+    },
+    {
+      "kind": "documentation",
+      "title": "Node.js: path.resolve()",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/path.html#pathresolvepaths"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Uses path.posix with explicit absolute bases. The reproducer performs no filesystem operations."
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "description": "A base directory and otherwise identical destination strings with and without a leading slash.",
+      "format": "json",
+      "role": "input"
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "description": "Results for the absolute and relative arguments.",
+      "format": "json",
+      "role": "expected"
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "95f78dfb2876d39d7ab1d81e6ff1302f2e6edfa3187c9e846342623399a9522e"
+    }
+  }
+}

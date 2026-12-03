@@ -1,0 +1,48 @@
+{
+  "id": "writable-backpressure-accepted-chunk",
+  "category": "runtime-and-concurrency",
+  "title": "Writable.write() returning false has already queued the chunk",
+  "summary": "At the highWaterMark, Node’s Writable asks the caller to wait for drain before the next write. Retrying the current chunk would duplicate it.",
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "Node.js: writable.write() and backpressure",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/stream.html#writablewritechunk-encoding-callback"
+    },
+    {
+      "kind": "documentation",
+      "title": "Node.js: Writable drain event",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/stream.html#event-drain"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Uses a Writable whose test double controls when its pending write callback completes."
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "description": "A two-byte chunk and a two-byte high-water mark.",
+      "format": "json",
+      "role": "input"
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "description": "The write return value and the bytes received by the sink.",
+      "format": "json",
+      "role": "expected"
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "970fb793000621f5e54c4d433c55d44ea143a4e6c57028ed596d72bad40cead8"
+    }
+  }
+}

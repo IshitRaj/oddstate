@@ -1,0 +1,22 @@
+[
+  {
+    "codeUnits": 4,
+    "utf8Bytes": 4,
+    "fits": true
+  },
+  {
+    "codeUnits": 4,
+    "utf8Bytes": 5,
+    "fits": false
+  },
+  {
+    "codeUnits": 2,
+    "utf8Bytes": 6,
+    "fits": false
+  },
+  {
+    "codeUnits": 2,
+    "utf8Bytes": 4,
+    "fits": true
+  }
+]

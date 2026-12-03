@@ -1,0 +1,61 @@
+{
+  "id": "float32-nodata-sentinel-rounding",
+  "category": "data-formats",
+  "title": "A Float32 no-data sentinel can differ from its JSON number",
+  "summary": "A binary32 raster sample rounds the configured no-data value. Compare using the sample precision before filtering invalid measurements.",
+  "relatedCases": ["pcap-header-byte-order"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Math.fround and Float32 rounding",
+      "url": "https://tc39.es/ecma262/2026/multipage/numbers-and-dates.html#sec-math.fround"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMAScript: DataView.prototype.getFloat32",
+      "url": "https://tc39.es/ecma262/2026/multipage/structured-data.html#sec-dataview.prototype.getfloat32"
+    },
+    {
+      "kind": "documentation",
+      "title": "GDAL RFC 15: raster no-data and masks",
+      "url": "https://gdal.org/en/stable/development/rfc/rfc15_nodatabitmask.html"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "The fixture is a synthetic band payload with four little-endian float32 samples. It has no enclosing raster container."
+  },
+  "fixtures": [
+    {
+      "id": "sample-band",
+      "file": "samples.bin",
+      "description": "Four little-endian binary32 values from a synthetic raster band. The second is the no-data value.",
+      "format": "binary",
+      "role": "input"
+    },
+    {
+      "id": "input",
+      "file": "input.json",
+      "description": "Decimal JSON metadata declaring the binary32 no-data sentinel.",
+      "format": "json",
+      "role": "input"
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "description": "The decoded band and the valid samples after removing no-data.",
+      "format": "json",
+      "role": "expected"
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "ab8f8ed95c06111482e90ac8cb5ec5133a27a721c56aae21f0c732fc14990935"
+    }
+  }
+}

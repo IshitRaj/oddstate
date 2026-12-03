@@ -1,0 +1,247 @@
+/* Guide reading page */
+.articleHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.articleHeader[data-accent="glacier"] {
+  --guide-fill: var(--color-glacier);
+}
+
+.articleHeader[data-accent="bubblegum"] {
+  --guide-fill: var(--color-bubblegum);
+}
+
+.articleHeader[data-accent="iris"] {
+  --guide-fill: var(--color-iris);
+}
+
+.articleMetaRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.articleSquares {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-bottom: 4px;
+}
+
+.articleSquare {
+  width: 9px;
+  height: 9px;
+  background: #e6e6ee;
+  animation: guideSquarePop 400ms calc(40ms + var(--sq-index, 0) * 45ms)
+    var(--ease-out) backwards;
+}
+
+.articleSquare:last-child {
+  position: relative;
+  top: 4px;
+  background: var(--guide-fill, var(--color-iris));
+}
+
+.articleMetaLine {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12.5px;
+  color: var(--color-subtle);
+  animation: guidePrintFade 460ms 120ms var(--ease-out) backwards;
+}
+
+.articleTitle {
+  margin: 0;
+  font-size: clamp(32px, 4.3vw, 48px);
+  font-weight: 540;
+  line-height: 1.09;
+  letter-spacing: -0.04em;
+  color: var(--color-text);
+  text-wrap: pretty;
+  animation: guideTitleUnmask 640ms 40ms var(--ease-out) backwards;
+}
+
+.articleLead {
+  margin: 0;
+  font-size: clamp(17px, 1.5vw, 19px);
+  line-height: 1.6;
+  color: var(--color-muted);
+  text-wrap: pretty;
+  animation: guideProseUnmask 580ms 160ms var(--ease-out) backwards;
+}
+
+.nextGuideBar {
+  position: relative;
+  margin-top: clamp(48px, 7vh, 76px);
+  padding-top: 26px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.nextGuideBar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--color-line);
+  transform-origin: left center;
+}
+
+.nextGuideLabel {
+  display: block;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12px;
+  color: var(--color-subtle);
+  margin-bottom: 6px;
+}
+
+.nextGuideLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--color-text);
+  text-decoration: none;
+  transition: color 180ms var(--ease-out);
+}
+
+.nextGuideLink svg {
+  width: 16px;
+  height: 16px;
+  color: var(--color-iris);
+  transition: transform 200ms var(--ease-out);
+}
+
+.nextGuideLink:hover {
+  color: var(--color-iris);
+}
+
+.nextGuideLink:hover svg {
+  transform: translateX(3px);
+}
+
+.nextGuideBar[data-reveal="armed"]::before {
+  transform: scaleX(0);
+}
+
+.nextGuideBar[data-reveal="armed"] .nextGuideLabel {
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+}
+
+.nextGuideBar[data-reveal="armed"] .nextGuideLink {
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(10px);
+}
+
+.nextGuideBar[data-reveal="armed"] .nextGuideLink svg {
+  opacity: 0;
+  transform: translate(-6px, 6px);
+}
+
+.nextGuideBar[data-reveal="visible"]::before {
+  animation: guideRuleDraw 560ms var(--ease-out) backwards;
+}
+
+.nextGuideBar[data-reveal="visible"] .nextGuideLabel {
+  animation: guidePrintFade 420ms 80ms var(--ease-out) backwards;
+}
+
+.nextGuideBar[data-reveal="visible"] .nextGuideLink {
+  animation: guideTitleUnmask 520ms 130ms var(--ease-out) backwards;
+}
+
+.nextGuideBar[data-reveal="visible"] .nextGuideLink svg {
+  animation: guideArrowStep 380ms 230ms var(--ease-out) backwards;
+}
+
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 28px;
+  margin-top: 8px;
+}
+
+@keyframes guideSquarePop {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes guidePrintFade {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes guideTitleUnmask {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes guideProseUnmask {
+  from {
+    opacity: 0;
+    clip-path: inset(0 12% 0 0);
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes guideRuleDraw {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes guideArrowStep {
+  from {
+    opacity: 0;
+    transform: translate(-6px, 6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}

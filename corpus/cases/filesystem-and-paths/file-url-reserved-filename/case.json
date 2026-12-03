@@ -1,0 +1,53 @@
+{
+  "id": "file-url-reserved-filename",
+  "title": "A filename containing # or % needs file URL conversion",
+  "summary": "pathToFileURL() encodes literal hash and percent characters. Interpolating the same path into a file URL can change the filename.",
+  "category": "filesystem-and-paths",
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "Node.js: pathToFileURL()",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/url.html#urlpathtofileurlpath-options"
+    },
+    {
+      "kind": "documentation",
+      "title": "Node.js: fileURLToPath()",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/url.html#urlfileurltopathurl-options"
+    },
+    {
+      "kind": "specification",
+      "title": "WHATWG URL Standard: URL parsing",
+      "url": "https://url.spec.whatwg.org/#concept-url-parser"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Uses the explicit POSIX conversion mode. No filesystem access is required."
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "An absolute POSIX path containing a literal percent-escape lookalike and a hash."
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "format": "json",
+      "role": "expected",
+      "description": "The encoded URL and pathname, and the altered path and fragment from direct interpolation."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "70e558e0a5b73a5b60b2b68abcb6416c88a674335b2bf3602cc219f5627a2a5c"
+    }
+  }
+}

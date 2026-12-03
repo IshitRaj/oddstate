@@ -1,0 +1,4 @@
+order_id,delivery_note
+A101,"Leave by the side door
+Ring the bell once"
+A102,Collect at the desk

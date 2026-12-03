@@ -1,0 +1,48 @@
+{
+  "id": "json-integer-precision",
+  "title": "JSON.parse can round large integer IDs",
+  "summary": "Distinct JSON numbers can become the same JavaScript value outside the safe integer range.",
+  "category": "data-formats",
+  "references": [
+    {
+      "kind": "specification",
+      "title": "RFC 8259 §6 — JSON numbers and interoperability",
+      "url": "https://www.rfc-editor.org/rfc/rfc8259.html#section-6"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMAScript 2026 — JSON.parse",
+      "url": "https://tc39.es/ecma262/2026/multipage/structured-data.html#sec-json.parse"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "This observation applies to ECMAScript Number values. Other JSON parsers may preserve larger integers."
+  },
+  "fixtures": [
+    {
+      "id": "number-literals",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "Raw JSON with adjacent large integer literals and a quoted decimal string."
+    },
+    {
+      "id": "parsed-values",
+      "file": "expected.json",
+      "format": "json",
+      "role": "expected",
+      "description": "Values produced by JSON.parse with the large unquoted integer rounded."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "ca65c795e0fdec3fc5bd67fa8d267306bef540c7c6d05cc2929904a9309520cb"
+    }
+  }
+}

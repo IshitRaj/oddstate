@@ -1,0 +1,1394 @@
+.section {
+  background: var(--color-background);
+}
+
+.inner {
+  position: relative;
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: clamp(92px, 13vh, 148px) var(--layout-gutter) clamp(64px, 9vh, 96px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Quiet specimen-plate margin registration ticks framing the centered composition. */
+.marginTick {
+  position: absolute;
+  top: 52%;
+  width: 18px;
+  height: 1px;
+  background: rgba(28, 28, 28, 0.22);
+  pointer-events: none;
+}
+
+.marginTick::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  width: 1px;
+  height: 7px;
+  background: rgba(28, 28, 28, 0.22);
+}
+
+.marginTickLeft {
+  left: var(--layout-gutter);
+  transform-origin: left center;
+}
+
+.marginTickLeft::after {
+  left: 0;
+}
+
+.marginTickRight {
+  right: var(--layout-gutter);
+  transform-origin: right center;
+}
+
+.marginTickRight::after {
+  right: 0;
+  background: rgba(65, 69, 245, 0.55);
+}
+
+/* Connected two-line centered heading with brief grounding context contrasting with the hero. */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.heading {
+  margin: 0;
+  font-size: clamp(30px, 3.6vw, 46px);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.034em;
+  text-wrap: balance;
+}
+
+.headingLineMask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.headingLead,
+.headingAccent {
+  display: inline-block;
+}
+
+.headingLead {
+  color: var(--color-muted);
+}
+
+.headingAccent {
+  margin-top: 0.06em;
+  color: var(--color-iris);
+}
+
+.summary {
+  margin: 18px 0 0;
+  max-width: 46ch;
+  font-size: 16px;
+  line-height: 1.56;
+  letter-spacing: -0.01em;
+  color: var(--color-muted);
+  text-wrap: balance;
+}
+
+/* Open centered tree diagram: one specimen branching into three structural forms. */
+.diagram {
+  width: 100%;
+  max-width: 600px;
+  margin-top: clamp(36px, 5.2vh, 54px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Fixed-height upper optical stage with subtle corner crop marks. */
+.specimenStage {
+  position: relative;
+  min-width: 128px;
+  min-height: 112px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: min-width 360ms var(--ease-out);
+}
+
+.specimenStage[data-expanded="true"] {
+  width: 100%;
+}
+
+.stageReticle {
+  position: absolute;
+  inset: 4px 0;
+  pointer-events: none;
+}
+
+.cropCorner {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-color: rgba(28, 28, 28, 0.24);
+  border-style: solid;
+  border-width: 0;
+  transition:
+    border-color 260ms var(--ease-out),
+    transform 320ms var(--ease-out);
+}
+
+.cropTL {
+  top: 0;
+  left: 0;
+  border-top-width: 1.25px;
+  border-left-width: 1.25px;
+}
+
+.cropTR {
+  top: 0;
+  right: 0;
+  border-top-width: 1.25px;
+  border-right-width: 1.25px;
+}
+
+.cropTR::after {
+  content: "";
+  position: absolute;
+  top: -1.5px;
+  right: -1.5px;
+  width: 3px;
+  height: 3px;
+  background: var(--color-iris);
+}
+
+.cropBL {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 1.25px;
+  border-left-width: 1.25px;
+}
+
+.cropBR {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 1.25px;
+  border-right-width: 1.25px;
+}
+
+.diagram[data-view="grapheme"] .cropCorner {
+  border-color: #4eb2a1;
+}
+
+.diagram[data-view="codePoints"] .cropCorner {
+  border-color: #df5aa1;
+}
+
+.diagram[data-view="codeUnits"] .cropCorner {
+  border-color: rgba(65, 69, 245, 0.55);
+}
+
+.emojiButton,
+.unpackedButton {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emojiButton {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  border-radius: 8px;
+  transition:
+    background-color 260ms var(--ease-out),
+    transform 320ms var(--ease-out);
+}
+
+.emojiButton[data-framed="true"] {
+  background: rgba(183, 233, 225, 0.34);
+}
+
+.emojiGlyph {
+  font-size: clamp(66px, 7.2vw, 82px);
+  line-height: 1;
+  display: inline-block;
+}
+
+.emojiButton:hover {
+  transform: scale(1.04);
+}
+
+/* Four code-point pieces fan cleanly outward when inspecting "4 Code points". */
+.codePointRow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2.2vw, 22px);
+}
+
+.codePointPart {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  animation: piece-pop 340ms calc(var(--part-index, 0) * 40ms) var(--ease-out)
+    both;
+}
+
+.partSymbol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  height: 48px;
+  font-size: 38px;
+  line-height: 1;
+}
+
+.codePointPart[data-joiner="true"] .partSymbol {
+  padding: 0 11px;
+  height: 34px;
+  margin-block: 7px;
+  border-radius: 4px;
+  background: var(--color-bubblegum);
+  color: var(--color-text);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: 0.02em;
+}
+
+.partHex {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11.5px;
+  font-weight: 450;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--color-muted);
+}
+
+/* Seven UTF-16 code units grouped by surrogate pairs when inspecting "7 UTF-16 units". */
+.utf16Row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.utf16Group {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding-bottom: 8px;
+  animation: piece-pop 320ms calc(var(--part-index, 0) * 38ms) var(--ease-out)
+    both;
+}
+
+.utf16Group::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 0;
+  height: 2px;
+  background: var(--color-line-strong);
+}
+
+.utf16Group[data-pair="true"]::after {
+  background: var(--color-iris);
+}
+
+.utf16Unit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  height: 36px;
+  padding: 0 8px;
+  border-radius: 4px;
+  background: #f4f4f8;
+  color: var(--color-text);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.utf16Group[data-pair="true"] .utf16Unit {
+  background: rgba(65, 69, 245, 0.08);
+  color: var(--color-iris);
+}
+
+/* Three-way branching geometry with square junction nodes aligned dead-center over each form. */
+.branchField {
+  position: relative;
+  width: 100%;
+  height: 72px;
+  margin-top: 8px;
+}
+
+.branches {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: #cfcfd8;
+  overflow: visible;
+}
+
+.branchActive {
+  fill: none;
+  opacity: 0;
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+  transition:
+    stroke-dashoffset 380ms var(--ease-out),
+    opacity 220ms var(--ease-out);
+}
+
+.branchGrapheme {
+  stroke: #4eb2a1;
+}
+
+.branchCodePoints {
+  stroke: #df5aa1;
+}
+
+.branchCodeUnits {
+  stroke: var(--color-iris);
+}
+
+.branches[data-active="grapheme"] .branchGrapheme,
+.branches[data-active="codePoints"] .branchCodePoints,
+.branches[data-active="codeUnits"] .branchCodeUnits {
+  opacity: 1;
+  stroke-dashoffset: 0;
+}
+
+.branchNode {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: #c8c8d2;
+  transition:
+    background-color 240ms var(--ease-out),
+    scale 240ms var(--ease-out);
+}
+
+.nodeCenter {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.nodeCenter[data-tone="grapheme"] {
+  background: #4eb2a1;
+  scale: 1.25;
+}
+
+.nodeCenter[data-tone="codePoints"] {
+  background: #df5aa1;
+  scale: 1.25;
+}
+
+.nodeCenter[data-tone="codeUnits"] {
+  background: var(--color-iris);
+  scale: 1.25;
+}
+
+.nodeLeft {
+  left: 14.5%;
+  bottom: -2.5px;
+  transform: translateX(-50%);
+}
+
+.nodeLeft[data-lit="true"] {
+  background: #4eb2a1;
+  scale: 1.25;
+}
+
+.nodeMiddle {
+  left: 50%;
+  bottom: -2.5px;
+  transform: translateX(-50%);
+}
+
+.nodeMiddle[data-lit="true"] {
+  background: #df5aa1;
+  scale: 1.25;
+}
+
+.nodeRight {
+  left: 85.5%;
+  bottom: -2.5px;
+  transform: translateX(-50%);
+}
+
+.nodeRight[data-lit="true"] {
+  background: var(--color-iris);
+  scale: 1.25;
+}
+
+/* Three sculptural forms where each shape physically embodies 1, 4, and 7. */
+.blocks {
+  width: 100%;
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6.5%;
+}
+
+.blockButton {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  transition: opacity 220ms var(--ease-out);
+}
+
+.blockButton:focus-visible {
+  outline: 2px solid var(--color-iris);
+  outline-offset: 8px;
+  border-radius: 6px;
+}
+
+.diagram:not([data-view="rest"]) .blockButton[data-active="false"] {
+  opacity: 0.6;
+}
+
+.sculptureBox {
+  position: relative;
+  width: 100%;
+  max-width: 162px;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 320ms var(--ease-out);
+}
+
+.blockButton:hover .sculptureBox,
+.blockButton[data-active="true"] .sculptureBox {
+  transform: translateY(-5px);
+}
+
+/* Shared print grain texture exclusively on solid Digital Curiosity surfaces. */
+.monolithBox::after,
+.quadrantTile::after,
+.irisStrip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 120px 120px;
+  opacity: 0.075;
+  mix-blend-mode: multiply;
+}
+
+.irisStrip::after {
+  opacity: 0.1;
+  mix-blend-mode: soft-light;
+}
+
+/* FORM 1 — Glacier: One unbroken solid monolith with quiet corner registration ticks. */
+.monolithBox {
+  border-radius: 8px;
+  background: var(--color-glacier);
+  color: var(--color-text);
+  overflow: hidden;
+}
+
+.monolithMarkTL,
+.monolithMarkBR {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: rgba(28, 28, 28, 0.24);
+  border-style: solid;
+  border-width: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: transform 320ms var(--ease-out);
+}
+
+.monolithMarkTL {
+  top: 11px;
+  left: 11px;
+  border-top-width: 1.25px;
+  border-left-width: 1.25px;
+}
+
+.monolithMarkBR {
+  bottom: 11px;
+  right: 11px;
+  border-bottom-width: 1.25px;
+  border-right-width: 1.25px;
+}
+
+.blockButton[data-tone="glacier"]:hover .monolithMarkTL,
+.blockButton[data-tone="glacier"][data-active="true"] .monolithMarkTL {
+  transform: translate(-2px, -2px);
+}
+
+.blockButton[data-tone="glacier"]:hover .monolithMarkBR,
+.blockButton[data-tone="glacier"][data-active="true"] .monolithMarkBR {
+  transform: translate(2px, 2px);
+}
+
+/* FORM 4 — Bubblegum: Four distinct tiles; slot owns scroll reveal, tile owns hover spread. */
+.quadrantBox {
+  color: var(--color-text);
+}
+
+.quadrantGrid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.quadrantSlot {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+
+.quadrantTile {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 5px;
+  background: var(--color-bubblegum);
+  overflow: hidden;
+  display: flex;
+  padding: 7px 8px;
+  transition: transform 340ms var(--ease-out);
+}
+
+.quadrantTile[data-quad="0"] {
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.quadrantTile[data-quad="1"] {
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+
+.quadrantTile[data-quad="2"] {
+  align-items: flex-end;
+  justify-content: flex-start;
+}
+
+.quadrantTile[data-quad="3"] {
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+.quadCode {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 9.5px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: rgba(28, 28, 28, 0.42);
+  transition: color 240ms var(--ease-out);
+}
+
+.blockButton[data-tone="bubblegum"]:hover .quadCode,
+.blockButton[data-tone="bubblegum"][data-active="true"] .quadCode {
+  color: rgba(28, 28, 28, 0.72);
+}
+
+/* Hovering or activating 4 physically expands the four quadrants outward along their seams. */
+.blockButton[data-tone="bubblegum"]:hover .quadrantTile[data-quad="0"],
+.blockButton[data-tone="bubblegum"][data-active="true"]
+  .quadrantTile[data-quad="0"] {
+  transform: translate(-3px, -3px);
+}
+
+.blockButton[data-tone="bubblegum"]:hover .quadrantTile[data-quad="1"],
+.blockButton[data-tone="bubblegum"][data-active="true"]
+  .quadrantTile[data-quad="1"] {
+  transform: translate(3px, -3px);
+}
+
+.blockButton[data-tone="bubblegum"]:hover .quadrantTile[data-quad="2"],
+.blockButton[data-tone="bubblegum"][data-active="true"]
+  .quadrantTile[data-quad="2"] {
+  transform: translate(-3px, 3px);
+}
+
+.blockButton[data-tone="bubblegum"]:hover .quadrantTile[data-quad="3"],
+.blockButton[data-tone="bubblegum"][data-active="true"]
+  .quadrantTile[data-quad="3"] {
+  transform: translate(3px, 3px);
+}
+
+/* FORM 7 — Electric Iris: 7 physical strips grouped as 2 + 2 + 1 + 2 (the real UTF-16 memory layout). */
+.stripsBox {
+  color: #ffffff;
+}
+
+.stripGroups {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 2fr 2fr 1fr 2fr;
+  gap: 5px;
+  align-items: stretch;
+}
+
+.stripGroup {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 2px;
+  transition: transform 340ms var(--ease-out);
+}
+
+/* Solo BMP joiner (200D) sits slightly offset downward, echoing Oddstate's stepped geometry. */
+.stripGroup[data-pair="false"] {
+  transform: translateY(6px);
+}
+
+.irisStrip {
+  position: relative;
+  border-radius: 3px;
+  background: var(--color-iris);
+  overflow: hidden;
+}
+
+/* Hovering or activating 7 ripples the 3 surrogate pairs and solo joiner into a tactile wave. */
+.blockButton[data-tone="iris"]:hover .stripGroup[data-group="0"],
+.blockButton[data-tone="iris"][data-active="true"] .stripGroup[data-group="0"] {
+  transform: translateY(-4px);
+}
+
+.blockButton[data-tone="iris"]:hover .stripGroup[data-group="1"],
+.blockButton[data-tone="iris"][data-active="true"] .stripGroup[data-group="1"] {
+  transform: translateY(3px);
+}
+
+.blockButton[data-tone="iris"]:hover .stripGroup[data-group="2"],
+.blockButton[data-tone="iris"][data-active="true"] .stripGroup[data-group="2"] {
+  transform: translateY(9px);
+}
+
+.blockButton[data-tone="iris"]:hover .stripGroup[data-group="3"],
+.blockButton[data-tone="iris"][data-active="true"] .stripGroup[data-group="3"] {
+  transform: translateY(-3px);
+}
+
+/* Crisp tabular numerals anchored cleanly across each sculptural form. */
+.count {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(44px, 5.6vw, 66px);
+  font-weight: 550;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Match-colour paint-order strokes keep 4 and 7 razor-legible where they bridge white seams. */
+.countBubblegum {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 6px var(--color-bubblegum);
+}
+
+.countIris {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 6px var(--color-iris);
+}
+
+.labelMask {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.label {
+  display: inline-block;
+  font-size: clamp(14px, 1.8vw, 18px);
+  font-weight: 450;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--color-muted);
+  transition: color 220ms var(--ease-out);
+}
+
+.blockButton:hover .label,
+.blockButton[data-active="true"] .label {
+  color: var(--color-text);
+}
+
+/* Minimal closing sentence and single corpus link directly beneath the diagram. */
+.foot {
+  margin-top: clamp(46px, 6.5vh, 66px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.caption {
+  display: block;
+  min-height: 1.55em;
+  font-size: clamp(15px, 1.6vw, 17.5px);
+  font-weight: 450;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+  color: var(--color-text);
+}
+
+.caption code {
+  font-size: 0.9em;
+  color: var(--color-iris);
+}
+
+.caseLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--color-iris);
+  transition: color 180ms var(--ease-out);
+}
+
+.caseLink:hover {
+  color: var(--color-text);
+}
+
+.caseLinkIcon {
+  width: 14px;
+  height: 14px;
+  transition: transform 220ms var(--ease-out);
+}
+
+.caseLink:hover .caseLinkIcon {
+  transform: translate(2px, -2px);
+}
+
+/* Element-level armed states: each element waits hidden/poised until it scrolls into view. */
+.header[data-reveal="armed"] .headingLead,
+.header[data-reveal="armed"] .headingAccent {
+  transform: translateY(120%);
+}
+
+.header[data-reveal="armed"] .summary {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.specimenStage[data-reveal="armed"] .cropCorner {
+  opacity: 0;
+}
+
+.specimenStage[data-reveal="armed"] .cropTL {
+  transform: translate(-10px, -10px);
+}
+
+.specimenStage[data-reveal="armed"] .cropTR {
+  transform: translate(10px, -10px);
+}
+
+.specimenStage[data-reveal="armed"] .cropBL {
+  transform: translate(-10px, 10px);
+}
+
+.specimenStage[data-reveal="armed"] .cropBR {
+  transform: translate(10px, 10px);
+}
+
+.specimenStage[data-reveal="armed"] .emojiGlyph {
+  opacity: 0;
+  transform: scale(0.82);
+}
+
+.marginTick[data-reveal="armed"] {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.branchField[data-reveal="armed"] .branchBase {
+  stroke-dasharray: 620;
+  stroke-dashoffset: 620;
+}
+
+.branchField[data-reveal="armed"] .branchNode {
+  opacity: 0;
+  clip-path: inset(50%);
+}
+
+.blockButton[data-reveal="armed"] .monolithBox {
+  clip-path: inset(0 0 100% 0);
+}
+
+.blockButton[data-reveal="armed"] .monolithMarkTL,
+.blockButton[data-reveal="armed"] .monolithMarkBR {
+  opacity: 0;
+}
+
+.blockButton[data-reveal="armed"] .quadrantSlot {
+  opacity: 0;
+}
+
+.blockButton[data-reveal="armed"] .quadrantSlot[data-quad="0"] {
+  transform: translate(-12px, -12px);
+}
+
+.blockButton[data-reveal="armed"] .quadrantSlot[data-quad="1"] {
+  transform: translate(12px, -12px);
+}
+
+.blockButton[data-reveal="armed"] .quadrantSlot[data-quad="2"] {
+  transform: translate(-12px, 12px);
+}
+
+.blockButton[data-reveal="armed"] .quadrantSlot[data-quad="3"] {
+  transform: translate(12px, 12px);
+}
+
+.blockButton[data-reveal="armed"] .irisStrip {
+  clip-path: inset(100% 0 0 0);
+}
+
+.blockButton[data-reveal="armed"] .count {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.blockButton[data-reveal="armed"] .label {
+  transform: translateY(120%);
+}
+
+.foot[data-reveal="armed"] .caption {
+  opacity: 0;
+  clip-path: inset(0 16% 0 0);
+}
+
+.foot[data-reveal="armed"] .caseLink {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+/* Element-level visible reveals: each element starts immediately when it enters the viewport. */
+.header[data-reveal="visible"] .headingLead {
+  animation: text-unmask-up 600ms 0ms var(--ease-out) both;
+}
+
+.header[data-reveal="visible"] .headingAccent {
+  animation: text-unmask-up 600ms 95ms var(--ease-out) both;
+}
+
+.header[data-reveal="visible"] .summary {
+  animation: link-settle 480ms 180ms var(--ease-out) both;
+}
+
+.specimenStage[data-reveal="visible"] .cropTL {
+  animation: crop-lock-tl 480ms 0ms var(--ease-out) both;
+}
+
+.specimenStage[data-reveal="visible"] .cropTR {
+  animation: crop-lock-tr 480ms 0ms var(--ease-out) both;
+}
+
+.specimenStage[data-reveal="visible"] .cropBL {
+  animation: crop-lock-bl 480ms 0ms var(--ease-out) both;
+}
+
+.specimenStage[data-reveal="visible"] .cropBR {
+  animation: crop-lock-br 480ms 0ms var(--ease-out) both;
+}
+
+.specimenStage[data-reveal="visible"] .emojiGlyph {
+  animation: emoji-settle 520ms 60ms var(--ease-out) both;
+}
+
+.marginTick[data-reveal="visible"] {
+  animation: tick-extend 520ms 0ms var(--ease-out) both;
+}
+
+.branchField[data-reveal="visible"] .branchBase {
+  stroke-dasharray: 620;
+  animation: branches-draw 620ms 0ms var(--ease-out) both;
+}
+
+.branchField[data-reveal="visible"] .nodeCenter {
+  animation: node-stamp 320ms 150ms var(--ease-out) both;
+}
+
+.branchField[data-reveal="visible"] .nodeLeft {
+  animation: node-stamp 320ms 240ms var(--ease-out) both;
+}
+
+.branchField[data-reveal="visible"] .nodeMiddle {
+  animation: node-stamp 320ms 280ms var(--ease-out) both;
+}
+
+.branchField[data-reveal="visible"] .nodeRight {
+  animation: node-stamp 320ms 320ms var(--ease-out) both;
+}
+
+/* Form 1: Single solid Glacier monolith drops cleanly as one unbroken plane. */
+.blockButton[data-reveal="visible"] .monolithBox {
+  animation: monolith-drop 540ms 0ms var(--ease-out) both;
+}
+
+.blockButton[data-reveal="visible"] .monolithMarkTL,
+.blockButton[data-reveal="visible"] .monolithMarkBR {
+  animation: fade-settle 340ms 220ms var(--ease-out) both;
+}
+
+.blockButton[data-reveal="visible"] .countMonolith {
+  animation: numeral-emerge 440ms 160ms var(--ease-out) both;
+}
+
+/* Form 4: Four Bubblegum quadrants assemble diagonally inward along their seams. */
+.blockButton[data-reveal="visible"] .quadrantSlot[data-quad="0"] {
+  animation: quad-in-0 480ms 70ms var(--ease-out) both;
+}
+
+.blockButton[data-reveal="visible"] .quadrantSlot[data-quad="1"] {
+  animation: quad-in-1 480ms 115ms var(--ease-out) both;
+}
+
+.blockButton[data-reveal="visible"] .quadrantSlot[data-quad="2"] {
+  animation: quad-in-2 480ms 160ms var(--ease-out) both;
+}
+
+.blockButton[data-reveal="visible"] .quadrantSlot[data-quad="3"] {
+  animation: quad-in-3 480ms 205ms var(--ease-out) both;
+}
+
+.blockButton[data-reveal="visible"] .countBubblegum {
+  animation: numeral-emerge 440ms 240ms var(--ease-out) both;
+}
+
+/* Form 7: Seven Electric Iris strips rise sequentially in a crisp 2 + 2 + 1 + 2 wave. */
+.blockButton[data-reveal="visible"] .irisStrip {
+  animation: strip-rise 440ms calc(140ms + var(--strip-index, 0) * 34ms)
+    var(--ease-out) both;
+}
+
+.blockButton[data-reveal="visible"] .countIris {
+  animation: numeral-emerge 440ms 340ms var(--ease-out) both;
+}
+
+/* Labels rise out of their own masks beneath each sculptural block as it reveals. */
+.blockButton[data-reveal="visible"] .label {
+  animation: text-unmask-up 440ms calc(220ms + var(--block-index, 0) * 70ms)
+    var(--ease-out) both;
+}
+
+/* Footer caption unmasks horizontally when reached, followed by the link settling cleanly. */
+.foot[data-reveal="visible"] .caption {
+  animation: caption-unmask 560ms 0ms var(--ease-out) both;
+}
+
+.foot[data-reveal="visible"] .caseLink {
+  animation: link-settle 440ms 120ms var(--ease-out) both;
+}
+
+@keyframes text-unmask-up {
+  from {
+    transform: translateY(120%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes crop-lock-tl {
+  from {
+    opacity: 0;
+    transform: translate(-10px, -10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes crop-lock-tr {
+  from {
+    opacity: 0;
+    transform: translate(10px, -10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes crop-lock-bl {
+  from {
+    opacity: 0;
+    transform: translate(-10px, 10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes crop-lock-br {
+  from {
+    opacity: 0;
+    transform: translate(10px, 10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes emoji-settle {
+  from {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes branches-draw {
+  from {
+    stroke-dashoffset: 620;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes tick-extend {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes node-stamp {
+  from {
+    opacity: 0;
+    clip-path: inset(50%);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
+
+@keyframes monolith-drop {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes fade-settle {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes quad-in-0 {
+  from {
+    opacity: 0;
+    transform: translate(-12px, -12px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes quad-in-1 {
+  from {
+    opacity: 0;
+    transform: translate(12px, -12px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes quad-in-2 {
+  from {
+    opacity: 0;
+    transform: translate(-12px, 12px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes quad-in-3 {
+  from {
+    opacity: 0;
+    transform: translate(12px, 12px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes strip-rise {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes numeral-emerge {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes caption-unmask {
+  from {
+    opacity: 0;
+    clip-path: inset(0 16% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
+
+@keyframes link-settle {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes piece-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Mobile: preserve the three sculptural forms and centered tree cleanly across narrow viewports. */
+@media (max-width: 859px) {
+  .inner {
+    padding: 68px var(--layout-gutter) 56px;
+  }
+
+  .marginTick {
+    display: none;
+  }
+
+  .heading {
+    font-size: clamp(28px, 7.6vw, 36px);
+    line-height: 1.18;
+  }
+
+  .summary {
+    margin-top: 14px;
+    font-size: 15px;
+    max-width: 34ch;
+  }
+
+  .diagram {
+    margin-top: 30px;
+  }
+
+  .specimenStage {
+    min-width: 110px;
+    min-height: 96px;
+    padding: 0 14px;
+  }
+
+  .emojiButton {
+    width: 82px;
+    height: 82px;
+  }
+
+  .emojiGlyph {
+    font-size: 64px;
+  }
+
+  .codePointRow {
+    gap: 10px;
+  }
+
+  .partSymbol {
+    min-width: 40px;
+    height: 40px;
+    font-size: 32px;
+  }
+
+  .codePointPart[data-joiner="true"] .partSymbol {
+    height: 30px;
+    margin-block: 5px;
+    padding: 0 9px;
+    font-size: 11.5px;
+  }
+
+  .partHex {
+    font-size: 10.5px;
+  }
+
+  .utf16Row {
+    gap: 8px 10px;
+  }
+
+  .utf16Unit {
+    min-width: 42px;
+    height: 30px;
+    padding: 0 6px;
+    font-size: 11.5px;
+  }
+
+  .branchField {
+    height: 54px;
+    margin-top: 6px;
+  }
+
+  .blocks {
+    margin-top: 12px;
+  }
+
+  .blockButton {
+    gap: 14px;
+  }
+
+  .monolithBox {
+    border-radius: 7px;
+  }
+
+  .monolithMarkTL {
+    top: 8px;
+    left: 8px;
+    width: 8px;
+    height: 8px;
+  }
+
+  .monolithMarkBR {
+    bottom: 8px;
+    right: 8px;
+    width: 8px;
+    height: 8px;
+  }
+
+  .quadrantGrid {
+    gap: 3px;
+  }
+
+  .quadrantTile {
+    border-radius: 4px;
+    padding: 4px 5px;
+  }
+
+  .quadCode {
+    font-size: 7.5px;
+  }
+
+  .stripGroups {
+    gap: 3px;
+  }
+
+  .stripGroup {
+    gap: 1.5px;
+  }
+
+  .stripGroup[data-pair="false"] {
+    transform: translateY(4px);
+  }
+
+  .irisStrip {
+    border-radius: 2px;
+  }
+
+  .count {
+    font-size: clamp(36px, 10.5vw, 48px);
+  }
+
+  .countBubblegum {
+    -webkit-text-stroke: 4px var(--color-bubblegum);
+  }
+
+  .countIris {
+    -webkit-text-stroke: 4px var(--color-iris);
+  }
+
+  .label {
+    font-size: 13px;
+  }
+
+  .foot {
+    margin-top: 38px;
+    gap: 8px;
+  }
+
+  .caption {
+    font-size: 14.5px;
+  }
+}
+
+@media (max-width: 374px) {
+  .quadCode {
+    display: none;
+  }
+
+  .label {
+    font-size: 12px;
+  }
+}

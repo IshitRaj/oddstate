@@ -1,0 +1,15 @@
+{
+  "result": [
+    {
+      "method": "GET",
+      "body": null,
+      "result": "receipt"
+    },
+    {
+      "method": "POST",
+      "body": "quantity=2",
+      "result": "accepted"
+    }
+  ],
+  "status": 200
+}

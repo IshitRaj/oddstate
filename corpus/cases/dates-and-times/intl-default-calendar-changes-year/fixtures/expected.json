@@ -1,0 +1,10 @@
+{
+  "localeDefault": {
+    "calendar": "buddhist",
+    "year": "2567"
+  },
+  "gregorian": {
+    "calendar": "gregory",
+    "year": "2024"
+  }
+}

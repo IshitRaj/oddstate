@@ -1,0 +1,557 @@
+.header {
+  position: relative;
+  background: var(--color-background);
+}
+
+.headerGrid {
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: 22px var(--layout-gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brandCell {
+  display: flex;
+  align-items: center;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  text-decoration: none;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  color: var(--color-text);
+}
+
+.mark {
+  width: 30px;
+  height: 25px;
+  color: var(--color-text);
+  transition: transform 360ms var(--ease-out);
+}
+
+.brand:hover .mark {
+  transform: translateY(-1px);
+}
+
+.desktopNav {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 2.8vw, 38px);
+}
+
+.primaryLinks {
+  display: flex;
+  align-items: center;
+  gap: clamp(22px, 2.4vw, 34px);
+}
+
+.primaryLinks a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+  transition: color 180ms var(--ease-out);
+}
+
+.primaryLinks a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 9px;
+  height: 1.5px;
+  background: var(--color-iris);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 280ms var(--ease-out);
+}
+
+.primaryLinks a:hover,
+.primaryLinks a[aria-current="page"] {
+  color: var(--color-iris);
+}
+
+.primaryLinks a:hover::after,
+.primaryLinks a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* Split-cell GitHub star button: tactile, structured and visually elevated above plain nav links. */
+.githubPill,
+.githubPillCompact {
+  display: inline-flex;
+  align-items: stretch;
+  height: 36px;
+  border: 1px solid #d5d5df;
+  border-radius: 4px;
+  background: var(--color-background);
+  text-decoration: none;
+  color: var(--color-text);
+  overflow: hidden;
+  transition:
+    border-color 220ms var(--ease-out),
+    transform 220ms var(--ease-out);
+}
+
+.githubPill:hover,
+.githubPillCompact:hover {
+  border-color: var(--color-iris);
+}
+
+.githubIdentity {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  background: var(--color-background);
+}
+
+.githubPillCompact .githubIdentity {
+  padding: 0 9px;
+}
+
+.githubMark {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: var(--color-text);
+  transition: color 200ms var(--ease-out);
+}
+
+.githubPill:hover .githubMark,
+.githubPillCompact:hover .githubMark {
+  color: var(--color-iris);
+}
+
+.githubStarCell {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 11px;
+  border-left: 1px solid #e4e4ec;
+  background: #f6fbfa;
+  color: var(--color-text);
+  transition:
+    background 220ms var(--ease-out),
+    border-color 220ms var(--ease-out),
+    color 220ms var(--ease-out);
+}
+
+.githubPillCompact .githubStarCell {
+  padding: 0 9px;
+  gap: 5px;
+}
+
+.githubPill:hover .githubStarCell,
+.githubPillCompact:hover .githubStarCell {
+  background: var(--color-glacier);
+  border-left-color: rgba(65, 69, 245, 0.22);
+}
+
+.starIcon {
+  width: 13px;
+  height: 13px;
+  color: var(--color-iris);
+  transition:
+    transform 360ms var(--ease-out),
+    fill 220ms var(--ease-out);
+}
+
+.githubPill:hover .starIcon,
+.githubPillCompact:hover .starIcon {
+  fill: var(--color-iris);
+  transform: rotate(45deg);
+}
+
+.starCount {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.mobileControls {
+  display: none;
+  align-items: center;
+  gap: 10px;
+}
+
+.menuButton,
+.closeButton {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  align-items: center;
+  justify-content: center;
+}
+
+.menuButton {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.menuButton span {
+  display: block;
+  width: 22px;
+  height: 1.75px;
+  background: var(--color-text);
+  transition: transform 220ms var(--ease-out);
+}
+
+.menuButton span:last-child {
+  width: 15px;
+  align-self: flex-end;
+  margin-right: 11px;
+}
+
+.skipLink {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  background: var(--color-iris);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.skipLink:focus {
+  top: 10px;
+  left: 10px;
+  width: auto;
+  height: auto;
+  padding: 10px 18px;
+  overflow: visible;
+  clip-path: none;
+}
+
+/* Mobile dialog with paired entry and exit curtain choreography. */
+.mobileMenu {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0 24px;
+  border: 0;
+  color: var(--color-text);
+  background: var(--color-background);
+  overscroll-behavior: contain;
+}
+
+.mobileMenu[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.mobileMenu[data-state="open"] {
+  animation: menu-wipe-in 420ms var(--ease-out) both;
+}
+
+.mobileMenu[data-state="closing"] {
+  animation: menu-wipe-out 310ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.mobileMenu::backdrop {
+  background: transparent;
+}
+
+.menuHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+}
+
+.closeButton {
+  display: inline-flex;
+  color: var(--color-text);
+  transition:
+    color 180ms var(--ease-out),
+    transform 260ms var(--ease-out);
+}
+
+.closeButton:hover {
+  color: var(--color-iris);
+  transform: rotate(90deg);
+}
+
+.mobileLinks {
+  padding-top: clamp(24px, 6vh, 64px);
+  display: flex;
+  flex-direction: column;
+}
+
+.mobileLinks a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--color-line);
+  text-decoration: none;
+  font-size: clamp(32px, 9.5vw, 48px);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+  color: var(--color-text);
+  transition: transform 140ms var(--ease-out);
+}
+
+.mobileLinks a:active {
+  transform: scale(0.985);
+}
+
+.mobileMenu[data-state="open"] .mobileLinks a {
+  animation: link-rise 460ms calc(80ms + var(--item-index, 0) * 55ms)
+    var(--ease-out) backwards;
+}
+
+.mobileMenu[data-state="closing"] .mobileLinks a {
+  animation: link-exit 210ms var(--ease-out) both;
+}
+
+.mobileLinkLabel {
+  position: relative;
+  display: inline-block;
+}
+
+/* Only the active page link receives its Digital Curiosity primary accent; inactive links stay Charcoal. */
+.mobileLinks a[aria-current="page"] .mobileLinkLabel {
+  padding: 0.04em 0.2em 0.08em;
+  margin-left: -0.2em;
+  border-radius: 4px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.mobileLinks a[aria-current="page"] .mobileLinkLabel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 120px 120px;
+  opacity: 0.085;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.mobileLinks a svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: var(--color-muted);
+  transition: transform 240ms var(--ease-out);
+}
+
+.mobileLinks a[data-nav="explore"][aria-current="page"] {
+  border-bottom-color: var(--color-iris);
+}
+
+.mobileLinks a[data-nav="explore"][aria-current="page"] .mobileLinkLabel {
+  background: var(--color-iris);
+  color: #ffffff;
+}
+
+.mobileLinks a[data-nav="explore"][aria-current="page"] svg {
+  color: var(--color-iris);
+}
+
+.mobileLinks a[data-nav="tools"][aria-current="page"] {
+  border-bottom-color: var(--color-bubblegum);
+}
+
+.mobileLinks a[data-nav="tools"][aria-current="page"] .mobileLinkLabel {
+  background: var(--color-bubblegum);
+  color: var(--color-text);
+}
+
+.mobileLinks a[data-nav="tools"][aria-current="page"] svg {
+  color: #d64392;
+}
+
+.mobileLinks a[data-nav="guides"][aria-current="page"] {
+  border-bottom-color: var(--color-glacier);
+}
+
+.mobileLinks a[data-nav="guides"][aria-current="page"] .mobileLinkLabel {
+  background: var(--color-glacier);
+  color: var(--color-text);
+}
+
+.mobileLinks a[data-nav="guides"][aria-current="page"] svg {
+  color: #268c7c;
+}
+
+.mobileLinks a:hover svg {
+  transform: translate(3px, -2px);
+}
+
+.menuGithubRow {
+  margin-top: 28px;
+}
+
+.menuMenuGithub,
+.menuGithubRow .githubPill {
+  height: 44px;
+}
+
+.menuGithubRow .githubIdentity {
+  padding: 0 16px;
+  font-size: 14.5px;
+}
+
+.menuGithubRow .githubStarCell {
+  padding: 0 14px;
+}
+
+.mobileMenu[data-state="open"] .menuGithubRow {
+  animation: link-rise 460ms 240ms var(--ease-out) both;
+}
+
+.mobileMenu[data-state="closing"] .menuGithubRow,
+.mobileMenu[data-state="closing"] .menuFoot {
+  animation: link-exit 180ms var(--ease-out) both;
+}
+
+.menuFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: auto;
+  padding: 32px 0 max(28px, env(safe-area-inset-bottom));
+}
+
+.menuFault {
+  width: 108px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.menuFoot p {
+  margin: 0;
+  max-width: 22ch;
+  text-align: right;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+
+@keyframes menu-wipe-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes menu-wipe-out {
+  from {
+    clip-path: inset(0);
+  }
+  to {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+@keyframes link-rise {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(16%);
+  }
+  to {
+    clip-path: inset(0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes link-exit {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@media (max-width: 859px) {
+  .headerGrid {
+    padding: 16px var(--layout-gutter);
+  }
+
+  .brand {
+    font-size: 21px;
+  }
+
+  .desktopNav {
+    display: none;
+  }
+
+  .mobileControls {
+    display: flex;
+  }
+}
+
+/* When scripting is disabled on narrow screens, expose the primary navigation links inline. */
+@media (max-width: 859px) and (scripting: none) {
+  .headerGrid {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+
+  .mobileControls {
+    margin-left: auto;
+  }
+
+  .menuButton {
+    display: none;
+  }
+
+  .desktopNav {
+    display: flex;
+    order: 3;
+    width: 100%;
+    padding-top: 2px;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .desktopNav .githubPill {
+    display: none;
+  }
+
+  .primaryLinks {
+    gap: 20px;
+  }
+}

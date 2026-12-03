@@ -1,0 +1,43 @@
+{
+  "id": "textencoder-encodeinto-partial-scalar",
+  "category": "text-and-encoding",
+  "title": "TextEncoder.encodeInto() stops before splitting a UTF-8 character",
+  "summary": "encodeInto() reports UTF-16 code units read and UTF-8 bytes written. A buffer can have spare bytes that cannot fit the next character.",
+  "relatedCases": ["utf8-byte-length"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "WHATWG Encoding: TextEncoder.encodeInto()",
+      "url": "https://encoding.spec.whatwg.org/#dom-textencoder-encodeinto"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "description": "ASCII prefix and suffix around a surrogate pair, with three destination sizes and a fill byte.",
+      "format": "json",
+      "role": "input"
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "description": "Code units read, bytes written, and full destination bytes after each attempt.",
+      "format": "json",
+      "role": "expected"
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "7316f5453e7bdcc21220e07b728c08f4fbf7e261378a45edbacb7c380dfc72f4"
+    }
+  }
+}

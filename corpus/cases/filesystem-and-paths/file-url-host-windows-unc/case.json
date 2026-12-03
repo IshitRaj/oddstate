@@ -1,0 +1,54 @@
+{
+  "id": "file-url-host-windows-unc",
+  "category": "filesystem-and-paths",
+  "title": "Windows mode converts a hosted file URL to a UNC path",
+  "summary": "fileURLToPath() converts a hosted file URL to a Windows network path and rejects the same URL in POSIX mode.",
+  "relatedCases": ["file-url-reserved-filename"],
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "Node.js fileURLToPath() platform modes",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/url.html#urlfileurltopathurl-options"
+    },
+    {
+      "kind": "documentation",
+      "title": "Node.js ERR_INVALID_FILE_URL_HOST",
+      "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/errors.html#err_invalid_file_url_host"
+    },
+    {
+      "kind": "documentation",
+      "title": "Microsoft Learn: UNC paths",
+      "url": "https://learn.microsoft.com/en-us/dotnet/standard/io/file-path-formats#unc-paths"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Uses explicit windows true and false options on the same runtime. The test performs no filesystem or network access."
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "description": "A hosted file URL and a local drive-letter file URL.",
+      "format": "json",
+      "role": "input"
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "description": "The UNC path, local path in each grammar and POSIX rejection code.",
+      "format": "json",
+      "role": "expected"
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "d7356384180de0567d798ae7e6190a6d6da5ae5821cbe7993aa038b49c7de534"
+    }
+  }
+}

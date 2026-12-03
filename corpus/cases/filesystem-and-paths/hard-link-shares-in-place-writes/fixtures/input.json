@@ -1,0 +1,7 @@
+{
+  "source": "working.txt",
+  "hardLink": "pinned.txt",
+  "copy": "snapshot.txt",
+  "before": "invoice=waiting\n",
+  "after": "invoice=done\n"
+}

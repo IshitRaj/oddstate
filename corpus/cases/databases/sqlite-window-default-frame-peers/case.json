@@ -1,0 +1,44 @@
+{
+  "id": "sqlite-window-default-frame-peers",
+  "category": "databases",
+  "title": "SQLite’s default window frame groups rows with equal sort keys",
+  "summary": "A SUM window ordered by timestamp uses the default RANGE frame and includes its timestamp peers. ROWS with a tie-break produces per-row running totals.",
+  "relatedCases": ["sqlite-sum-empty-is-null"],
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "SQLite: default frame specification and peers",
+      "url": "https://www.sqlite.org/windowfunctions.html#frame_specifications"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Uses integer timestamps and cents to isolate SQLite’s window-frame semantics."
+  },
+  "fixtures": [
+    {
+      "id": "payments",
+      "file": "setup.txt",
+      "description": "SQLite table and payments with two rows sharing a recorded timestamp.",
+      "format": "text",
+      "role": "input"
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "description": "Payment IDs with default-frame and explicitly row-based cumulative totals.",
+      "format": "json",
+      "role": "expected"
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "06d73bc577d47f8f1c650820ee8e5561532aa2b318f9398106192cfc07d3def9"
+    }
+  }
+}

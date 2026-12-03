@@ -1,0 +1,4 @@
+{
+  "withoutSlash": "https://example.com/api/users",
+  "withSlash": "https://example.com/api/v1/users"
+}

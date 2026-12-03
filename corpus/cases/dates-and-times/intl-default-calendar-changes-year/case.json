@@ -1,0 +1,54 @@
+{
+  "id": "intl-default-calendar-changes-year",
+  "category": "dates-and-times",
+  "title": "Intl.DateTimeFormat can display year 2567 for a 2024 instant",
+  "summary": "Thai locale data selects the Buddhist calendar by default. An explicit Gregorian calendar produces a different year for the same UTC instant.",
+  "relatedCases": ["intl-hour-cycle-midnight"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMA-402: DateTimeFormat construction and calendar selection",
+      "url": "https://tc39.es/ecma402/#sec-intl.datetimeformat"
+    },
+    {
+      "kind": "source-data",
+      "title": "Unicode CLDR 49: supplemental calendar preferences by territory",
+      "url": "https://raw.githubusercontent.com/unicode-org/cldr/release-49/common/supplemental/supplementalData.xml"
+    },
+    {
+      "kind": "specification",
+      "title": "Unicode LDML: calendar types and calendar preference data",
+      "url": "https://unicode.org/reports/tr35/tr35-dates.html#Calendar_Data"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24,
+    "notes": "Uses ICU 79.1 and CLDR 49.0 in the recorded run with Thai locale data and explicit Latin digits."
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "description": "An instant in 2024, a Thai locale and a Gregorian override.",
+      "format": "json",
+      "role": "input"
+    },
+    {
+      "id": "expected",
+      "file": "expected.json",
+      "description": "Resolved calendar identifiers and rendered year fields.",
+      "format": "json",
+      "role": "expected"
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-02",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "b1b988f20aaf4d41f32ace8803ae11bfc0e3730db275bda71b86bbdc0fa14214"
+    }
+  }
+}
