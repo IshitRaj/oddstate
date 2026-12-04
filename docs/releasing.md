@@ -1,44 +1,43 @@
 # Preparing an Oddstate release
 
-Use Node.js 24 or newer, npm, Git, Python 3 and the pinned pnpm version. On
-Windows, the release scripts use `python`. On other platforms, they use
-`python3`.
+Follow the [workspace setup](../CONTRIBUTING.md#getting-started) and have npm,
+Git and Python 3 available. The release scripts use `python` on Windows and
+`python3` elsewhere.
 
 ## Prepare a candidate
 
-Bump both public package versions, the CLI’s exact workspace dependency on
-core, and the matching lockfile entry together. The skill takes its version
-and corpus from the same build.
+For a distribution release, bump both public package versions, the CLI’s
+exact workspace dependency on core, and the matching lockfile entry together.
+The skill takes its version and corpus from the same build. Website-only
+changes can follow the [independent deployment procedure](release.md#deploy-the-website).
 
 ```sh
-pnpm install --frozen-lockfile
 pnpm check
-pnpm release:prepare
-pnpm release:verify
-pnpm release:smoke
+pnpm release:prepare artifacts/release-candidate
+pnpm release:smoke artifacts/release-candidate
 ```
 
-The default output is `artifacts/oddstate-v<version>/`. To prepare another
-candidate, pass the same new directory to all three release commands. The
-verifier checks the checksums, archive contents and source. The smoke test
-installs both tarballs offline in a fresh project and tests the skill ZIP.
-
-Keep `SHA256SUMS` and `verification.json` with the archives. The verification
-record includes the fresh case runs, source digest, and Git commit for a clean
-checkout. Prepare the final archives from the reviewed release commit, then
-verify and smoke test those exact files.
+The default output is `artifacts/oddstate-v<version>/`. Use a new output
+directory for each preparation. `release:smoke` first runs `release:verify`
+against the same directory, then installs both tarballs offline in a fresh
+project and tests the skill ZIP.
 
 ## Publish after approval
 
-Publish the core tarball to npm with public access. Install it by name in a
-fresh project before publishing the CLI tarball. Then install the CLI by name
-and run it with the core version resolved by npm.
+After the PR merges, prepare and smoke-test the final archives from a clean
+checkout of the exact merged commit. Confirm that `verification.json` records
+that SHA and that the checks on `main` passed. Keep `SHA256SUMS` and
+`verification.json` with the exact archives you publish.
 
-Create the GitHub release for the tested commit. Attach the skill ZIP,
-`SHA256SUMS` and `verification.json`. The website points to the npm package
-pages and GitHub’s latest published release so a main-branch deployment can
-go live while the new artifacts are still being published. [Release notes](release.md)
+1. Publish the verified `@oddstate/core` tarball to npm with public access.
+   Install that version by name in a fresh project and check npm’s
+   `dist.integrity` against the local tarball.
+2. Publish the verified `oddstate` CLI tarball. Repeat the registry check in
+   a fresh project and verify the executable and exact core dependency.
+3. Create the GitHub release for the tested commit. Attach the skill ZIP,
+   `SHA256SUMS` and `verification.json`. Preserve previous releases and tags.
 
-Keep pull-request CI read-only and give it no publishing credentials. If
-using npm trusted publishing, configure it for each package and gate the
-publishing job on the approved release commit. [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/)
+Resolve publication or verification failures before continuing. Use the approved
+maintainer publishing process and complete npm authentication in the terminal
+or browser.
+Keep PR CI read-only and free of publishing credentials.

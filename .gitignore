@@ -9,6 +9,7 @@ next-env.d.ts
 .DS_Store
 .env*
 !.env.example
+/.vercel/
 
 # Locally verified release outputs.
 /artifacts/

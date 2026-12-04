@@ -50,41 +50,6 @@
   color: #3c3c44;
 }
 
-/* Corpus count woven directly into the headline with a Glacier register on the tail digit. */
-.inlineCount {
-  display: inline-flex;
-  align-items: baseline;
-  font-variant-numeric: tabular-nums;
-}
-
-.countTail {
-  position: relative;
-  display: inline-block;
-  isolation: isolate;
-}
-
-.countTail::before {
-  content: "";
-  position: absolute;
-  inset: 0.08em -0.08em 0.06em 0.05em;
-  border-radius: 4px;
-  background: var(--color-glacier);
-  z-index: -1;
-  transform-origin: left center;
-  animation: toolsRuleDraw 520ms 320ms var(--ease-out) backwards;
-}
-
-.countTail::after {
-  content: "";
-  position: absolute;
-  top: 0.08em;
-  right: -0.08em;
-  width: 5px;
-  height: 5px;
-  background: var(--color-iris);
-  animation: toolsDotPop 300ms 520ms var(--ease-out) backwards;
-}
-
 .headingDot {
   color: var(--color-iris);
 }
@@ -416,16 +381,6 @@
   }
 }
 
-@keyframes toolsDotPop {
-  from {
-    transform: scale(0);
-  }
-
-  to {
-    transform: scale(1);
-  }
-}
-
 @keyframes toolsPrint {
   from {
     clip-path: inset(0 100% 0 0);
@@ -550,11 +505,6 @@
   .headingLead {
     font-weight: 500;
     color: var(--color-text);
-  }
-
-  .countTail::before,
-  .countTail::after {
-    display: none;
   }
 
   .lead {

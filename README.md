@@ -23,12 +23,10 @@ work offline.
 
 ## Run the project locally
 
-Use Node.js 24 or newer. From the repository root, install the pinned pnpm
-version, install dependencies, and start the development server.
+Follow the [setup instructions](CONTRIBUTING.md#getting-started), then run the
+development server from the repository root.
 
 ```sh
-npm install --global pnpm@12.23.0
-pnpm install --frozen-lockfile
 pnpm dev
 ```
 
@@ -48,8 +46,8 @@ corpus and builds core before starting the website.
 
 ## Check a change
 
-Run `pnpm check` for the full check before opening a pull request. It checks
-formatting, lint, types, tests, the corpus, and the production build.
+`pnpm check` runs formatting, lint, types, tests, corpus verification and the
+production build. Use the commands below for focused local checks.
 
 | Command                | When to use it                                                 |
 | ---------------------- | -------------------------------------------------------------- |
