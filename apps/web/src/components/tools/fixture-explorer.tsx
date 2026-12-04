@@ -404,6 +404,9 @@ export function FixtureExplorer({
                   </pre>
                 </div>
 
+                <p className={styles.modalDesc}>
+                  If your CLI version lacks this fixture, download it here.
+                </p>
                 <div className={styles.modalCliStrip}>
                   <code className={styles.modalCliCode}>
                     oddstate fixture {activeFixture.caseId} {activeFixture.id}{" "}

@@ -16,9 +16,6 @@ export const metadata = staticPageMetadata("/tools");
 
 export default function ToolsPage() {
   const summary = getCorpusVerificationSummary();
-  const countText = String(summary.totalCases);
-  const countLead = countText.slice(0, -1);
-  const countTail = countText.slice(-1);
   const { json, text, binary } = summary.fixtureFormats;
 
   const entries: readonly ToolStageEntry[] = [
@@ -52,7 +49,7 @@ export default function ToolsPage() {
       kind: "core",
       href: "/tools/core",
       title: "Core library",
-      scope: `npm · @oddstate/core · Node ${summary.minimumNodeMajor}+`,
+      scope: "npm · @oddstate/core",
       description:
         "Import cases, search results and exact fixture files in JavaScript or TypeScript. Works offline with zero dependencies.",
       actionLabel: "Read Core API",
@@ -95,12 +92,7 @@ export default function ToolsPage() {
             <span className={`${styles.headingLine} ${styles.headingReturn}`}>
               <span className={styles.mask}>
                 <span className={`${styles.rise} ${styles.riseReturn}`}>
-                  <span className={styles.headingLead}>the same </span>
-                  <span className={styles.inlineCount}>
-                    <span>{countLead}</span>
-                    <span className={styles.countTail}>{countTail}</span>
-                  </span>{" "}
-                  cases<span className={styles.headingDot}>.</span>
+                  Oddstate<span className={styles.headingDot}>.</span>
                 </span>
               </span>
             </span>
@@ -115,8 +107,8 @@ export default function ToolsPage() {
 
         <div className={styles.footer} data-reveal-item="">
           <p className={sys.quietNote}>
-            Oddstate packages bundle the corpus snapshot and work offline on
-            Node {summary.minimumNodeMajor}+.
+            The npm packages and skill work offline with the corpus from their
+            release. Cases and fixtures on this website can differ.
           </p>
 
           <div className={styles.footerLinks}>

@@ -324,6 +324,9 @@ export function CaseDetailBench({
         className={styles.benchPanel}
       >
         <div className={styles.usageRows}>
+          <p className={styles.fixtureCaption}>
+            Use an Oddstate release that includes this case and its fixtures.
+          </p>
           <div className={styles.usageItem}>
             <div className={styles.usageHead}>
               <span className={styles.usageLabel}>Show this case</span>
