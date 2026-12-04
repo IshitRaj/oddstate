@@ -1,8 +1,10 @@
 # Transferring an ArrayBuffer detaches every source view
 
 Transferring the backing buffer of one typed array also detaches other views
-of that buffer. The HTML structured clone algorithm distinguishes ordinary
-copying from ownership transfer. This matters when a worker receives a
+of that buffer. A normal structured clone copies the bytes. With
+`structuredClone(buffer, { transfer: [buffer] })`, the receiving buffer gets
+the bytes and the original buffer is detached. All its views lose access to
+their shared storage. This matters when a worker receives a
 buffer that the sender was still using to read headers or track progress.
 
 ## Observed behaviour

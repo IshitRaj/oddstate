@@ -4,7 +4,7 @@ import sys from "@/components/editorial/editorial-system.module.css";
 import { ExternalShiftIcon, FaultStepIcon } from "@/components/oddstate-icons";
 import { PageShell } from "@/components/shared/page-shell";
 import { getCorpusVerificationSummary } from "@/lib/corpus";
-import { releaseUrl, releaseVersion, repositoryUrl } from "@/lib/routes";
+import { releaseUrl, repositoryUrl } from "@/lib/routes";
 
 import { staticPageMetadata } from "@/lib/seo";
 
@@ -72,9 +72,9 @@ export default function AboutPage() {
             locally in your browser.
           </p>
           <p className={styles.note}>
-            Oddstate <code>{releaseVersion}</code> is publicly released on npm
-            and GitHub. Source code and tests use the MIT licence, guides and
-            case notes use CC BY 4.0, and reusable fixtures use CC0 1.0.
+            Oddstate is available on npm and GitHub. Source code and tests use
+            the MIT licence, guides and case notes use CC BY 4.0, and reusable
+            fixtures use CC0 1.0.
           </p>
         </section>
 
@@ -93,7 +93,7 @@ export default function AboutPage() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <span>{releaseVersion} release</span>
+            <span>Latest release</span>
             <ExternalShiftIcon />
           </a>
           <a

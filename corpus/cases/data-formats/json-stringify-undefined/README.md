@@ -14,7 +14,8 @@ insert `undefined` in JavaScript because JSON has no `undefined` literal.
 
 ## Application considerations
 
-A patch endpoint might treat an omitted property as “leave unchanged” and
-`null` as “clear this value”. Construct the payload to match the endpoint’s
-contract, and check the serialised request in tests. If an array needs to
+A profile form can start with an unset `nickname`. For a patch endpoint
+where omission means “leave unchanged”, assigning `undefined` sends no update.
+Sending an explicit `null` can mean “clear this value” if the endpoint supports
+it. Test the JSON body that reaches the API. If an array needs to
 distinguish two kinds of empty entry, give them distinct JSON representations.

@@ -6,9 +6,10 @@ seconds field from `00` through `59`.
 
 ## Observed behaviour
 
-Node’s `Date.parse()` returned a millisecond value for each neighbouring UTC
-label and `NaN` for the seconds field that Date considers invalid. Date’s
-millisecond values put the neighbours one second apart on its own time scale.
+Node’s `Date.parse()` returned `NaN` for the leap second. It parsed the
+surrounding labels, `2016-12-31T23:59:59Z` and `2017-01-01T00:00:00Z`, as
+instants 1,000 milliseconds apart. ECMAScript Date’s time scale assigns
+86,400 seconds to each day and has no separate slot for the leap second.
 
 ## Application considerations
 

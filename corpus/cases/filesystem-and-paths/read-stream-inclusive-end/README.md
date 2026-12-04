@@ -11,6 +11,7 @@ both offsets at 4 yielded one byte from the file and an empty view.
 
 ## Application considerations
 
-Convert the endpoint when sharing ranges across file streams and slicing APIs.
+For a non-empty range, subtract one from the exclusive slice end before passing
+it to the file stream. Handle an empty slice separately.
 Include a single-byte range in tests so an off-by-one conversion cannot pass
 unnoticed.

@@ -63,4 +63,6 @@ formatting, lint, types, tests, the corpus, and the production build.
 | `pnpm build`           | Verify the corpus, build the packages, and export the website. |
 
 See the [contribution guide](CONTRIBUTING.md) for a first PR, the
-[license notice](NOTICE.md) for reuse terms, and [release notes](docs/release.md).
+[license notice](NOTICE.md) for reuse terms. See the
+[release notes](docs/release.md) for published changes and the
+[release runbook](docs/releasing.md) for preparing and verifying artifacts.

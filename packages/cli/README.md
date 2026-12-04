@@ -4,6 +4,8 @@ Use `oddstate` to answer a question about a software edge case from your
 terminal. Search by API name or symptom, read the case, then save the fixture
 you want to use in a test. The CLI works offline after installation.
 
+Browse the cases and guides on the [Oddstate website](https://oddstate.dev).
+
 ## Install and try it
 
 Use Node.js 24 or newer. Install the CLI globally to run `oddstate` directly.

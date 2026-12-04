@@ -1,9 +1,10 @@
 # JSON.parse can round large integer IDs
 
-`JSON.parse("9007199254740993")` returns `9007199254740992`. The result is
-exactly representable as a JavaScript `Number`, but it is outside the safe
-integer range. RFC 8259 identifies the inclusive range from `−(2^53−1)` to
-`2^53−1` in which binary64 implementations agree exactly on integer values.
+`JSON.parse("9007199254740993")` returns `9007199254740992`. A JavaScript
+`Number` has enough precision for every integer through `2^53 - 1` in
+magnitude. At `2^53`, the gap to the next representable number is two,
+so the next integer rounds to a neighbour. RFC 8259 identifies the safe
+integer range as the interoperable range for binary64 JSON parsers.
 
 ## Observed behaviour
 

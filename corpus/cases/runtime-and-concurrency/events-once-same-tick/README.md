@@ -10,8 +10,8 @@ continuation of the first `await` runs after the current callback returns.
 With both events emitted in one `process.nextTick()` callback, registering
 the `finished` listener after awaiting `ready` missed the notification.
 The test aborts the late wait after the batch so it can assert the failure
-without a wall-clock timeout. Registering both event promises before
-awaiting either captured both payloads.
+without a wall-clock timeout. The test captured both payloads by calling `once()` for both events before
+awaiting either. Creating the second promise is what attaches its listener.
 
 ## Application considerations
 

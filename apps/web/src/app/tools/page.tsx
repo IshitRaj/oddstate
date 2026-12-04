@@ -8,13 +8,7 @@ import {
   type ToolStageEntry,
 } from "@/components/tools/tools-stage";
 import { getCorpusVerificationSummary } from "@/lib/corpus";
-import {
-  agentSkillZipUrl,
-  npmCliUrl,
-  npmCoreUrl,
-  releaseUrl,
-  releaseVersion,
-} from "@/lib/routes";
+import { npmCliUrl, npmCoreUrl, releaseUrl } from "@/lib/routes";
 
 import { staticPageMetadata } from "@/lib/seo";
 
@@ -71,7 +65,7 @@ export default function ToolsPage() {
       kind: "skill",
       href: "/tools/agent-skill",
       title: "Agent skill",
-      scope: `${releaseVersion} ZIP · .agents/skills`,
+      scope: "ZIP · .agents/skills",
       description:
         "Download the skill ZIP so Codex and other coding agents can check verified edge cases while writing code.",
       actionLabel: "Set up agent skill",
@@ -121,8 +115,7 @@ export default function ToolsPage() {
 
         <div className={styles.footer} data-reveal-item="">
           <p className={sys.quietNote}>
-            Oddstate <code>{releaseVersion}</code> is publicly available on npm
-            and GitHub. Packages bundle the corpus snapshot and work offline on
+            Oddstate packages bundle the corpus snapshot and work offline on
             Node {summary.minimumNodeMajor}+.
           </p>
 
@@ -146,20 +139,12 @@ export default function ToolsPage() {
               <ExternalShiftIcon />
             </a>
             <a
-              href={agentSkillZipUrl}
-              className={sys.inlineAction}
-              download="oddstate-skill-v0.1.0.zip"
-            >
-              <span>Skill ZIP</span>
-              <ExternalShiftIcon />
-            </a>
-            <a
               href={releaseUrl}
               className={sys.inlineAction}
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span>{releaseVersion} release</span>
+              <span>Latest release and skill ZIP</span>
               <ExternalShiftIcon />
             </a>
           </div>

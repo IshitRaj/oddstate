@@ -7,12 +7,15 @@ with `w` by default to truncate the file before writing.
 
 ## Observed behaviour
 
-The handle overwrote the prefix and left a suffix. `JSON.parse()` rejected the
-resulting document. Writing the same replacement through the pathname’s default
+From the start of the `r+` handle, the shorter write produced
+`{"state":"ok"}ious"}`. The trailing bytes came from the old document, so
+`JSON.parse()` rejected the result. Writing the same replacement through the pathname’s default
 `w` open produced valid JSON.
 
 ## Application considerations
 
-Use a pathname write or explicitly truncate when replacing complete content.
+Use a pathname write with the default `w` flag when replacing complete
+content. If you reuse a handle, write from the start and set the file length
+explicitly so old trailing bytes are removed.
 Choose a separate temporary-file and rename workflow if readers require atomic
 replacement.

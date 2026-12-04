@@ -3,7 +3,8 @@
 A `Map` storing `"caf\u00e9"` misses a lookup for `"cafe\u0301"`. Both spellings
 display as `café`. The first uses a single accented letter and the second uses
 an `e` followed by a combining acute accent. Unicode Normalisation Form C (NFC)
-gives both spellings the same representation.
+gives both spellings the same representation. `Map` compares the underlying
+strings exactly, so the normalisation has to happen before the comparison.
 
 ## Observed behaviour
 

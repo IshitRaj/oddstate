@@ -1,9 +1,9 @@
 # Promise.all() can reject before another task writes
 
-When one operation in `Promise.all()` rejects, the caller can handle that
-failure before another operation completes its write. ECMAScript uses the
-aggregate promise’s reject function for each input rejection. This settles
-the aggregate without stopping work that other inputs represent.
+Suppose an import and an audit write are both in progress. If the import fails,
+`await Promise.all([importResult, auditWrite])` can throw while the audit write
+is still running. `Promise.all()` settles its own promise on the first
+rejection. It has no cancellation mechanism for the underlying operations.
 
 ## Observed behaviour
 
@@ -15,6 +15,6 @@ or external storage.
 ## Application considerations
 
 If the error handler retries or cleans up shared resources, account for
-operations from the first attempt that may still be running. Wait for every
-operation when cleanup requires them to finish. If they support cancellation,
+operations from the first attempt that may still be running. Use `Promise.allSettled()` when cleanup needs every operation to have finished,
+and inspect the results for failures. If they support cancellation,
 signal it explicitly and still account for writes that already completed.

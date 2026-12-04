@@ -1,18 +1,20 @@
 # Date-only strings can display as the previous day
 
-In Los Angeles, `new Date("2024-01-15").getDate()` returns `14`. JavaScript
-interprets a date-only string in the ECMAScript date time string format as
-midnight UTC. Adding a time without an offset switches to local time. Adding `Z`
-makes the time UTC again.
+In Los Angeles, `new Date("2024-01-15").getDate()` returns `14`.
+ECMAScript interprets this ISO-style date-only string as midnight UTC. That
+instant is still 4 pm on 14 January in Los Angeles, and `getDate()` reads the
+local day of the month.
 
 ## Observed behaviour
 
-With `America/Los_Angeles` selected, Node parsed `2024-01-15` and
-`2024-01-15T00:00:00Z` as `2024-01-15T00:00:00.000Z`. It parsed
-`2024-01-15T00:00:00` as `2024-01-15T08:00:00.000Z`.
+With `America/Los_Angeles` selected, Node produced these UTC instants.
+
+- `2024-01-15` → `2024-01-15T00:00:00.000Z` (date-only defaults to UTC).
+- `2024-01-15T00:00:00` → `2024-01-15T08:00:00.000Z` (no offset on a date-time means local time).
+- `2024-01-15T00:00:00Z` → `2024-01-15T00:00:00.000Z` (`Z` explicitly selects UTC).
 
 ## Application considerations
 
-Keep a birthday as a date-only value through storage and display to avoid an
-off-by-one day error. If a field represents an instant, include an explicit
+Keep a birthday as a date-only value, such as the string `2024-01-15` or
+separate year, month and day fields, to avoid an off-by-one day error. If a field represents an instant, include an explicit
 offset or `Z` in the serialised value.

@@ -8,9 +8,25 @@ four-byte encoding of `💡` and the second starts with its continuation bytes.
 ## Observed behaviour
 
 In Node, independent decodes produced `A�` and `��B` followed by a line feed.
-Passing `{ stream: true }` for each chunk on one decoder preserved the
-character. A final empty `decode()` call flushed the decoder. In fatal mode,
-flushing after only the first chunk threw `TypeError`.
+A streaming decoder remembers the incomplete character between calls.
+
+```js
+function decodeChunks(chunks) {
+  const utf8 = new TextDecoder();
+  const mode = { stream: true };
+  let text = "";
+
+  for (const chunk of chunks) {
+    text += utf8.decode(chunk, mode);
+  }
+
+  return text + utf8.decode();
+}
+```
+
+With the two fixture chunks, this returns `"A💡B\n"`. The last call flushes any
+remaining input. In fatal mode, flushing after only the first chunk threw
+`TypeError`.
 
 ## Application considerations
 

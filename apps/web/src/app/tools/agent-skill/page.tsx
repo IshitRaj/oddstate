@@ -9,12 +9,7 @@ import { ExternalShiftIcon, FaultStepIcon } from "@/components/oddstate-icons";
 import { CodeBlock } from "@/components/shared/code-block";
 import { PageShell } from "@/components/shared/page-shell";
 import styles from "@/components/tools/tools.module.css";
-import {
-  agentSkillZipName,
-  agentSkillZipUrl,
-  releaseUrl,
-  releaseVersion,
-} from "@/lib/routes";
+import { releaseUrl } from "@/lib/routes";
 
 import { staticPageMetadata } from "@/lib/seo";
 
@@ -47,27 +42,14 @@ export default function AgentSkillToolPage() {
               Download the skill
             </h2>
             <p className={sys.prose} data-reveal-item="">
-              Grab the published <code>{releaseVersion}</code> ZIP from GitHub.
-              It bundles the corpus snapshot and runs offline with no extra
-              dependencies.
+              Under Assets in the latest GitHub release, download the Oddstate
+              skill ZIP. Use the SHA256SUMS file from the same release to verify
+              your download.
             </p>
             <div className={styles.skillDownloadRow} data-reveal-item="">
-              <a
-                href={agentSkillZipUrl}
-                download={agentSkillZipName}
-                className={styles.skillDownloadBtn}
-              >
-                <span>Download {agentSkillZipName}</span>
+              <a href={releaseUrl} className={styles.skillDownloadBtn}>
+                <span>Get the skill ZIP on GitHub</span>
                 <FaultStepIcon />
-              </a>
-              <a
-                href={releaseUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={sys.inlineAction}
-              >
-                <span>{releaseVersion} release &amp; SHA256SUMS</span>
-                <ExternalShiftIcon />
               </a>
             </div>
           </section>
@@ -80,10 +62,13 @@ export default function AgentSkillToolPage() {
               Extract the <code>oddstate/</code> folder from the ZIP into{" "}
               <code>.agents/skills/</code> inside your project, or into{" "}
               <code>~/.agents/skills/</code> to use it across all projects. Run
-              the example from your project root with the ZIP in that directory.
+              the example from your project root. Replace the example ZIP
+              filename with the path to your download.
             </p>
             <CodeBlock
-              code={`mkdir -p .agents/skills\nunzip ${agentSkillZipName} -d .agents/skills`}
+              code={
+                'mkdir -p .agents/skills\nunzip "/path/to/oddstate-skill.zip" -d .agents/skills'
+              }
               label="shell"
               accent="glacier"
               wrap

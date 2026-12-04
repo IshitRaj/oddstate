@@ -1,7 +1,7 @@
 {
   "id": "formdata-blob-filename",
   "title": "FormData gives an unnamed Blob the filename blob",
-  "summary": "Appending a bare Blob creates a multipart file part named blob. Pass a filename explicitly when the receiving service uses it.",
+  "summary": "FormData uses blob as the default filename of a bare Blob. The form field keeps the name passed as the first argument to append().",
   "category": "web-platform",
   "references": [
     {

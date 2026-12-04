@@ -8,9 +8,20 @@ includes both framing bytes. A `DataView` constructed from the buffer,
 ## Observed behaviour
 
 In Node, rebuilding a typed array from the backing buffer exposed
-`[162, 0, 42, 255]`. Providing the view’s offset and length exposed
-`[0, 42]`, which decoded as the big-endian integer `42`. The test uses a
-dedicated array so the extra bytes do not depend on how Node pools Buffers.
+`[162, 0, 42, 255]`. The following view exposed only `[0, 42]` and read
+those bytes as the big-endian integer `42`.
+
+```js
+const view = new DataView(
+  payload.buffer,
+  payload.byteOffset,
+  payload.byteLength,
+);
+view.getUint16(0, false); // 42
+```
+
+The test uses a dedicated array so the extra bytes do not depend on how Node
+pools Buffers.
 
 ## Application considerations
 

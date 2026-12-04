@@ -14,6 +14,6 @@ uninvoked even after a second call to `abort()`.
 ## Application considerations
 
 When wrapping an operation to accept an `AbortSignal`, check it before
-starting work, then observe future aborts for work already in progress.
-This covers a cancellation that happened before your stage of a pipeline
-received the signal.
+starting work. For example, a parser handed an already aborted signal can call
+`signal.throwIfAborted()` before opening the file. Listen for later aborts
+while the work is running and remove the listener when the work finishes.

@@ -32,7 +32,7 @@
     {
       "id": "expected",
       "file": "expected.json",
-      "description": "bodyUsed before and after reading the stream.",
+      "description": "The bodyUsed flags for a stream with an unread reader and for a stream that has been read.",
       "format": "json",
       "role": "expected"
     }

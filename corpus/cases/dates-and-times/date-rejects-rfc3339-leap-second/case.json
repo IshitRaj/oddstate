@@ -15,6 +15,11 @@
       "url": "https://tc39.es/ecma262/2026/multipage/numbers-and-dates.html#sec-date-time-string-format"
     },
     {
+      "kind": "specification",
+      "title": "ECMAScript: Date time values and time range",
+      "url": "https://tc39.es/ecma262/2026/multipage/numbers-and-dates.html#sec-time-values-and-time-range"
+    },
+    {
       "kind": "source-data",
       "title": "IERS Bulletin C 52: December 2016 leap second",
       "url": "https://datacenter.iers.org/versionMetadata.php?filename=mt%2Fbulletinc-052.txt"

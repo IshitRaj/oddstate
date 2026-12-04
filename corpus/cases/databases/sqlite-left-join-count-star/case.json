@@ -2,7 +2,7 @@
   "id": "sqlite-left-join-count-star",
   "category": "databases",
   "title": "COUNT(*) after a LEFT JOIN counts unmatched parent rows",
-  "summary": "An empty child join still yields a null-extended row for the parent. COUNT(child.id) excludes it when the child ID is non-nullable.",
+  "summary": "A LEFT JOIN still returns one row for a parent with no matching children. COUNT(*) counts that row, while COUNT(child.id) skips its NULL child ID.",
   "relatedCases": ["sqlite-not-in-null"],
   "references": [
     {

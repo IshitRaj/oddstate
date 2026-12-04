@@ -1,14 +1,21 @@
 # SQLite’s default window frame groups rows with equal sort keys
 
 Two payments with timestamp `200` can show the same running total in
-`SUM(cents) OVER (ORDER BY recorded)`. SQLite’s default `RANGE` frame includes
-every peer with the current sort key.
+`SUM(cents) OVER (ORDER BY recorded)`. SQLite’s default `RANGE` frame runs from the start through the current sort key. All rows tied on that key
+are peers, so both payments are already part of the total for the first one.
 
 ## Observed behaviour
 
-The first timestamp-200 row’s default total already included the second payment
-at that timestamp. An explicit `ROWS` frame and a unique secondary key increased
-the balance once per payment.
+The default totals were `10, 35, 35`. Ordering by timestamp and payment ID with
+a row-based frame gave `10, 30, 35`.
+
+```sql
+SUM(cents) OVER (
+  ORDER BY recorded, id
+  ROWS BETWEEN UNBOUNDED PRECEDING
+           AND CURRENT ROW
+)
+```
 
 ## Application considerations
 

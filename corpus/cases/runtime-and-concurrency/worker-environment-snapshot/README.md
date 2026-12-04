@@ -1,9 +1,8 @@
 # A Worker keeps the environment from when it was created
 
 A worker created while `ODDSTATE_WORKER_MODE=draft` still reads `draft`
-after the parent changes the variable to `active`. Node copies the parent
-environment at construction by default. A worker can read its copy much
-later, so the time of the first read is irrelevant.
+after the parent changes the variable to `active`. By default, Node gives the worker a copy of the parent’s environment when
+`new Worker()` runs. Reading `process.env` later reads that copy.
 
 ## Observed behaviour
 

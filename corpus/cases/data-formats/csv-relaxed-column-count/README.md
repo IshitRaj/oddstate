@@ -7,10 +7,22 @@ but fields beyond the header have no corresponding object property.
 
 ## Observed behaviour
 
-Strict header parsing rejected the uneven rows. The relaxed object
-mode returned an empty string for `A10` and omitted the `note` property
-for `A11`. It silently left `Call on arrival` out of the third object.
-Relaxed array mode preserved each field and each row’s original width.
+Strict parsing rejected the file. With relaxed column counts and object mapping,
+the same three rows became these objects.
+
+```json
+[
+  { "id": "A10", "note": "" },
+  { "id": "A11" },
+  {
+    "id": "A12",
+    "note": "Leave at door"
+  }
+]
+```
+
+The third row also contained `Call on arrival` in a column with no header. In
+array mode, all three fields survived and every row kept its original width.
 
 ## Application considerations
 

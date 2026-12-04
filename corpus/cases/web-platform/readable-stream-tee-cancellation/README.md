@@ -14,7 +14,8 @@ open during the first cancellation.
 
 ## Application considerations
 
-If the same code owns both branches, start cancellation of the first
-without awaiting it before dealing with the second. With separate
-consumers, make teardown account for a branch that stops reading while
-the sibling still needs data.
+If the same code needs to cancel both branches, start both cancellations before
+awaiting either, for example with `Promise.all([preview.cancel(), archive.cancel()])`.
+If the branches have active readers, cancel through those readers. Awaiting
+the first cancellation before handling the second can stall teardown while
+the sibling remains open.

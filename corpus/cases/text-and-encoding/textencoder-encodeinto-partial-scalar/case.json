@@ -19,7 +19,7 @@
     {
       "id": "input",
       "file": "input.json",
-      "description": "ASCII prefix and suffix around a surrogate pair, with three destination sizes and a fill byte.",
+      "description": "The string A💡Z, destination sizes of 4, 5 and 6 bytes, and a fill byte for spotting untouched space.",
       "format": "json",
       "role": "input"
     },

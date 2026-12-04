@@ -1,7 +1,8 @@
 # Intl.Collator base sensitivity treats ä differently in German and Swedish
 
-With `sensitivity: "base"`, German collation compares `a` and `ä` as
-equivalent, while Swedish treats them as different letters. ECMA-402
+An accent-insensitive comparison with `sensitivity: "base"` can match `a`
+with `ä` in German. Swedish collation treats them as separate base letters,
+so the same comparison keeps them distinct. ECMA-402
 leaves the identification of base letters to the effective locale.
 The CLDR standard Swedish ordering puts `ä` after `z`.
 

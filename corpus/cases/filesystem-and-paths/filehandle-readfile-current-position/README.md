@@ -15,5 +15,6 @@ second.
 ## Application considerations
 
 When sniffing a file format before sending the whole file to a parser, use
-a positioned header read or reopen the file. A sequential read is useful
+a positioned header read such as `handle.read(buffer, 0, 4, 0)`, or reopen the
+file before passing it on. A sequential read is useful
 when the parser expects only the remaining bytes.

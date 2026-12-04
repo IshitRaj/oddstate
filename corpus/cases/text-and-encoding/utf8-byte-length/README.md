@@ -2,8 +2,9 @@
 
 `"cafe"` and `"café"` both have JavaScript length `4`. In UTF-8 they
 take four and five bytes respectively, so only `"cafe"` fits into a
-four-byte field. JavaScript length counts UTF-16 code units.
-`TextEncoder` produces UTF-8 bytes.
+four-byte field. JavaScript length counts UTF-16 code units. In `café`, the `é` uses one of
+those units and takes two bytes in UTF-8. `TextEncoder` gives the actual
+UTF-8 bytes.
 
 ## Observed behaviour
 

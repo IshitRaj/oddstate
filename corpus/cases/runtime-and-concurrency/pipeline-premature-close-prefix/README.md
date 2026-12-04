@@ -1,8 +1,8 @@
 # A stream pipeline can receive bytes and still fail with premature close
 
 A destination can receive `job=import` and then have its stream pipeline fail.
-`pipeline()` checks how the streams complete. A source destroyed before readable
-end can close without finishing its output.
+`pipeline()` waits for normal stream completion. A source can close after
+being destroyed and never signal that it reached the end of its data.
 
 ## Observed behaviour
 

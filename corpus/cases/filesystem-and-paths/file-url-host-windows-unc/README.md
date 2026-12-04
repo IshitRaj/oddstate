@@ -6,8 +6,8 @@ conversion rejects the same non-local host.
 
 ## Observed behaviour
 
-The explicit Windows option produced a UNC path for the hosted URL and a drive
-path for the local URL. The explicit POSIX option rejected the hosted URL and
+With `fileURLToPath(url, { windows: true })`, the hosted URL became a UNC path
+and the local URL became a drive path. The explicit POSIX option rejected the hosted URL and
 returned `/C:/exports/orders.csv` for the local one.
 
 ## Application considerations

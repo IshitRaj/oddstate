@@ -14,5 +14,5 @@ The `200` had a body stream and `json()` resolved to JavaScript `null`.
 ## Application considerations
 
 If a DELETE or update endpoint documents `204`, branch on that status
-before decoding the response. Preserve errors for malformed bodies on
-statuses that should carry JSON.
+before decoding the response. Keep parsing the statuses that promise JSON. This lets errors in those bodies
+surface instead of treating all parse failures as an empty response.

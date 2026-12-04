@@ -14,7 +14,9 @@ with an unexpected token error at the leading mark.
 
 ## Application considerations
 
-Decide whether an importer accepts a leading BOM. RFC 8259 says JSON sent over a
+Decide whether an importer accepts a leading BOM. The option name can be
+confusing. `ignoreBOM: true` ignores the mark’s special role and returns it as
+part of the decoded text. RFC 8259 says JSON sent over a
 network must omit it and permits parsers to ignore it on input. If the original
 bytes matter, for example when comparing checksums, keep them alongside the
 decoded text.

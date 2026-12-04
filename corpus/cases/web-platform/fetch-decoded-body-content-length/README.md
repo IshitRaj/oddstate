@@ -13,6 +13,8 @@ control. The control’s length matched its body.
 
 ## Application considerations
 
-Keep transfer size and decoded size separate in progress indicators. When
-forwarding decoded bytes, set headers that describe the bytes actually being
-sent.
+A progress bar that counts decoded bytes against the encoded
+`Content-Length` can go past 100%. Use an encoded-byte count if that is what
+you want to measure, or show decoded bytes without a percentage when their
+total is unknown. When forwarding the decoded body, remove the original
+`Content-Encoding` and remove or recalculate `Content-Length`.

@@ -13,6 +13,6 @@ directory directly under `cache`.
 
 ## Application considerations
 
-When a temporary file or directory belongs inside a managed storage area, test
-its actual parent before relying on cleanup that only covers that area. Use the
-host separator when constructing the prefix.
+When cleanup only scans the managed cache directory, a sibling will be left
+behind. Pass `cachePath + path.sep` to put the random name inside the cache, or
+use `path.join(cachePath, "job-")` to add a name prefix within that directory.

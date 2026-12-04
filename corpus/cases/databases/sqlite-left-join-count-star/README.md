@@ -11,5 +11,7 @@ one joined row and zero issue IDs.
 
 ## Application considerations
 
-Use a non-nullable child column for a count of matching children. Keep an empty
-parent in dashboard and report fixtures.
+Use a child column that is always non-NULL in real child rows, such as the
+issue ID in this schema. If your issue table also has a nullable
+`closed_at` column, `COUNT(issues.closed_at)` would skip open issues.
+Keep a project with no issues in report tests.

@@ -31,7 +31,7 @@
     {
       "id": "input",
       "file": "input.json",
-      "description": "Two byte ranges including a single byte when start equals end.",
+      "description": "Zero-based offsets for a range spanning several bytes and a range with identical start and end. Use each pair with both APIs.",
       "format": "json",
       "role": "input"
     },

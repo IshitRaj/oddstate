@@ -6,8 +6,12 @@ default. `group_columns_by_name` collects repeated values in column order.
 
 ## Observed behaviour
 
-The default import kept `555-0142`. Grouping kept both phone numbers in an
-array, and the customer field stayed scalar.
+The same contact row gives two different shapes for the `phone` property.
+
+- Default with `columns`: `phone: "555-0142"`.
+- With grouping enabled: `phone: ["555-0101", "555-0142"]`.
+
+The customer ID remains a string in both modes.
 
 ## Application considerations
 

@@ -6,9 +6,11 @@ replacement. The deletion can trigger `ON DELETE CASCADE`.
 
 ## Observed behaviour
 
-Starting each operation from the same schema and rows, both statements changed
-the account name. `INSERT OR REPLACE` removed its invoice.
-`ON CONFLICT(id) DO UPDATE` changed the account in place and kept the invoice.
+Both statements changed account `7` to the new name. Starting from the same
+rows each time, the invoice table ended up with different contents.
+
+- `INSERT OR REPLACE`: invoice `51` was gone.
+- `ON CONFLICT(id) DO UPDATE`: invoice `51` still pointed to account `7`.
 
 ## Application considerations
 

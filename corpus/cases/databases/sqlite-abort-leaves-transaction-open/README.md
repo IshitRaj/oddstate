@@ -7,9 +7,10 @@ it.
 
 ## Observed behaviour
 
-The insert of `prepared` survived a later unique constraint error.
-`batch-first`, from the failing statement, disappeared. An explicit `ROLLBACK`
-then removed `prepared`.
+The import inserted `prepared` in its own statement, then tried a two-row
+insert whose second row duplicated a code. After the error, `prepared` was
+still visible in the transaction, and `batch-first` was gone. An explicit
+`ROLLBACK` removed `prepared` too.
 
 ## Application considerations
 

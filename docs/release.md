@@ -2,6 +2,10 @@
 
 Browse the cases and guides on the [Oddstate website](https://oddstate.dev).
 
+See the [latest published release](https://github.com/IshitRaj/oddstate/releases/latest)
+for the skill ZIP and checksums, and the [v0.2.0 notes](release-v0.2.0.md)
+for the educational changes.
+
 ## v0.1.0 (3 December 2026)
 
 The first public release includes 80 verified cases across seven categories and

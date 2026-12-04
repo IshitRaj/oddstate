@@ -3,7 +3,8 @@
 A classic PCAP file can store the snapshot length `65535` as either
 `00 00 FF FF` or `FF FF 00 00`. The capture writer’s byte order determines
 which bytes appear. For microsecond-resolution PCAP files, the opening magic
-bytes distinguish the two orders.
+bytes distinguish the two orders. `A1 B2 C3 D4` marks big-endian fields
+and `D4 C3 B2 A1` marks little-endian fields.
 
 ## Observed behaviour
 
