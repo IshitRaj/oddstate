@@ -14,7 +14,7 @@ simulated a transport error for the same URL, `fetch()` rejected with
 
 ## Application considerations
 
-Check `response.ok` or the status codes your application expects after
-awaiting the request. Handle network failures separately. A missing
+Check `response.ok` or the endpoint’s expected status codes before treating
+the body as a successful result. Handle network failures separately. A missing
 product may call for an empty state, while a connection failure may
 call for a retry.

@@ -2,7 +2,8 @@
 
 A `\bcafé\b` expression can miss `café,` even with the `u` flag. The boundary
 requires a change between word and non-word characters. In that mode, `é` and
-the comma both fall outside the regex’s word characters.
+the comma both fall outside the regex’s word characters. The boundary at the
+end of `café` therefore fails even though the literal letters match.
 
 ## Observed behaviour
 

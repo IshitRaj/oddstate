@@ -12,5 +12,7 @@ measuring the delay.
 
 ## Application considerations
 
-Use unreferenced timers for optional maintenance. Await required flushes or give
-them another explicit lifetime guarantee before the process exits.
+Use unreferenced timers for optional maintenance. Keep a timer referenced when
+its callback is required to finish the job, or start the flush directly and
+wait for completion. Awaiting a promise tied to an unreferenced timer does not
+keep Node alive on its own.

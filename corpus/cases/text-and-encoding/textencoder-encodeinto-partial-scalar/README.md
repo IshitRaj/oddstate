@@ -6,9 +6,13 @@ and reports one UTF-16 code unit read.
 
 ## Observed behaviour
 
-At capacity five, the encoder consumed `A💡`, a total of three UTF-16 code
-units, and wrote five bytes. At capacity six it wrote the final `Z` as well. The
-sentinel fill made untouched bytes visible in the four-byte result.
+The fixture tries three destination sizes for `A💡Z`.
+
+- 4 bytes: writes `A` and reports `{ read: 1, written: 1 }`.
+- 5 bytes: writes `A💡` and reports `{ read: 3, written: 5 }`.
+- 6 bytes: writes `A💡Z` and reports `{ read: 4, written: 6 }`.
+
+The unused bytes in the four-byte destination kept their original fill value.
 
 ## Application considerations
 

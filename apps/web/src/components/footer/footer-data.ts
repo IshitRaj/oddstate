@@ -1,5 +1,5 @@
 import { verifiedProofData } from "@/components/home/verified-proof-data";
-import { releaseUrl, releaseVersion, repositoryUrl } from "@/lib/routes";
+import { releaseUrl, repositoryUrl } from "@/lib/routes";
 
 export interface FooterLink {
   label: string;
@@ -46,7 +46,7 @@ const groups: readonly FooterGroup[] = [
         icon: "github",
       },
       {
-        label: `${releaseVersion} release`,
+        label: "Latest release",
         href: releaseUrl,
         external: true,
       },

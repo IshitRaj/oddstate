@@ -14,6 +14,7 @@ the same CSV data and media type, with the corresponding filenames.
 
 ## Application considerations
 
-Supply a filename for generated uploads when the receiver uses the name
-for display, routing or extension checks. Test the multipart part’s
+Supply a filename with `form.append(fieldName, csvBlob, "daily.csv")` when the
+receiver uses it for display, routing or extension checks. The first argument
+still controls the name of the form field. Test the multipart part’s
 disposition separately from its content and media type.

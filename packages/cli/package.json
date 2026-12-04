@@ -1,6 +1,6 @@
 {
   "name": "oddstate",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Offline CLI for software edge cases and byte-exact test fixtures",
   "type": "module",
   "license": "MIT",
@@ -36,6 +36,6 @@
     "prepublishOnly": "node ../../scripts/release/require-preparation.mts"
   },
   "dependencies": {
-    "@oddstate/core": "workspace:0.1.0"
+    "@oddstate/core": "workspace:0.2.0"
   }
 }

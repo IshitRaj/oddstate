@@ -7,9 +7,11 @@ appending the new path. With a trailing slash, that last segment is empty.
 
 ## Observed behaviour
 
-In Node, resolving `users` kept the `v1` segment only when the base
-ended in `/api/v1/`. The fixture differs by one slash and records the
-resulting full URL in each case.
+The two bases differ by one slash. Resolving `users` against each base gave
+these paths on the same host.
+
+- Base path `/api/v1` → `/api/users`.
+- Base path `/api/v1/` → `/api/v1/users`.
 
 ## Application considerations
 

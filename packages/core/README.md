@@ -4,6 +4,8 @@ Use `@oddstate/core` when you want Oddstate’s case records or fixture data in
 JavaScript or TypeScript. The library reads from a bundled snapshot. Lookups are
 synchronous and work offline.
 
+Browse the cases and guides on the [Oddstate website](https://oddstate.dev).
+
 Install it in a Node.js 24+ project that uses ES modules.
 
 ```sh

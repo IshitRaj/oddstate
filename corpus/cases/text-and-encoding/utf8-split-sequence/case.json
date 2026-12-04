@@ -25,14 +25,14 @@
       "file": "first-chunk.bin",
       "format": "binary",
       "role": "input",
-      "description": "ASCII A followed by the first two bytes of U+1F4A1."
+      "description": "ASCII A and the first two bytes of the four-byte UTF-8 light bulb character (U+1F4A1). Feed this chunk first."
     },
     {
       "id": "second-chunk",
       "file": "second-chunk.bin",
       "format": "binary",
       "role": "input",
-      "description": "The final two bytes of U+1F4A1 followed by ASCII B and LF."
+      "description": "The final two bytes of U+1F4A1, then ASCII B and LF. Feed this chunk to the same streaming decoder."
     },
     {
       "id": "decoded-strings",

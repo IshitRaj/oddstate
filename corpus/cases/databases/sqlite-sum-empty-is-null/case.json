@@ -1,8 +1,8 @@
 {
   "id": "sqlite-sum-empty-is-null",
   "category": "databases",
-  "title": "SQLite SUM returns NULL when a group has no numeric values",
-  "summary": "SQLite SUM() returns NULL for zero non-null values, while TOTAL() returns zero and uses floating-point arithmetic.",
+  "title": "SQLite SUM returns NULL for empty or all-NULL input",
+  "summary": "SQLite SUM() returns NULL when there are no non-NULL inputs. TOTAL() returns the floating-point value 0.0.",
   "relatedCases": ["sqlite-left-join-count-star"],
   "references": [
     {
@@ -27,7 +27,7 @@
     {
       "id": "expected",
       "file": "expected.json",
-      "description": "SUM, TOTAL and non-null count for settled, pending and missing filters.",
+      "description": "SUM, TOTAL and COUNT(cents) for settled payments, a pending NULL amount and a filter that matches no rows.",
       "format": "json",
       "role": "expected"
     }

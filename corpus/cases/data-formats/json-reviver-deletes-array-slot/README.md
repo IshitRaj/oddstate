@@ -6,9 +6,9 @@ and `A12` stays at index 2. Array methods such as `map()` skip that hole.
 
 ## Observed behaviour
 
-Both arrays had length three. `Object.hasOwn()` found index 1 in the original
-and reported it absent in the revived array. `map()` visited two indices after
-revival. Serialising the sparse array displayed `null` at the hole again.
+The revived array still had length three. `Object.hasOwn(array, 1)` went from
+`true` to `false`, and `map()` visited indices 0 and 2. Stringifying the array
+produced `["A10",null,"A12"]` because JSON uses `null` in place of the hole.
 
 ## Application considerations
 

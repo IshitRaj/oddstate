@@ -7,8 +7,9 @@ members and treats arrays as whole values.
 
 ## Observed behaviour
 
-SQLite’s `json_patch()` retained the existing density alongside the new theme.
-The channel list in the result contained only `push`.
+With the settings fixture, SQLite’s `json_patch()` changed the theme to
+`dark` and kept the existing density. The channel list contained only `push`.
+The earlier selections disappeared even though the patch did not name them.
 
 ## Application considerations
 

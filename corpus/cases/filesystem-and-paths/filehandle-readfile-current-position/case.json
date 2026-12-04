@@ -26,7 +26,7 @@
       "file": "input.json",
       "format": "json",
       "role": "input",
-      "description": "Byte length of the fixed-width signature at the start of the file."
+      "description": "Length of the four-byte EVT1 signature. The first record starts after the signature and its line feed."
     },
     {
       "id": "file",

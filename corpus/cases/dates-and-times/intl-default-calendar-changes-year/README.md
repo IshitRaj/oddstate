@@ -12,6 +12,7 @@ and selects Latin digits so typography and era suffixes play no role.
 
 ## Application considerations
 
-Localise years for display. If a component expects Gregorian fields, set the
-calendar explicitly and pass a machine timestamp through persistence and API
-boundaries.
+Let the locale choose the calendar when the display should follow the reader’s
+conventions. Set `calendar: "gregory"` when a form or report specifically calls
+for a Gregorian year. Store and exchange the timestamp independently of its
+display format.

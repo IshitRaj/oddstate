@@ -30,7 +30,7 @@
     {
       "id": "sample-band",
       "file": "samples.bin",
-      "description": "Four little-endian binary32 values from a synthetic raster band. The second is the no-data value.",
+      "description": "Four little-endian Float32 samples from a synthetic raster band. Read each group of four bytes as one sample. The second is the no-data marker.",
       "format": "binary",
       "role": "input"
     },

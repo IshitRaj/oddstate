@@ -10,14 +10,9 @@ export type CategoryId =
 export type CategoryAccent = "iris" | "glacier" | "bubblegum";
 
 export const repositoryUrl = "https://github.com/IshitRaj/oddstate";
-export const releaseVersion = "v0.1.0";
-export const releaseUrl =
-  "https://github.com/IshitRaj/oddstate/releases/tag/v0.1.0";
+export const releaseUrl = `${repositoryUrl}/releases/latest`;
 export const npmCoreUrl = "https://www.npmjs.com/package/@oddstate/core";
 export const npmCliUrl = "https://www.npmjs.com/package/oddstate";
-export const agentSkillZipName = "oddstate-skill-v0.1.0.zip";
-export const agentSkillZipUrl =
-  "https://github.com/IshitRaj/oddstate/releases/download/v0.1.0/oddstate-skill-v0.1.0.zip";
 
 export const preferredCategoryOrder: readonly CategoryId[] = [
   "dates-and-times",

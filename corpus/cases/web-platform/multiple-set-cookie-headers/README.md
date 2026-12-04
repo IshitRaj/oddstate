@@ -13,7 +13,7 @@ instead of two values because it split the expiry date.
 
 ## Application considerations
 
-When forwarding response cookies on the server, append each field value
-separately. Browser Fetch filters `Set-Cookie` from the response headers
+When forwarding response cookies on the server, iterate over
+`headers.getSetCookie()` and append one `Set-Cookie` field for each value. Browser Fetch filters `Set-Cookie` from the response headers
 made available to page scripts, so these assertions use server-side
 `Headers`.

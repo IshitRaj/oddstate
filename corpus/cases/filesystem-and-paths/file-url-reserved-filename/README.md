@@ -10,7 +10,9 @@ the original name.
 In Node’s explicit POSIX mode the conversion round-tripped the full path.
 Direct interpolation into a `file:` URL produced a fragment of `#2.csv`
 and decoded the filesystem path as `/exports/part `, ending in a space.
-Reading the correctly encoded URL’s `pathname` still returned URL escapes.
+The correctly encoded URL ends in `part%2520%232.csv`. Its `pathname` still
+has those escapes because it is a URL component. Use `fileURLToPath()` to get
+the native filename.
 
 ## Application considerations
 

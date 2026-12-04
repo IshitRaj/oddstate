@@ -16,6 +16,8 @@ same insert. The first connection then reported the orphan using
 ## Application considerations
 
 Set or confirm foreign key enforcement on every connection used by the
-application, including import tools and migration scripts. Enabling the
-setting leaves existing rows in place. Use `foreign_key_check` when you
+application, including each member of a connection pool and any separate import
+tools. Configure it when opening the connection. SQLite ignores changes to
+`PRAGMA foreign_keys` inside a transaction. Enabling the setting leaves existing
+rows in place. Use `foreign_key_check` when you
 need to detect violations already written to a database.

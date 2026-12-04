@@ -1,18 +1,21 @@
 # A locked Response body can be unusable while bodyUsed is false
 
-Acquiring a reader from `response.body` locks the stream. Fetch prohibits body
-consumption methods while the stream is locked. `bodyUsed` reflects whether the
-stream has been read from or cancelled, which is a separate condition.
+Acquiring a reader from `response.body` locks the stream. Fetch’s body methods,
+such as `text()` and `json()`, reject when the stream is locked or when a read
+or cancellation has disturbed it. `bodyUsed` reports only the disturbed state.
 
 ## Observed behaviour
 
-Node rejected `text()` with `TypeError` while the unread reader held the lock.
-Releasing that reader let `text()` return the full text. Reading from a second
-response and releasing its lock left `bodyUsed` true and `text()` still
-rejected.
+Node’s `text()` behaved differently in three states.
+
+- Reader acquired, with no read: `bodyUsed` was false and `text()` rejected.
+- Unread reader released: `bodyUsed` was false and `text()` returned the text.
+- Reader read and then released: `bodyUsed` stayed true and `text()` rejected.
+
+The rejected calls both produced `TypeError`.
 
 ## Application considerations
 
 Give one component ownership of reading a response body. Code that borrows a
-reader should release it and communicate whether it consumed bytes, since
-checking `bodyUsed` alone misses an outstanding lock.
+reader should release it and communicate whether it started reading or
+cancelled the stream. Checking `bodyUsed` alone misses an outstanding lock.

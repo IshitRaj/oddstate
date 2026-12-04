@@ -27,7 +27,7 @@
     {
       "id": "expected",
       "file": "expected.json",
-      "description": "Payment IDs with default-frame and explicitly row-based cumulative totals.",
+      "description": "Each row gives the payment ID, the total with the default RANGE frame, and the total with a ROWS frame and an ID tie-break.",
       "format": "json",
       "role": "expected"
     }

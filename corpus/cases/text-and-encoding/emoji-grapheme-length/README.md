@@ -7,9 +7,13 @@ laptop are four code points within one cluster.
 
 ## Observed behaviour
 
-Node counted seven code units and four code points. With grapheme
-granularity, `Intl.Segmenter` returned a single segment for the emoji
-and a separate segment for the exclamation mark in `"👩🏽‍💻!"`.
+In Node, three ways to count `emoji = "👩🏽‍💻"` returned three answers.
+
+- `emoji.length` counted 7 UTF-16 code units.
+- `[...emoji].length` counted 4 Unicode code points.
+- `Intl.Segmenter` with `granularity: "grapheme"` found 1 cluster.
+
+The exclamation mark in `"👩🏽‍💻!"` formed a separate grapheme.
 
 ## Application considerations
 

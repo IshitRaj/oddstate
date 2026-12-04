@@ -12,4 +12,6 @@ pending write then triggered `drain` without a retry.
 ## Application considerations
 
 Pause production when a write returns false, then send the next chunk after
-`drain`. Resending the current chunk can duplicate an export record.
+`drain`. Resending the current chunk can duplicate an export record. When the
+input is already a readable stream, `pipeline()` can manage backpressure and
+propagate stream errors.

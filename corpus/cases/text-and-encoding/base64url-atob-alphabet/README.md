@@ -2,8 +2,8 @@
 
 The bytes `FB FF` encode as `+/8=` in standard Base64 and as `-_8` in unpadded
 Base64url. Node’s `Buffer.from()` accepts the URL-safe alphabet even when asked
-to decode `"base64"`. `atob()` accepts omitted padding but requires standard
-alphabet characters.
+to decode `"base64"`. In that alphabet, `-` replaces `+` and `_` replaces `/`.
+`atob()` accepts the unpadded standard form `+/8` but rejects `-_8`.
 
 ## Observed behaviour
 

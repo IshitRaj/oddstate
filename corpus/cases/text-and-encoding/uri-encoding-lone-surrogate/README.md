@@ -1,7 +1,8 @@
 # URI APIs handle a lone UTF-16 surrogate differently
 
-A string containing only the UTF-16 code unit `0xD800` has no corresponding
-Unicode scalar value. `encodeURIComponent()` rejects it. The `URLSearchParams`
+JavaScript can hold a UTF-16 string containing only `0xD800`. This code unit
+is a high surrogate and needs a matching low surrogate to encode a Unicode
+character. `encodeURIComponent()` rejects an unpaired surrogate. The `URLSearchParams`
 interface uses Web IDL’s `USVString` conversion, which repairs malformed UTF-16
 by substituting the replacement character U+FFFD.
 

@@ -6,9 +6,10 @@ while the reader’s snapshot stays stable.
 
 ## Observed behaviour
 
-The reader established its snapshot with a select, then read the old value again
-after a separate connection committed. Ending the read transaction let its next
-select see the new value.
+The reader’s first `SELECT` established its snapshot and returned `queued`.
+After the other connection committed `completed`, the same `SELECT` still
+returned `queued` inside that transaction. It returned `completed` after the
+reader ended the transaction.
 
 ## Application considerations
 

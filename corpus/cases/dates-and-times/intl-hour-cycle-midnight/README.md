@@ -6,9 +6,10 @@ through 23.
 
 ## Observed behaviour
 
-In Node’s locale data, both cycles produced minute `30`. The midnight hour
-differed and the midday hour stayed `12`. The assertions read `formatToParts()`
-fields so locale punctuation plays no role.
+For `00:30` UTC, the `h23` formatter produced hour `00` and the `h24`
+formatter produced hour `24`. Both produced hour `12` for `12:30` UTC. The test
+reads the hour and minute fields with `formatToParts()`, independent of the
+locale’s punctuation.
 
 ## Application considerations
 

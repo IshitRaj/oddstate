@@ -1,8 +1,9 @@
 # Adding 24 hours can change tomorrow’s local time
 
 A daily reminder set for `09:00` in New York on 9 March 2024 moves to
-`10:00` the next morning if the app adds 24 elapsed hours. The clock moves
-forward that night. Adding one local day with `setDate()` keeps the reminder
+`10:00` the next morning if the app adds 24 elapsed hours. New York’s clock
+jumps ahead by an hour that night, so the next local `09:00` arrives after
+only 23 elapsed hours. Adding one local day with `setDate()` keeps the reminder
 at `09:00` in this example because the method works with local calendar fields.
 
 ## Observed behaviour

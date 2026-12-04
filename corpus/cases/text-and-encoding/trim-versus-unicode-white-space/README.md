@@ -13,6 +13,7 @@ defines its own whitespace set for string trimming.
 
 ## Application considerations
 
-Pick the rule specified by the input format. If a record parser and an input
-validator apply different definitions of whitespace, test both NEL and the BOM
-rather than assuming they agree.
+Pick the rule specified by the input format. For example, a field containing
+only U+0085 still looks non-empty after `trim()`. If the importer strips
+Unicode `White_Space` first, that same field becomes empty. Test both NEL and
+the BOM when a validator and importer use different whitespace rules.

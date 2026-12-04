@@ -4,7 +4,8 @@ On 6 October 2024 in `Australia/Lord_Howe`, an appointment entered at `02:15`
 resolves to `02:45`. At the spring-forward transition, the clock jumped from
 `02:00` to `02:30` as the offset changed from UTC+10:30 to UTC+11:00. For a
 nonexistent local time, the ECMAScript `Date` conversion uses the offset from
-before the transition.
+before the transition. That places the resolved instant 30 minutes later on
+the local clock than the requested fields.
 
 ## Observed behaviour
 

@@ -27,7 +27,7 @@
       "file": "deliveries.txt",
       "format": "text",
       "role": "input",
-      "description": "Header and three LF-terminated delivery rows. The rows have an explicit empty note, an absent note, and a surplus field respectively."
+      "description": "Three LF-terminated delivery rows under an id,note header. A10 has an empty note, A11 has no note field, and A12 has a third field with no header."
     },
     {
       "id": "expected",

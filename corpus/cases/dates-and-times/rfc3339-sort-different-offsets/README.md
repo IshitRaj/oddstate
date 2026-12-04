@@ -2,8 +2,8 @@
 
 `07:15Z` sorts before `08:45+02:00` as text, even though the latter instant
 occurs 30 minutes earlier. RFC 3339 describes when string ordering works,
-including a common offset representation and the same number of fractional
-digits.
+including the same offset and offset spelling, and the same number of
+fractional-second digits.
 
 ## Observed behaviour
 
@@ -13,6 +13,6 @@ of the epoch milliseconds.
 
 ## Application considerations
 
-For chronological indexes, use epoch values or normalise to a consistent
-timestamp format at ingestion. Keep the original text separately when its
+For chronological indexes, use epoch values at the precision your input
+requires, or normalise to a fixed-width UTC timestamp at ingestion. Keep the original text separately when its
 reported offset matters.

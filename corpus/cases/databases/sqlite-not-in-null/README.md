@@ -2,8 +2,10 @@
 
 A hold list containing shipment `101` and `NULL` can make
 `WHERE id NOT IN (SELECT shipment_id FROM holds)` return no shipments.
-For shipment `102`, the unknown hold ID makes the comparison unknown.
-SQLite keeps only rows for which the `WHERE` condition is true.
+For shipment `102`, that test asks whether `102` differs from both `101`
+and the unknown hold ID. The first comparison is true and the second yields
+`NULL`, so the combined result is `NULL`. SQLite keeps only rows for which
+`WHERE` is true.
 
 ## Observed behaviour
 

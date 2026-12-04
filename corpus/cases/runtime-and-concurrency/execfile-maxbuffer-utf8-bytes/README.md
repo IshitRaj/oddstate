@@ -7,10 +7,11 @@ stdout produces four and five UTF-8 bytes respectively. `execFile()` enforces
 ## Observed behaviour
 
 The ASCII child completed and returned all four characters. The accented child
-exceeded `maxBuffer` and its promise rejected with Node’s stdout buffer error.
+exceeded the four-byte `maxBuffer` limit. The promisified call rejected with
+`ERR_CHILD_PROCESS_STDIO_MAXBUFFER`.
 
 ## Application considerations
 
 Set output limits in bytes and handle overflow when a process produces localised
 text. For potentially large output, use a streaming child process API and apply
-a separate bounded policy.
+your own limit as you read the chunks.

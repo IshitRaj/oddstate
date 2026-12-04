@@ -6,12 +6,13 @@ whose time value is `NaN`.
 
 ## Observed behaviour
 
-Both endpoints formatted as ISO strings. The adjacent out-of-range values caused
-`toISOString()` to throw `RangeError` and appeared as `null` when the containing
-objects were stringified.
+Both endpoints formatted as ISO strings. One millisecond past either endpoint,
+`toISOString()` threw `RangeError`. The same invalid Date appeared as `null`
+inside JSON because `JSON.stringify()` calls `Date.prototype.toJSON()`, which
+returns `null` for a non-finite time value.
 
 ## Application considerations
 
-Validate timestamp units and check the constructed date’s time value before
+Validate the timestamp units and check `Number.isFinite(date.getTime())` before
 serialising. A timestamp accidentally expressed in microseconds can otherwise
 look like an explicitly missing value in a JSON payload.
