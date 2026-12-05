@@ -1,111 +1,94 @@
-import Link from "next/link";
 import styles from "@/components/about/about-page.module.css";
-import sys from "@/components/editorial/editorial-system.module.css";
-import { ExternalShiftIcon, FaultStepIcon } from "@/components/oddstate-icons";
+import motion from "@/components/editorial/page-motion.module.css";
+import { ExternalShiftIcon } from "@/components/oddstate-icons";
 import { PageShell } from "@/components/shared/page-shell";
-import { getCorpusVerificationSummary } from "@/lib/corpus";
-import { releaseUrl, repositoryUrl } from "@/lib/routes";
-
+import { repositoryUrl } from "@/lib/routes";
 import { staticPageMetadata } from "@/lib/seo";
 
 export const metadata = staticPageMetadata("/about");
 
 export default function AboutPage() {
-  const summary = getCorpusVerificationSummary();
-
   return (
     <PageShell activeRoute="none">
       <article className={styles.page}>
         <header className={styles.header}>
-          <h1 className={styles.title}>
-            <span className={styles.mask}>
-              <span className={styles.rise}>
-                About Oddstate<span className={styles.dot}>.</span>
-              </span>
-            </span>
+          <h1 className={motion.title}>
+            <span>About Oddstate</span>
           </h1>
-          <p className={styles.intro}>
-            An open-source reference of software edge cases, original
-            specifications and reusable test fixtures.
+          <p className={`${styles.intro} ${motion.intro}`}>
+            An open source reference for{" "}
+            <span>unexpected software behaviour</span>, with runnable tests and
+            reusable fixtures.
           </p>
-          <div className={styles.headerRule} aria-hidden="true" />
         </header>
 
-        <section className={styles.section} aria-label="Why Oddstate exists">
-          <p className={styles.lead} data-reveal-item="">
-            Most surprising bugs are not broken runtimes. They come from real
-            rules in dates, text encoding, parsers, databases and web APIs that
-            behave differently from everyday intuition.
+        <div className={styles.story}>
+          <p className={motion.text} data-reveal-item="">
+            Dates, encodings, parsers and APIs can behave differently from what
+            you expect. Oddstate collects small examples of those differences
+            and explains the rules behind them.
           </p>
-          <p className={styles.prose} data-reveal-item="">
-            Each case starts with the smallest input that reproduces the
-            behaviour, cites the original specification and includes a runnable
-            test alongside exact fixture files you can reuse in your own suite.
+          <p className={motion.text} data-reveal-item="">
+            Each case includes an explanation, original sources, a test and
+            exact input files. You can reproduce the result and use the fixtures
+            in your own regression suite.
           </p>
-          <p className={styles.summaryLine} data-reveal-item="">
-            <span className={styles.swatch} aria-hidden="true" />
-            <span>
-              {summary.totalCases} verified cases · {summary.domainCount}{" "}
-              domains · {summary.totalFixtures} fixture files
-            </span>
-          </p>
-        </section>
-
-        <section
-          className={styles.section}
-          aria-labelledby="how-built-heading"
-          data-reveal-item=""
-        >
-          <h2 id="how-built-heading" className={styles.sectionTitle}>
-            How it is built
-          </h2>
-          <p className={styles.prose}>
-            One folder (<code>corpus/cases/</code>) powers this website, the{" "}
-            <Link href="/tools/core">core library</Link>, the{" "}
-            <Link href="/tools/cli">offline CLI</Link> and the{" "}
-            <Link href="/tools/agent-skill">agent skill</Link>. Nothing is
-            maintained in two places.
-          </p>
-          <p className={styles.prose}>
-            The site is statically exported with no database, accounts,
-            analytics or remote code execution. Search and interactive demos run
-            locally in your browser.
-          </p>
-          <p className={styles.note}>
-            Oddstate is available on npm and GitHub. Source code and tests use
-            the MIT licence, guides and case notes use CC BY 4.0, and reusable
-            fixtures use CC0 1.0.
-          </p>
-        </section>
-
-        <div className={styles.actions} data-reveal-item="">
-          <Link href="/explore" className={sys.inlineAction}>
-            <span>Explore cases</span>
-            <FaultStepIcon />
-          </Link>
-          <Link href="/contribute" className={sys.inlineAction}>
-            <span>Contribute a case</span>
-            <FaultStepIcon />
-          </Link>
-          <a
-            className={sys.inlineAction}
-            href={releaseUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+          <section
+            aria-labelledby="how-built-heading"
+            className={styles.source}
           >
-            <span>Latest release</span>
-            <ExternalShiftIcon />
-          </a>
+            <h2
+              id="how-built-heading"
+              className={motion.heading}
+              data-reveal-item=""
+            >
+              <span>One source to maintain.</span>
+            </h2>
+            <p className={motion.text} data-reveal-item="">
+              The corpus powers the website, core library, CLI and agent skill.
+              The website is static; the library and CLI include an offline
+              snapshot. No accounts, analytics or remote code execution.
+            </p>
+          </section>
           <a
-            className={sys.inlineAction}
             href={repositoryUrl}
+            className={motion.action}
+            data-reveal-item=""
             target="_blank"
             rel="noopener noreferrer"
           >
-            <span>GitHub</span>
-            <ExternalShiftIcon />
+            Source on GitHub <ExternalShiftIcon />
           </a>
         </div>
+
+        <section className={styles.licences} aria-labelledby="reuse-heading">
+          <h2 id="reuse-heading" className={motion.heading} data-reveal-item="">
+            <span>Licences</span>
+          </h2>
+          <dl className={motion.list} data-reveal-item="">
+            <div>
+              <dt>Code &amp; tests</dt>
+              <dd>MIT</dd>
+            </div>
+            <div>
+              <dt>Case notes &amp; guides</dt>
+              <dd>CC BY 4.0</dd>
+            </div>
+            <div>
+              <dt>Fixtures</dt>
+              <dd>CC0 1.0</dd>
+            </div>
+          </dl>
+          <a
+            href={`${repositoryUrl}/blob/main/NOTICE.md`}
+            className={motion.action}
+            data-reveal-item=""
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Licence details <ExternalShiftIcon />
+          </a>
+        </section>
       </article>
     </PageShell>
   );
