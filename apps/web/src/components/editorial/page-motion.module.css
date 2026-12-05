@@ -1,0 +1,171 @@
+/* Server-rendered content stays visible until the observer enhances it.
+   Initial headings use CSS directly so their entrance never depends on hydration. */
+.title {
+  overflow: hidden;
+}
+
+.title > span {
+  display: inline-block;
+  animation: titleRise 780ms var(--ease-out) backwards;
+}
+
+.intro {
+  animation: introUncover 700ms 160ms var(--ease-out) backwards;
+}
+
+.text[data-reveal="armed"],
+.code[data-reveal="armed"],
+.action[data-reveal="armed"] {
+  opacity: 0;
+}
+
+.heading {
+  overflow: hidden;
+}
+
+.heading > span {
+  display: inline-block;
+}
+
+.heading[data-reveal="armed"] > span {
+  transform: translateY(115%);
+}
+
+.heading[data-reveal="visible"] > span {
+  animation: headingRise 700ms var(--ease-out) backwards;
+}
+
+.text[data-reveal="visible"] {
+  animation: textUncover 650ms var(--ease-out) backwards;
+}
+
+.code[data-reveal="visible"] {
+  animation: codeOpen 720ms var(--ease-out) backwards;
+}
+
+.action[data-reveal="visible"] {
+  animation: actionSettle 560ms var(--ease-out) backwards;
+}
+
+.action[data-reveal="visible"] > svg {
+  animation: actionArrow 560ms 100ms var(--ease-out) backwards;
+}
+
+.list[data-reveal="armed"] > * {
+  opacity: 0;
+}
+
+.list[data-reveal="visible"] > * {
+  animation: entryUncover 620ms var(--ease-out) backwards;
+}
+
+.list[data-reveal="visible"] > :nth-child(2) {
+  animation-delay: 80ms;
+}
+.list[data-reveal="visible"] > :nth-child(3) {
+  animation-delay: 160ms;
+}
+.list[data-reveal="visible"] > :nth-child(4) {
+  animation-delay: 240ms;
+}
+
+@keyframes titleRise {
+  from {
+    transform: translateY(115%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes introUncover {
+  from {
+    opacity: 0;
+    clip-path: inset(0 25% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
+
+@keyframes headingRise {
+  from {
+    transform: translateY(115%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes textUncover {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 65% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
+
+@keyframes codeOpen {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
+
+@keyframes actionSettle {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes actionArrow {
+  from {
+    transform: translateX(-7px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes entryUncover {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    clip-path: inset(0 0 45% 0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title > span,
+  .intro,
+  .heading > span,
+  .text,
+  .code,
+  .action,
+  .action > svg,
+  .list > * {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}
