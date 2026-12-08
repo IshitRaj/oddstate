@@ -21,6 +21,9 @@ Browse cases, read guides, and download fixtures at [oddstate.dev](https://oddst
 The core library and CLI use a bundled corpus snapshot. Once installed, they
 work offline.
 
+A task due Jan 15 can show Jan 15 in Kolkata but Jan 14 in Los Angeles.
+[Run the date-only regression test](packages/core/README.md#catch-a-date-that-shifts-by-a-day) with the same fixture in both time zones.
+
 ## Run the project locally
 
 Follow the [setup instructions](CONTRIBUTING.md#getting-started), then run the
