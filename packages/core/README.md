@@ -32,6 +32,48 @@ Its `content` is a string for JSON and text, with the original whitespace
 preserved. Binary fixtures return a `Uint8Array`. Each call gives you results
 you can modify independently.
 
+### Catch a date that shifts by a day
+
+JavaScript parses a bare date such as `2024-01-15` as midnight UTC. At that
+instant it is already Jan 15 in Kolkata and still Jan 14 in Los Angeles.
+This task app displays the same due date to everyone. Oddstate’s
+[date-only fixture](https://github.com/IshitRaj/oddstate/tree/v0.2.0/corpus/cases/dates-and-times/date-only-utc)
+supplies the input.
+
+In a scratch directory with Node.js 24+, save this as `due-date.test.mjs`:
+
+```js
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { getFixture } from "@oddstate/core";
+
+const formatDueDate = (isoDate) =>
+  new Intl.DateTimeFormat("en-US", {
+    dateStyle: "medium",
+    timeZone: "UTC",
+  }).format(new Date(isoDate));
+
+test("a date-only deadline displays as Jan 15", () => {
+  const fixture = getFixture("date-only-utc", "date-inputs");
+  assert.equal(typeof fixture?.content, "string", "Oddstate JSON fixture");
+  const { dateOnly } = JSON.parse(fixture.content);
+  assert.equal(formatDueDate(dateOnly), "Jan 15, 2024");
+});
+```
+
+```sh
+npm install @oddstate/core@0.2.0
+TZ=Asia/Kolkata node --test due-date.test.mjs
+TZ=America/Los_Angeles node --test due-date.test.mjs
+```
+
+Both runs pass. Delete the `timeZone: "UTC",` line and rerun both tests.
+Kolkata still passes. Los Angeles fails because the formatter returns
+`Jan 14, 2024` instead of `Jan 15, 2024`.
+
+To test your app, replace `formatDueDate` with your due-date formatter and
+keep both time zones in your test runs.
+
 ## API at a glance
 
 | Function                        | What it returns                                                   |
