@@ -1,20 +1,41 @@
 # URLSearchParams.sort() can reserialise %20 as +
 
-Sorting `searchParams` on `https://example.com/search?q=red%20tea`
-changes the URL to `https://example.com/search?q=red+tea`. The decoded
-value is still `"red tea"`. `URLSearchParams.sort()` updates its associated
-URL using URL-encoded form rules, which write spaces as `+`.
+`url.searchParams.sort()` can change `?q=red%20tea` to `?q=red+tea`. The search
+term stays `red tea`.
 
-## Observed behaviour
+## Why the cache key changed
 
-Node changed `url.search` from `"?q=red%20tea"` to `"?q=red+tea"`.
-There was only one parameter, so its position and decoded value stayed
-the same. The same change appeared in `url.href`.
+A search page caches results under the full URL. A helper sorts query parameters
+for consistent ordering. It can change the cache key even when nothing moved.
 
-## Application considerations
+Run `node example.mjs` with Node.js 24+. No request is sent.
 
-If a cache key depends on the exact URL string, decide whether to keep
-the original query or use a consistent serialisation at every boundary.
-Keep the original string before changing `searchParams` when you need
-to compare it byte for byte, for example when verifying a signature over the
-original query.
+```js
+const raw = "https://example.com/search?q=red%20tea";
+const url = new URL(raw);
+const cache = new Map([[raw, "results"]]);
+console.log(url.search); // ?q=red%20tea
+url.searchParams.sort();
+console.log(url.search); // ?q=red+tea
+console.log(url.searchParams.get("q")); // red tea
+console.log(cache.has(url.href)); // false
+
+function key(input) {
+  const copy = new URL(input);
+  copy.searchParams.sort();
+  return copy.href;
+}
+console.log(key(raw) === key(url.href)); // true
+```
+
+## Choose whether spelling matters
+
+The parameters are linked to their URL. Sorting writes the list back as text, a
+step called serialisation. Form encoding writes a space as `+`. The decoded
+value remains `red tea` while `href` now contains different characters.
+
+Sorting uses the parameter names and keeps the relative order of values with the
+same name. Use the same key function for writes and lookups only when reordering
+different names is acceptable. Keep the original input unchanged for exact
+comparisons. A literal plus has
+[its own encoding in a form query](https://oddstate.dev/cases/form-query-repeated-keys).

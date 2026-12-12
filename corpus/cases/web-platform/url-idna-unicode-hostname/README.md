@@ -1,18 +1,39 @@
-# A Unicode HTTPS hostname serialises as ASCII in new URL()
+# Why new URL() turns a Unicode hostname into ASCII
 
-Parsing `https://BÜCHER.example/catalogue` gives `xn--bcher-kva.example` as the
-hostname. For HTTPS, the WHATWG host parser applies domain-to-ASCII conversion
-before serialisation. Punycode provides an ASCII spelling for the non-ASCII
-label, with the `xn--` prefix marking that spelling.
+`new URL("https://BÜCHER.example/catalogue").hostname` returns
+`xn--bcher-kva.example`. The Unicode and ASCII names identify the same HTTPS
+host. Replacing `ü` with `u` would point to a different host.
 
-## Observed behaviour
+## Two bookmarks for the same site
 
-Node produced identical canonical URLs and origins for the Unicode input and its
-ASCII Punycode spelling. The plain `bucher.example` control remained a different
-domain. `domainToUnicode()` decoded the canonical hostname for display.
+A bookmark manager might group pages by site. Comparing the original text gives
+two entries when one person types the Unicode name and another pastes the ASCII
+spelling.
 
-## Application considerations
+Run `node example.mjs` with Node.js 24+. Parsing and converting the names
+requires no network access.
 
-If application keys represent parsed URL origins, derive them from `URL.origin`
-consistently. Preserve the user’s original spelling separately when it matters
-for display.
+```js
+import { domainToUnicode } from "node:url";
+
+const typed = new URL("https://BÜCHER.example/catalogue");
+const pasted = new URL("https://xn--bcher-kva.example/catalogue");
+const plain = new URL("https://bucher.example/catalogue");
+console.log(typed.hostname); // xn--bcher-kva.example
+console.log(typed.href === pasted.href); // true
+console.log(typed.origin === pasted.origin); // true
+console.log(typed.origin === plain.origin); // false
+console.log(domainToUnicode(typed.hostname)); // bücher.example
+```
+
+## Which part should be the key?
+
+A label is one part of a domain name between dots. For HTTPS, the URL parser
+converts labels to ASCII. It maps `BÜCHER` to lowercase and uses Punycode to
+produce `xn--bcher-kva`. Converting back gives a readable lowercase name but
+cannot restore the original capitalisation.
+
+Use `origin` to group by scheme, host and port. It leaves out the page path, so
+it would merge distinct bookmarks if used as a page ID. Keep the full URL for
+individual pages and save the original input if its spelling matters.
+[Query text can also change when a URL is rewritten](https://oddstate.dev/cases/search-params-reserialisation).

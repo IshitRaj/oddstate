@@ -1,8 +1,9 @@
 {
   "id": "event-emitter-async-context",
-  "title": "An EventEmitter listener can run in a different async context",
-  "summary": "A normal EventEmitter calls listeners in the emitter’s current context. AsyncLocalStorage.snapshot() can restore the context captured when registering a callback.",
+  "title": "Why an EventEmitter listener can log the wrong request ID",
+  "summary": "A listener runs in the context active at emit(). AsyncLocalStorage.snapshot() can capture the subscriber’s context.",
   "category": "runtime-and-concurrency",
+  "relatedCases": ["events-once-same-tick"],
   "references": [
     {
       "kind": "documentation",

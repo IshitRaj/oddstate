@@ -1,8 +1,9 @@
 {
   "id": "writable-backpressure-accepted-chunk",
   "category": "runtime-and-concurrency",
-  "title": "Writable.write() returning false has already queued the chunk",
+  "title": "Why a writable stream can accept a chunk and return false",
   "summary": "At the highWaterMark, Node’s Writable asks the caller to wait for drain before the next write. Retrying the current chunk would duplicate it.",
+  "relatedCases": ["pipeline-premature-close-prefix"],
   "references": [
     {
       "kind": "documentation",

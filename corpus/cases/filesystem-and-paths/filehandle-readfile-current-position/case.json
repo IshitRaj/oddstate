@@ -3,6 +3,10 @@
   "title": "FileHandle.readFile() starts at the current file position",
   "summary": "Reading a header with a FileHandle can advance its cursor, leaving readFile() to return only the remaining bytes.",
   "category": "filesystem-and-paths",
+  "relatedCases": [
+    "filehandle-writefile-leaves-tail",
+    "pcap-header-byte-order"
+  ],
   "references": [
     {
       "kind": "documentation",

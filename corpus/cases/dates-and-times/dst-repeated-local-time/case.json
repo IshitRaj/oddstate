@@ -3,7 +3,7 @@
   "category": "dates-and-times",
   "title": "Date picks the earlier instant when a local time occurs twice",
   "summary": "During the New York DST fall-back, two instants display as 01:30. An offsetless Date picks the earlier one.",
-  "relatedCases": ["lord-howe-dst-gap", "calendar-day-across-dst"],
+  "relatedCases": ["lord-howe-dst-gap", "rfc3339-sort-different-offsets"],
   "references": [
     {
       "kind": "specification",

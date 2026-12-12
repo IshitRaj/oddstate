@@ -3,7 +3,7 @@
   "category": "data-formats",
   "title": "A JSON.parse() reviver can leave a hole in an array",
   "summary": "Returning undefined from the reviver deletes an array property while preserving the length and later indices.",
-  "relatedCases": ["json-stringify-undefined"],
+  "relatedCases": ["json-stringify-undefined", "json-duplicate-keys"],
   "references": [
     {
       "kind": "specification",

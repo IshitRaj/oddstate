@@ -1,8 +1,12 @@
 {
   "id": "rfc3339-sort-different-offsets",
   "category": "dates-and-times",
-  "title": "RFC 3339 text can sort differently from its instants",
-  "summary": "Lexical timestamp sorting can reverse chronological order when UTC offsets differ. Normalising to UTC gives consistent sort keys for the fixture.",
+  "title": "Why sorting RFC 3339 timestamps as text can reverse events",
+  "summary": "When UTC offsets differ, the earlier clock reading can represent the later event. Compare instants to get chronological order.",
+  "relatedCases": [
+    "dst-repeated-local-time",
+    "date-rejects-rfc3339-leap-second"
+  ],
   "references": [
     {
       "kind": "specification",

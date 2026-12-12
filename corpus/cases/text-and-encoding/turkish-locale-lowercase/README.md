@@ -1,18 +1,38 @@
 # Turkish dotted and dotless I change lowercase matching
 
-`"I".toLowerCase()` returns `"i"`. With `"I".toLocaleLowerCase("tr")`, the
-result is `"ı"`, a dotless i. Turkish casing pairs dotless uppercase `I` with
-`ı` and dotted uppercase `İ` with `i`.
+`"I".toLowerCase()` gives `i`. Turkish `"I".toLocaleLowerCase("tr")` gives the
+dotless `ı`. The uppercase partner of dotted `i` in Turkish is `İ`.
 
-## Observed behaviour
+## Why a city lookup misses İstanbul
 
-Node’s locale-independent lowercasing mapped `İ` to `"i\u0307"`, an `i` followed
-by a combining dot. With the Turkish locale, `İ` mapped to plain `i`. The
-fixture includes both lowercase forms to show which keys match under each rule.
+A city directory might store lowercase names as lookup keys. Default lowercasing
+turns the `İ` in `İstanbul` into two code points, an `i` and a separate dot
+above it. Typing `istanbul` supplies only the `i`, so the stored key and the
+search text differ.
 
-## Application considerations
+Run `node example.mjs` on Node.js 24+ with Turkish locale data.
 
-If a lookup in Turkish text should ignore case, apply the same explicit locale
-when creating keys and when looking them up. Choose a stable comparison rule for
-machine identifiers, where changing the user’s locale should usually leave
-existing keys reachable.
+```js
+const city = "İstanbul";
+console.log(city.toLowerCase() === "istanbul"); // false
+console.log("İ".toLowerCase() === "i\u0307"); // true
+
+const key = (name) => name.toLocaleLowerCase("tr");
+const cities = new Map([[key(city), city]]);
+console.log(cities.get(key("istanbul"))); // İstanbul
+console.log(["I", "İ", "i", "ı"].map(key).join(",")); // ı,i,i,ı
+console.log(key("Istanbul") === key(city)); // false
+```
+
+## Match the rules to the text
+
+The Turkish rule keeps the dotted pair together and the dotless pair together.
+The same function must run when adding a key and when looking it up. The last
+line shows why it still matters which capital letter the source used.
+
+Lowercasing and Unicode case folding are different operations. Case folding
+produces a common form for comparisons that ignore case. For a search that
+follows a reader’s language, consider
+[locale-aware comparison](https://oddstate.dev/cases/collator-base-sensitivity-by-locale).
+For machine identifiers, keep the comparison rule stable when the reader changes
+language.

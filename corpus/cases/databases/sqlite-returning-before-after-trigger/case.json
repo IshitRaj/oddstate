@@ -1,8 +1,9 @@
 {
   "id": "sqlite-returning-before-after-trigger",
   "category": "databases",
-  "title": "SQLite RETURNING reports values before AFTER triggers change them",
-  "summary": "UPDATE RETURNING emits values from the top-level statement. A later SELECT can observe additional changes made by an AFTER trigger.",
+  "title": "Why SQLite RETURNING can show an old revision",
+  "summary": "An AFTER trigger can change a row again. Read the row after the update to see the final values.",
+  "relatedCases": ["sqlite-wal-read-snapshot"],
   "references": [
     {
       "kind": "documentation",

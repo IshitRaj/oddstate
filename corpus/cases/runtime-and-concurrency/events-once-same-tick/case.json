@@ -1,8 +1,9 @@
 {
   "id": "events-once-same-tick",
-  "title": "Sequential events.once() awaits can miss the second event",
-  "summary": "A synchronous batch can emit the second event before the first await resumes. Register both event promises before yielding.",
+  "title": "Why awaiting events.once() twice can miss the second event",
+  "summary": "Node can emit both events before the first await resumes. Register both listeners before starting the operation.",
   "category": "runtime-and-concurrency",
+  "relatedCases": ["abort-signal-late-listener", "event-emitter-async-context"],
   "references": [
     {
       "kind": "documentation",

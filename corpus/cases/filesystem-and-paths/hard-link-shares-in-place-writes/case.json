@@ -1,8 +1,12 @@
 {
   "id": "hard-link-shares-in-place-writes",
   "category": "filesystem-and-paths",
-  "title": "A hard-linked file sees in-place writes through its other name",
+  "title": "Why editing a file also changes its hard link",
   "summary": "fs.link() creates another name for the same file. Editing one name changes the contents read through the other, while a byte copy keeps its original contents.",
+  "relatedCases": [
+    "filehandle-writefile-leaves-tail",
+    "truncate-extends-with-zeroes"
+  ],
   "references": [
     {
       "kind": "documentation",

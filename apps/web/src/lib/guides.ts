@@ -35,15 +35,15 @@ export interface GuideArticle {
   markdownSections?: MarkdownSection[];
 }
 
-function readCanonicalContentStandard(): MarkdownSection[] {
+function readCanonicalMarkdown(relativePath: string): MarkdownSection[] {
   const candidates = [
-    path.resolve(process.cwd(), "../../docs/content-standard.md"),
-    path.resolve(process.cwd(), "docs/content-standard.md"),
+    path.resolve(process.cwd(), "../..", relativePath),
+    path.resolve(process.cwd(), relativePath),
   ];
   const found = candidates.find((candidate) => existsSync(candidate));
 
   if (!found) {
-    throw new Error("Could not locate canonical docs/content-standard.md.");
+    throw new Error(`Could not locate canonical ${relativePath}.`);
   }
 
   const raw = readFileSync(found, "utf8");
@@ -197,139 +197,12 @@ const guidesList: readonly GuideArticle[] = [
   },
   {
     slug: "dates-and-time-zones",
-    title: "Calendar values, instants and clock shifts",
+    title: "Calendar dates, instants and clock shifts",
     summary:
-      "Why date-only strings, daylight-saving shifts, repeated hours, and mixed offsets trip up everyday date code.",
+      "Choose between calendar dates, instants and local appointments, then test formatting, clock changes and timestamp sorting with runnable examples.",
     accent: "bubblegum",
     readingMinutes: 5,
-    sections: [
-      {
-        id: "date-only-strings",
-        heading: "A date without a time is not local midnight",
-        paragraphs: [
-          [
-            {
-              type: "text",
-              value: "In JavaScript, ",
-            },
-            {
-              type: "caseLink",
-              caseId: "date-only-utc",
-              label:
-                "a date-only string like 2026-07-01 parses as UTC midnight",
-            },
-            { type: "glyph", kind: "clock" },
-            {
-              type: "text",
-              value: ", while ",
-            },
-            { type: "code", value: "2026-07-01T00:00:00" },
-            {
-              type: "text",
-              value:
-                " parses as local midnight. In zones west of UTC, formatting that date-only value locally can show the previous day. Month changes carry similar traps: ",
-            },
-            {
-              type: "caseLink",
-              caseId: "date-set-utc-month-overflow",
-              label:
-                "calling setUTCMonth() on 31 January skips February altogether",
-            },
-            { type: "text", value: "." },
-          ],
-          [
-            {
-              type: "text",
-              value:
-                "Keep plain calendar dates separate from UTC timestamps whenever a value represents a birthday, due date, or holiday.",
-            },
-          ],
-        ],
-      },
-      {
-        id: "dst-gaps-and-repeats",
-        heading: "Local clocks skip forward and repeat",
-        paragraphs: [
-          [
-            {
-              type: "text",
-              value:
-                "During daylight-saving changes, some local times never happen and others happen twice. Not every shift is one hour: ",
-            },
-            {
-              type: "caseLink",
-              caseId: "lord-howe-dst-gap",
-              label: "Australia/Lord_Howe moves forward by 30 minutes",
-            },
-            {
-              type: "text",
-              value: ", pushing 02:15 to 02:45. In autumn, ",
-            },
-            {
-              type: "caseLink",
-              caseId: "dst-repeated-local-time",
-              label: "the same wall-clock hour occurs twice",
-            },
-            { type: "text", value: "." },
-          ],
-          [
-            {
-              type: "text",
-              value: "For the same reason, ",
-            },
-            {
-              type: "caseLink",
-              caseId: "calendar-day-across-dst",
-              label:
-                "adding 24 hours across a clock change shifts tomorrow's local hour",
-            },
-            {
-              type: "text",
-              value:
-                ". Use calendar arithmetic for daily reminders, and elapsed milliseconds only when you genuinely mean 24 hours later.",
-            },
-          ],
-        ],
-      },
-      {
-        id: "sorting-and-calendars",
-        heading: "Sorting strings and formatting locales",
-        paragraphs: [
-          [
-            {
-              type: "text",
-              value:
-                "Timestamp strings sort in time order only when they share the same offset. ",
-            },
-            {
-              type: "caseLink",
-              caseId: "rfc3339-sort-different-offsets",
-              label:
-                "Two RFC 3339 strings with different offsets can sort backwards",
-            },
-            {
-              type: "text",
-              value:
-                " under plain string comparison. Formatting has locale surprises too: ",
-            },
-            {
-              type: "caseLink",
-              caseId: "intl-default-calendar-changes-year",
-              label:
-                "a locale's default calendar can change the formatted year",
-            },
-            { type: "text", value: ", and " },
-            {
-              type: "caseLink",
-              caseId: "intl-hour-cycle-midnight",
-              label:
-                "hour cycles can display midnight as 24:00 instead of 00:00",
-            },
-            { type: "text", value: "." },
-          ],
-        ],
-      },
-    ],
+    sections: [],
   },
   {
     slug: "text-bytes-and-unicode",
@@ -561,6 +434,12 @@ const guidesList: readonly GuideArticle[] = [
             { type: "text", value: ", " },
             {
               type: "caseLink",
+              caseId: "response-json-no-content",
+              label: "response.json() fails on a successful 204 with no body",
+            },
+            { type: "text", value: ", " },
+            {
+              type: "caseLink",
               caseId: "relative-url-trailing-slash",
               label: "a missing trailing slash changes relative URL resolution",
             },
@@ -609,7 +488,26 @@ export function getGuide(slug: string): GuideArticle | undefined {
   if (found.slug === "content-standard") {
     return {
       ...found,
-      markdownSections: readCanonicalContentStandard(),
+      markdownSections: readCanonicalMarkdown("docs/content-standard.md"),
+    };
+  }
+
+  if (found.slug === "dates-and-time-zones") {
+    // Keep the original guide's fragment URLs when reading its Markdown lesson.
+    const sectionIds: Record<string, string> = {
+      "A date without a time is not local midnight": "date-only-strings",
+      "Local clocks skip forward and repeat": "dst-gaps-and-repeats",
+      "Sort instants, then choose a display": "sorting-and-calendars",
+    };
+
+    return {
+      ...found,
+      markdownSections: readCanonicalMarkdown(
+        "docs/dates-and-time-zones.md",
+      ).map((section) => ({
+        ...section,
+        id: sectionIds[section.heading] ?? section.id,
+      })),
     };
   }
 

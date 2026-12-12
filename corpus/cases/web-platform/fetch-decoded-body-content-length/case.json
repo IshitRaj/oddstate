@@ -1,9 +1,9 @@
 {
   "id": "fetch-decoded-body-content-length",
   "category": "web-platform",
-  "title": "Fetch can decode a gzip body while retaining its encoded Content-Length",
-  "summary": "Node’s fetch exposes decoded bytes for a gzip response. Content-Length stays the size of the encoded representation.",
-  "relatedCases": ["gzip-concatenated-members"],
+  "title": "Why Fetch can return more bytes than Content-Length",
+  "summary": "Node’s fetch can decompress a gzip body while keeping the original compressed length in the response headers.",
+  "relatedCases": ["gzip-concatenated-members", "multiple-set-cookie-headers"],
   "references": [
     {
       "kind": "specification",

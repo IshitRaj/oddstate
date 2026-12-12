@@ -3,7 +3,10 @@
   "category": "databases",
   "title": "SQLite SUM returns NULL for empty or all-NULL input",
   "summary": "SQLite SUM() returns NULL when there are no non-NULL inputs. TOTAL() returns the floating-point value 0.0.",
-  "relatedCases": ["sqlite-left-join-count-star"],
+  "relatedCases": [
+    "sqlite-left-join-count-star",
+    "sqlite-window-default-frame-peers"
+  ],
   "references": [
     {
       "kind": "documentation",

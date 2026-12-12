@@ -1,19 +1,44 @@
 # Multiple Set-Cookie headers cannot be split on commas
 
-`Expires=Wed, 21 Oct 2037 07:28:00 GMT` contains a comma inside a single
-`Set-Cookie` field. Splitting a combined header string on commas breaks that
-date apart. The Fetch API’s `Headers.getSetCookie()` gives you the
-individual field values directly.
+Two `Set-Cookie` fields can look like three pieces when split on commas. The
+expiry date `Wed, 21 Oct 2037 07:28:00 GMT` already contains a comma.
+Server-side `headers.getSetCookie()` preserves the two complete values.
 
-## Observed behaviour
+## Forwarding two cookies with different lifetimes
 
-Node’s `Headers` exposed both complete values via `getSetCookie()`.
-Splitting the string from `get("Set-Cookie")` produced three fragments
-instead of two values because it split the expiry date.
+A server needs to forward a cookie named `session` and a cookie named `theme`.
+Despite its name, `session` has an explicit expiry date. The `theme` cookie has
+no expiry. Splitting the combined text cuts the first value immediately after
+`Wed`.
 
-## Application considerations
+Run `node example.mjs` in Node.js 24+. The example constructs headers locally.
 
-When forwarding response cookies on the server, iterate over
-`headers.getSetCookie()` and append one `Set-Cookie` field for each value. Browser Fetch filters `Set-Cookie` from the response headers
-made available to page scripts, so these assertions use server-side
-`Headers`.
+```js
+const incoming = new Headers();
+incoming.append(
+  "Set-Cookie",
+  "session=example; Expires=Wed, 21 Oct 2037 07:28:00 GMT; Path=/",
+);
+incoming.append("Set-Cookie", "theme=dark; Path=/");
+console.log(incoming.get("Set-Cookie").split(",").length); // 3
+
+const outgoing = new Headers();
+for (const cookie of incoming.getSetCookie()) {
+  outgoing.append("Set-Cookie", cookie);
+}
+console.log(outgoing.getSetCookie().length); // 2
+console.log(outgoing.getSetCookie()[0]);
+// session=example; Expires=Wed, 21 Oct 2037 07:28:00 GMT; Path=/
+```
+
+## Preserve each field as it arrives
+
+`getSetCookie` returns a list, so the code never needs to guess which commas
+separate fields. `append` adds each field without overwriting the earlier one.
+Use a server response API that writes the values separately.
+
+Browser Fetch hides `Set-Cookie` on network responses from page scripts. Read
+and forward these fields on the server. When forwarding a response body as well,
+check
+[whether Fetch has already decompressed it](https://oddstate.dev/cases/fetch-decoded-body-content-length)
+before copying its headers.

@@ -1,17 +1,21 @@
 {
   "id": "utf8-split-sequence",
-  "title": "TextDecoder can corrupt UTF-8 decoded chunk by chunk",
+  "title": "Why TextDecoder can lose a UTF-8 character split across chunks",
   "summary": "Streaming keeps a character intact across a byte boundary where separate decodes insert replacement characters.",
   "category": "text-and-encoding",
+  "relatedCases": [
+    "textencoder-encodeinto-partial-scalar",
+    "read-stream-inclusive-end"
+  ],
   "references": [
     {
       "kind": "specification",
-      "title": "WHATWG Encoding Standard — TextDecoder",
+      "title": "WHATWG Encoding Standard: TextDecoder",
       "url": "https://encoding.spec.whatwg.org/#interface-textdecoder"
     },
     {
       "kind": "specification",
-      "title": "WHATWG Encoding Standard — UTF-8 decoder",
+      "title": "WHATWG Encoding Standard: UTF-8 decoder",
       "url": "https://encoding.spec.whatwg.org/#utf-8-decoder"
     }
   ],

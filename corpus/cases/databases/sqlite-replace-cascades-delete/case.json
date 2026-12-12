@@ -3,7 +3,10 @@
   "category": "databases",
   "title": "SQLite INSERT OR REPLACE can delete dependent rows",
   "summary": "On a primary key conflict, SQLite REPLACE deletes the conflicting row before inserting its replacement. An update-style UPSERT preserves its dependent rows.",
-  "relatedCases": ["sqlite-foreign-keys-per-connection"],
+  "relatedCases": [
+    "sqlite-foreign-keys-per-connection",
+    "sqlite-abort-leaves-transaction-open"
+  ],
   "references": [
     {
       "kind": "documentation",

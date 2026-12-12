@@ -3,6 +3,7 @@
   "category": "runtime-and-concurrency",
   "title": "An unref() timer alone cannot keep a Node process alive",
   "summary": "A pending setTimeout callback can disappear at process exit after unref(). A referenced timer lets the callback run before exit.",
+  "relatedCases": ["execfile-maxbuffer-utf8-bytes"],
   "references": [
     {
       "kind": "documentation",

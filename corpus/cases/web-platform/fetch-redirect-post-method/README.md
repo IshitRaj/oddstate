@@ -1,21 +1,62 @@
 # Fetch turns a POST into GET on 303 and preserves it on 307
 
-Following a `303 See Other` after a form POST sends a GET to the new
-URL. Following a `307 Temporary Redirect` sends another POST with the
-original body when Fetch can replay it. The server’s chosen status changes
-what reaches the destination even when the client code stays the same.
+After a form POST, Fetch follows `303 See Other` with a GET and no body. A
+`307 Temporary Redirect` keeps the POST method and sends the body again if it
+can be replayed.
 
-## Observed behaviour
+## Show a receipt or move the submission?
 
-The first request was a POST with `quantity=2` in both runs. The offline
-fixture checked the next request sent by Node’s `fetch()`.
+A checkout can redirect to a receipt after accepting an order. A different
+redirect might move an old form endpoint to a new one that still needs the
+quantity. The destination URL alone cannot tell Fetch which action to take.
 
-- `303`: `GET /receipt`, with no request body.
-- `307`: `POST /new-submit`, with `quantity=2` in the body.
+Run `node example.mjs` in a Node.js 24+ project with `undici@7.30.2` installed.
+The offline mock matches the destination method and reports the body it
+received.
 
-## Application considerations
+```js
+import { MockAgent } from "undici";
 
-Use `303` when the next request retrieves a receipt or results page.
-Use `307` when the new endpoint should receive the original submission.
-Test the destination method and body when migrating an endpoint. This
-fixture uses a replayable string. A `307` can fail if the original body is a stream that Fetch cannot replay.
+const mock = new MockAgent();
+mock.disableNetConnect();
+const origin = "https://example.test";
+const pool = mock.get(origin);
+try {
+  for (const [status, to, method] of [
+    [303, "/receipt", "GET"],
+    [307, "/new-submit", "POST"],
+  ]) {
+    pool
+      .intercept({ path: "/submit", method: "POST", body: "quantity=2" })
+      .reply(status, "", { headers: { location: to } });
+    pool
+      .intercept({ path: to, method })
+      .reply(
+        200,
+        (request) => request.method + " " + (request.body ?? "empty"),
+      );
+
+    const result = await fetch(origin + "/submit", {
+      method: "POST",
+      body: "quantity=2",
+      dispatcher: mock,
+    });
+    console.log(status, await result.text());
+  }
+} finally {
+  await mock.close();
+}
+// 303 GET empty
+// 307 POST quantity=2
+```
+
+## Test what the destination receives
+
+The mock prints `empty` when it sees no request body. After the 303, the receipt
+page gets a GET. After the 307, the new endpoint gets the full `quantity=2`
+submission. Use 307 only when the destination should process that submission.
+
+A string can be sent again. A one-use stream may make the 307 fail. Check the
+destination method and body as well as
+[the final HTTP status](https://oddstate.dev/cases/fetch-http-error) when moving
+an endpoint.

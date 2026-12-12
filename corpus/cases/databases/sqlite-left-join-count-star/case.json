@@ -1,9 +1,9 @@
 {
   "id": "sqlite-left-join-count-star",
   "category": "databases",
-  "title": "COUNT(*) after a LEFT JOIN counts unmatched parent rows",
-  "summary": "A LEFT JOIN still returns one row for a parent with no matching children. COUNT(*) counts that row, while COUNT(child.id) skips its NULL child ID.",
-  "relatedCases": ["sqlite-not-in-null"],
+  "title": "Why COUNT(*) can show one issue for an empty project",
+  "summary": "After a LEFT JOIN, COUNT(*) includes projects without issues. Count a required field such as issues.id to get zero for those projects.",
+  "relatedCases": ["sqlite-sum-empty-is-null", "sqlite-not-in-null"],
   "references": [
     {
       "kind": "documentation",

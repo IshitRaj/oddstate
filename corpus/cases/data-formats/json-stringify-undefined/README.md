@@ -1,21 +1,45 @@
 # JSON.stringify() omits undefined object properties
 
-`JSON.stringify({ nickname: undefined })` produces `{}`.
-`JSON.stringify([undefined])` produces `[null]`. ECMAScript leaves
-undefined properties out of JSON objects and writes `null` at undefined
-array positions, keeping the array’s length and ordering.
+`JSON.stringify({ nickname: undefined })` produces `{}`. In an array the same
+value takes up a position, so `JSON.stringify([undefined])` produces `[null]`.
 
-## Observed behaviour
+## Why a cleared nickname can come back
 
-Node omitted the object property set to `undefined` and kept the same
-property when set to `null`. In the array, the undefined entry came out
-as `null` between the two strings. The input fixture describes where to
-insert `undefined` in JavaScript because JSON has no `undefined` literal.
+Suppose a profile PATCH endpoint leaves omitted fields unchanged and clears a
+nickname on `null`. When the form builds a JSON request, setting `nickname` to
+`undefined` sends no instruction to clear it. Reloading the profile can bring
+back the old name.
 
-## Application considerations
+Run `node example.mjs` with Node.js 24+ to inspect the actual request bodies.
 
-A profile form can start with an unset `nickname`. For a patch endpoint
-where omission means “leave unchanged”, assigning `undefined` sends no update.
-Sending an explicit `null` can mean “clear this value” if the endpoint supports
-it. Test the JSON body that reaches the API. If an array needs to
-distinguish two kinds of empty entry, give them distinct JSON representations.
+```js
+const draft = { nickname: undefined };
+console.log(Object.hasOwn(draft, "nickname")); // true
+console.log(JSON.stringify(draft)); // {}
+console.log(JSON.stringify(["Ada", undefined, "Jo"])); // ["Ada",null,"Jo"]
+
+function nicknamePatch(edited, value) {
+  if (!edited) {
+    return {};
+  }
+  return { nickname: value ?? null };
+}
+
+console.log(JSON.stringify(nicknamePatch(false))); // {}
+console.log(JSON.stringify(nicknamePatch(true))); // {"nickname":null}
+console.log(JSON.stringify(nicknamePatch(true, ""))); // {"nickname":""}
+```
+
+## Decide what counts as an edit
+
+JavaScript has an `undefined` value. JSON has no literal for it, which is why
+the fixture describes where to insert it in memory. The serialiser can omit an
+object property without moving any other field. Dropping an array entry would
+shift later positions, so it writes `null` there instead.
+
+Here `edited` records whether the user touched the field. For an edit,
+`value ?? null` sends `null` for an absent value and preserves an empty string.
+Check the endpoint's contract. In
+[JSON Merge Patch](https://oddstate.dev/cases/json-merge-patch-replaces-arrays),
+`null` removes an object member. Other APIs may store it or reject it. If array
+entries need two empty states, give them different explicit values.

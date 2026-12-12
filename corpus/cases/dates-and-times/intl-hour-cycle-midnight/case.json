@@ -2,7 +2,8 @@
   "id": "intl-hour-cycle-midnight",
   "category": "dates-and-times",
   "title": "Intl.DateTimeFormat can display 00:30 as 24:30",
-  "summary": "The h24 hour cycle labels the zero hour as 24. h23 formats the same instant with hour 00.",
+  "summary": "Use the h23 hour cycle for a timetable that starts at 00. The h24 setting can produce a display like 24:30 that is invalid in a JavaScript date-time string.",
+  "relatedCases": ["intl-default-calendar-changes-year"],
   "references": [
     {
       "kind": "specification",

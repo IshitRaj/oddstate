@@ -1,23 +1,40 @@
 # URLSearchParams.get() returns the first repeated value
 
-For `tag=tea&tag=coffee`, `URLSearchParams.get("tag")` returns `"tea"`.
-`getAll("tag")` returns both values in input order. Form query parsing keeps one
-entry per pair, even when several pairs share a name.
+`new URLSearchParams("tag=tea&tag=coffee").get("tag")` returns only `tea`. Both
+entries are still there. `getAll("tag")` returns them in the order supplied.
 
-## Observed behaviour
+## A filter loses the second selection
 
-In Node, `getAll("tag")` returned `["red tea", "red+tea", "green"]` for the
-fixture and `get("tag")` returned `"red tea"`. The fixture also distinguishes
-three form decoding details.
+A shopping page can send several checked boxes with the same name. Reading one
+value hides the other choices. Two tags can also differ by a single character,
+as `red tea` and `red+tea` do here.
 
-- A bare plus becomes a space. The parser decodes `red+tea` as `red tea` and
-  `red%2Btea` as `red+tea`.
-- A bare field (`flag`) and an explicitly empty field (`empty=`) both yield
-  `""`.
-- An absent name yields `null` from `get()`.
+Run `node example.mjs` with Node.js 24+.
 
-## Application considerations
+```js
+const query = "tag=red+tea&tag=red%2Btea&flag&empty=&tag=green";
+const params = new URLSearchParams(query);
+console.log(params.get("tag")); // red tea
+console.log(JSON.stringify(params.getAll("tag"))); // ["red tea","red+tea","green"]
+console.log(JSON.stringify(params.get("flag"))); // ""
+console.log(JSON.stringify(params.get("empty"))); // ""
+console.log(params.get("missing")); // null
 
-Use `getAll()` when repeated fields represent a list. For a field that should
-occur once, decide whether to reject duplicates or select one before converting
-the query into a single-value record.
+const filters = new URLSearchParams();
+for (const tag of params.getAll("tag")) {
+  filters.append("tag", tag);
+}
+console.log(filters.toString()); // tag=red+tea&tag=red%2Btea&tag=green
+```
+
+## A space, a plus sign and an empty value
+
+Form query parsing treats a bare `+` as a space. The escape `%2B` represents an
+actual plus. Passing decoded strings to `append` lets the API encode each one
+correctly. A name with no value and a name followed by `=` both have an empty
+string, while a missing name gives `null` from `get`.
+
+For a single-choice field, check `getAll(name).length` before accepting the
+first value. You may want to reject a request with conflicting choices. Keep the
+original query if the exact spelling matters, since
+[serialising parameters can change the URL text](https://oddstate.dev/cases/search-params-reserialisation).

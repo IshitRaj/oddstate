@@ -3,16 +3,16 @@
   "title": "Lord Howe’s DST gap shifts local times by 30 minutes",
   "summary": "Date moves a nonexistent local time from 02:15 to 02:45 during Lord Howe’s daylight-saving transition.",
   "category": "dates-and-times",
-  "relatedCases": ["date-only-utc", "dst-repeated-local-time"],
+  "relatedCases": ["dst-repeated-local-time", "calendar-day-across-dst"],
   "references": [
     {
       "kind": "specification",
-      "title": "ECMAScript 2026 — UTC conversion at local time transitions",
+      "title": "ECMAScript 2026: UTC conversion at local time transitions",
       "url": "https://tc39.es/ecma262/2026/multipage/numbers-and-dates.html#sec-utc-t"
     },
     {
       "kind": "source-data",
-      "title": "IANA time zone database 2026e — Australasia, Lord Howe Island rules",
+      "title": "IANA time zone database 2026e: Australasia, Lord Howe Island rules",
       "url": "https://data.iana.org/time-zones/tzdb-2026e/australasia"
     }
   ],

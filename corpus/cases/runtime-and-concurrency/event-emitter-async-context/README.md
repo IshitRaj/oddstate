@@ -1,21 +1,43 @@
-# An EventEmitter listener can run in a different async context
+# Why an EventEmitter listener can log the wrong request ID
 
-A listener registered during request `42` can see the queue worker’s context
-when that worker calls `emit()`. A normal `EventEmitter` invokes listeners
-synchronously, so `AsyncLocalStorage.getStore()` observes the context
-active at emission. `AsyncLocalStorage.snapshot()` can run a callback in a
-previously captured context.
+A normal Node `EventEmitter` listener sees the context active when someone calls
+`emit()`. Registering it during request 42 does not guarantee that its logs will
+carry that request ID.
 
-## Observed behaviour
+## One job, two log entries
 
-Both listeners received the same job result. The ordinary listener saw the
-queue context, and the listener wrapped in a snapshot taken during
-registration saw the request context.
+A queue worker finishes a job for request 42. Should the log show the request ID
+or the worker ID? `AsyncLocalStorage` associates a value with a chain of work,
+so a logger can read that value without every caller passing it along.
 
-## Application considerations
+Run `node example.mjs` with Node.js 24+.
 
-For logging and trace correlation, decide whether an event belongs to the
-request that subscribed or to the work that emitted it. Capture context
-deliberately for request-scoped callbacks on shared emitters. The test uses
-the standard `EventEmitter`, whose behaviour differs from
-`EventEmitterAsyncResource`.
+```js
+import { AsyncLocalStorage } from "node:async_hooks";
+import { EventEmitter } from "node:events";
+
+const context = new AsyncLocalStorage();
+const jobs = new EventEmitter();
+const log = (result) => console.log(context.getStore(), result);
+
+context.run("request-42", () => {
+  jobs.once("done", log);
+  const inRequest = AsyncLocalStorage.snapshot();
+  jobs.once("done", (result) => inRequest(log, result));
+});
+context.run("queue", () => jobs.emit("done", "saved"));
+// queue saved
+// request-42 saved
+```
+
+## Decide whose work the log describes
+
+`emit` calls both listeners immediately in registration order. The first reads
+the queue's value. The second uses a function captured while the request was
+active. That function runs `log` in the saved context with the same result.
+
+For worker diagnostics the queue label may be enough. To trace a request,
+capture its context with `snapshot()` or pass the request ID explicitly. If
+several jobs share an emitter, you still need to match each result to the right
+job and
+[register the listener before the event arrives](https://oddstate.dev/cases/events-once-same-tick).

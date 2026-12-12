@@ -1,8 +1,9 @@
 {
   "id": "pcap-header-byte-order",
-  "title": "A classic PCAP header can use either byte order",
-  "summary": "Classic PCAP’s opening bytes indicate how to read multibyte header fields. DataView’s default order misreads fields from a little-endian capture.",
+  "title": "Why a PCAP reader can report a huge snapshot length",
+  "summary": "The first four bytes of a classic PCAP file tell you which byte order to use for the rest of the header.",
   "category": "data-formats",
+  "relatedCases": ["buffer-view-byte-range"],
   "references": [
     {
       "kind": "documentation",

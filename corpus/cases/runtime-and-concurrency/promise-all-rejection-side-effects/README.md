@@ -1,20 +1,46 @@
 # Promise.all() can reject before another task writes
 
-Suppose an import and an audit write are both in progress. If the import fails,
-`await Promise.all([importResult, auditWrite])` can throw while the audit write
-is still running. `Promise.all()` settles its own promise on the first
-rejection. It has no cancellation mechanism for the underlying operations.
+`Promise.all()` rejects as soon as one input rejects. Other tasks can still
+finish and change shared data after the caller has entered its error handler.
 
-## Observed behaviour
+## An audit entry arrives after the error
 
-One input failed while the audit write was waiting on an explicitly
-controlled promise. The audit log was empty when the aggregate rejected.
-After releasing the write, the record appeared. The fixture uses no timers
-or external storage.
+An importer starts a data update and an audit write together. If the update
+fails, a retry might start before the first audit entry appears. Here
+`Promise.withResolvers()` lets us control when the audit entry appears. The
+write waits on `gate.promise` until we call `gate.resolve()`.
 
-## Application considerations
+Run `node example.mjs` with Node.js 24+.
 
-If the error handler retries or cleans up shared resources, account for
-operations from the first attempt that may still be running. Use `Promise.allSettled()` when cleanup needs every operation to have finished,
-and inspect the results for failures. If they support cancellation,
-signal it explicitly and still account for writes that already completed.
+```js
+const log = [];
+const gate = Promise.withResolvers();
+const write = gate.promise.then(() => {
+  log.push("attempted");
+});
+const update = Promise.reject(new Error("Import failed"));
+const tasks = [update, write];
+
+try {
+  await Promise.all(tasks);
+} catch (error) {
+  console.log(error.message, log.length); // Import failed 0
+}
+gate.resolve();
+const results = await Promise.allSettled(tasks);
+console.log(results.map((result) => result.status).join(",")); // rejected,fulfilled
+console.log(log.join(",")); // attempted
+```
+
+## Wait before cleaning up
+
+The log is empty inside `catch`. Releasing the waiting write adds `attempted`
+even though the update has already failed. `allSettled` waits until every input
+has either succeeded or failed. Check each result before deciding whether to
+retry.
+
+Use early rejection if the caller can respond immediately and the remaining work
+is safe to finish. When operations support
+[explicit cancellation with an AbortSignal](https://oddstate.dev/cases/abort-signal-late-listener),
+request it and wait for cleanup. Cancellation cannot undo a write that already
+happened.

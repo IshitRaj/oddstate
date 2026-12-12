@@ -1,8 +1,9 @@
 {
   "id": "sqlite-foreign-keys-per-connection",
-  "title": "SQLite foreign key enforcement belongs to each connection",
-  "summary": "Two SQLite connections to one database can enforce its foreign keys differently. A connection with enforcement disabled can write an orphan that both can read.",
+  "title": "Why SQLite can accept an invoice with a missing customer",
+  "summary": "SQLite checks foreign keys per connection. An importer with checks disabled can write rows the main application would reject.",
   "category": "databases",
+  "relatedCases": ["sqlite-replace-cascades-delete"],
   "references": [
     {
       "kind": "documentation",
@@ -18,6 +19,11 @@
       "kind": "documentation",
       "title": "Node.js: DatabaseSync constructor options",
       "url": "https://nodejs.org/download/release/latest-v24.x/docs/api/sqlite.html#new-databasesyncpath-options"
+    },
+    {
+      "kind": "documentation",
+      "title": "SQLite extended result codes",
+      "url": "https://www.sqlite.org/rescode.html"
     }
   ],
   "compatibility": {

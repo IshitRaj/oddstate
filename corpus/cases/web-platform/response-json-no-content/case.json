@@ -1,9 +1,9 @@
 {
   "id": "response-json-no-content",
-  "title": "Response.json() rejects on a successful 204 response",
-  "summary": "HTTP 204 is successful but carries no body, so Response.json() rejects with SyntaxError. A response containing the JSON literal null parses successfully.",
+  "title": "Why response.json() fails on a 204 response",
+  "summary": "Check for HTTP 204 before calling response.json(). Otherwise a successful delete can look like a failure when the empty body triggers a SyntaxError.",
   "category": "web-platform",
-  "relatedCases": ["fetch-http-error"],
+  "relatedCases": ["fetch-http-error", "response-body-lock-versus-disturbed"],
   "references": [
     {
       "kind": "specification",

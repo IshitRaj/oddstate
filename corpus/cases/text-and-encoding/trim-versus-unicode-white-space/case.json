@@ -1,8 +1,8 @@
 {
   "id": "trim-versus-unicode-white-space",
   "category": "text-and-encoding",
-  "title": "String.trim() and Unicode White_Space remove different characters",
-  "summary": "ECMAScript trim removes U+FEFF but keeps U+0085. A Unicode White_Space property escape does the reverse for those two characters.",
+  "title": "Why trim() and Unicode White_Space disagree about blank text",
+  "summary": "A label containing only U+0085 survives trim() but disappears under Unicode White_Space rules. Use the same rule for validation and storage.",
   "relatedCases": ["utf8-bom-textdecoder"],
   "references": [
     {

@@ -3,7 +3,10 @@
   "category": "databases",
   "title": "SQLite UNIQUE allows multiple NULL values",
   "summary": "A UNIQUE constraint rejects a repeated assigned reference and permits multiple rows whose reference is NULL.",
-  "relatedCases": ["sqlite-not-in-null"],
+  "relatedCases": [
+    "sqlite-not-in-null",
+    "sqlite-abort-leaves-transaction-open"
+  ],
   "references": [
     {
       "kind": "documentation",
@@ -14,6 +17,11 @@
       "kind": "documentation",
       "title": "SQLite: NULL handling compared across engines",
       "url": "https://www.sqlite.org/nulls.html"
+    },
+    {
+      "kind": "documentation",
+      "title": "SQLite extended result codes",
+      "url": "https://www.sqlite.org/rescode.html"
     }
   ],
   "compatibility": {

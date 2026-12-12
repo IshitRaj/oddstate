@@ -2,8 +2,11 @@
   "id": "utf8-byte-length",
   "category": "text-and-encoding",
   "title": "JavaScript string length can undercount UTF-8 bytes",
-  "summary": "Use TextEncoder to measure a UTF-8 byte limit when JavaScript length only counts UTF-16 code units.",
-  "relatedCases": ["emoji-grapheme-length"],
+  "summary": "To check a UTF-8 byte limit, measure the output of TextEncoder.encode(). A four-character label like café can exceed a four-byte field.",
+  "relatedCases": [
+    "emoji-grapheme-length",
+    "textencoder-encodeinto-partial-scalar"
+  ],
   "references": [
     {
       "kind": "specification",

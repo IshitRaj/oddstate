@@ -1,9 +1,12 @@
 {
   "id": "filehandle-writefile-leaves-tail",
   "category": "filesystem-and-paths",
-  "title": "FileHandle.writeFile() can leave bytes from a longer file",
-  "summary": "Writing a shorter document to an existing r+ handle leaves a stale suffix. Opening the pathname with the default w flag truncates it.",
-  "relatedCases": ["filehandle-readfile-current-position"],
+  "title": "Why FileHandle.writeFile() can leave old text at the end",
+  "summary": "A shorter write with r+ can leave invalid JSON. To replace a document, writeFile() with a path clears the file first by default.",
+  "relatedCases": [
+    "truncate-extends-with-zeroes",
+    "filehandle-readfile-current-position"
+  ],
   "references": [
     {
       "kind": "documentation",

@@ -1,7 +1,7 @@
 {
   "id": "collator-base-sensitivity-by-locale",
-  "title": "Intl.Collator base sensitivity treats ä differently in German and Swedish",
-  "summary": "With sensitivity set to base, German collation can treat a and ä as equivalent while Swedish keeps them distinct and sorts ä after z.",
+  "title": "Why Intl.Collator sorts ä differently in German and Swedish",
+  "summary": "Base sensitivity in Intl.Collator does not ignore every accent. The locale determines whether ä and a match in a search.",
   "category": "text-and-encoding",
   "relatedCases": ["turkish-locale-lowercase", "unicode-normalized-keys"],
   "references": [

@@ -1,8 +1,12 @@
 {
   "id": "date-timeclip-range",
   "category": "dates-and-times",
-  "title": "A Date outside the TimeClip range serialises to null",
-  "summary": "One millisecond beyond ±8.64 × 10¹⁵ yields an invalid Date. toISOString() throws a RangeError, while toJSON() returns null.",
+  "title": "Why an out-of-range JavaScript Date becomes null in JSON",
+  "summary": "One millisecond beyond the Date limit makes toISOString() throw a RangeError, while toJSON() returns null.",
+  "relatedCases": [
+    "date-rejects-rfc3339-leap-second",
+    "json-stringify-undefined"
+  ],
   "references": [
     {
       "kind": "specification",

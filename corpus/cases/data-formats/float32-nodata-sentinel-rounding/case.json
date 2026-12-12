@@ -1,9 +1,9 @@
 {
   "id": "float32-nodata-sentinel-rounding",
   "category": "data-formats",
-  "title": "A Float32 no-data sentinel can differ from its JSON number",
-  "summary": "A binary32 raster sample rounds the configured no-data value. Compare using the sample precision before filtering invalid measurements.",
-  "relatedCases": ["pcap-header-byte-order"],
+  "title": "Why a Float32 no-data value can slip through a filter",
+  "summary": "A missing pixel can survive an equality check when the JSON marker and the stored sample use different precision.",
+  "relatedCases": ["json-integer-precision"],
   "references": [
     {
       "kind": "specification",

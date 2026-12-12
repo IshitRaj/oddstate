@@ -1,20 +1,46 @@
 # FormData gives an unnamed Blob the filename blob
 
-Appending a bare `Blob` to `FormData` creates a file entry with the
-default filename `blob`. The form entry algorithm converts the Blob to a
-File and uses the optional third argument to override that name. A generated
-CSV can therefore reach a service with the right bytes and an unexpected
-filename.
+Appending a plain `Blob` to `FormData` gives the uploaded file the name `blob`.
+Pass a third argument to `append` when the receiver should see a filename such
+as `daily.csv`.
 
-## Observed behaviour
+## The CSV arrives without its extension
 
-Node serialised `filename="blob"` without a third argument and
-`filename="daily.csv"` with one. Parsing those multipart requests reproduced
-the same CSV data and media type, with the corresponding filenames.
+An export tool generates CSV in memory. A `Blob` holds the bytes and their media
+type, here `text/csv`. It has no filename. The first argument to `append` names
+the form field, which is how the receiver finds the upload.
 
-## Application considerations
+Run `node example.mjs` with Node.js 24+. The request is built and read locally
+without sending an upload.
 
-Supply a filename with `form.append(fieldName, csvBlob, "daily.csv")` when the
-receiver uses it for display, routing or extension checks. The first argument
-still controls the name of the form field. Test the multipart part’s
-disposition separately from its content and media type.
+```js
+const csv = new Blob(["id,total\n1,42\n"], { type: "text/csv" });
+for (const named of [false, true]) {
+  const form = new FormData();
+  if (named) {
+    form.append("report", csv, "daily.csv");
+  } else {
+    form.append("report", csv);
+  }
+  const request = new Request("https://example.test/upload", {
+    method: "POST",
+    body: form,
+  });
+  const parsed = await request.formData();
+  const file = parsed.get("report");
+  console.log(file.name, file.type, (await file.text()) === (await csv.text()));
+}
+// blob text/csv true
+// daily.csv text/csv true
+```
+
+## What travels with the CSV?
+
+A multipart request gives each field its own section. For a bare blob the form
+creates a file entry and supplies the default name. The third argument changes
+the filename in that section. The two `true` results show that the CSV text
+survived both uploads unchanged.
+
+Supply a name when users download the file later or the receiver expects an
+extension. A filename alone cannot tell you whether the contents
+[parse correctly as CSV](https://oddstate.dev/cases/csv-quoted-newline).

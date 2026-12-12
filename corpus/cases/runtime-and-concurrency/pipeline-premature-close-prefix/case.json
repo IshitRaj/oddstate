@@ -1,7 +1,7 @@
 {
   "id": "pipeline-premature-close-prefix",
   "category": "runtime-and-concurrency",
-  "title": "A stream pipeline can receive bytes and still fail with premature close",
+  "title": "Why a Node stream pipeline can fail after delivering data",
   "summary": "Destroying the source before its normal end makes pipeline() reject with ERR_STREAM_PREMATURE_CLOSE, even after some bytes reached the destination.",
   "relatedCases": ["writable-backpressure-accepted-chunk"],
   "references": [

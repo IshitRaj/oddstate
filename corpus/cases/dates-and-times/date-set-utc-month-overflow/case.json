@@ -3,6 +3,7 @@
   "category": "dates-and-times",
   "title": "Date.setUTCMonth() can skip February",
   "summary": "Changing January 31 to February retains the day of the month and rolls into March.",
+  "relatedCases": ["calendar-day-across-dst"],
   "references": [
     {
       "kind": "specification",

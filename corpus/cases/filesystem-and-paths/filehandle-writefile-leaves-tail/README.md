@@ -1,21 +1,49 @@
-# FileHandle.writeFile() can leave bytes from a longer file
+# Why FileHandle.writeFile() can leave old text at the end
 
-Writing `{"state":"ok"}` to an existing handle opened with `r+` can leave bytes
-from `{"state":"previous"}` at the end of the file. The handle writes the
-supplied bytes from its cursor. Calling `fs.writeFile()` on a pathname opens
-with `w` by default to truncate the file before writing.
+Writing shorter JSON through a handle opened with `r+` can leave the end of the
+old document behind. The `r+` flag opens an existing file for reading and
+writing without clearing its contents.
 
-## Observed behaviour
+## A successful save that fails to parse
 
-From the start of the `r+` handle, the shorter write produced
-`{"state":"ok"}ious"}`. The trailing bytes came from the old document, so
-`JSON.parse()` rejected the result. Writing the same replacement through the pathname’s default
-`w` open produced valid JSON.
+A status file changes from `previous` to `ok`. The write starts at byte zero and
+finishes successfully. Reading the file back reveals extra text after the
+closing brace.
 
-## Application considerations
+Run `node example.mjs` with Node.js 24+ and a writable temporary directory.
 
-Use a pathname write with the default `w` flag when replacing complete
-content. If you reuse a handle, write from the start and set the file length
-explicitly so old trailing bytes are removed.
-Choose a separate temporary-file and rename workflow if readers require atomic
-replacement.
+```js
+import { mkdtemp, open, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+const dir = await mkdtemp(join(tmpdir(), "status-"));
+const path = join(dir, "state.json");
+try {
+  await writeFile(path, '{"state":"previous"}');
+  const next = '{"state":"ok"}';
+  const handle = await open(path, "r+");
+  try {
+    await handle.writeFile(next);
+  } finally {
+    await handle.close();
+  }
+  console.log(await readFile(path, "utf8")); // {"state":"ok"}ious"}
+  await writeFile(path, next);
+  console.log(JSON.parse(await readFile(path, "utf8")).state); // ok
+} finally {
+  await rm(dir, { recursive: true });
+}
+```
+
+## Replace a document or edit some bytes?
+
+The shorter write overwrites only the bytes it supplies. The leftover `ious"}`
+makes the result invalid JSON. Passing a pathname to `writeFile` instead opens
+with `w` by default, reducing the file to zero length before writing.
+
+If you reuse a handle for a replacement, start at byte zero and
+[set the final length in bytes](https://oddstate.dev/cases/truncate-extends-with-zeroes).
+Neither approach guarantees that concurrent readers see only complete versions.
+For that requirement consider writing a separate file and renaming it on a
+filesystem that supports atomic replacement.

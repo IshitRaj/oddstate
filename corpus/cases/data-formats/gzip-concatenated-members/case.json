@@ -3,6 +3,10 @@
   "title": "A gzip file can contain more than one compressed member",
   "summary": "Concatenated gzip members form a valid gzip file. A decompressor that stops at the first member can silently omit later log batches.",
   "category": "data-formats",
+  "relatedCases": [
+    "raw-deflate-versus-zlib-wrapper",
+    "fetch-decoded-body-content-length"
+  ],
   "references": [
     {
       "kind": "specification",

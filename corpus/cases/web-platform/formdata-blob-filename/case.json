@@ -3,6 +3,7 @@
   "title": "FormData gives an unnamed Blob the filename blob",
   "summary": "FormData uses blob as the default filename of a bare Blob. The form field keeps the name passed as the first argument to append().",
   "category": "web-platform",
+  "relatedCases": ["fetch-redirect-post-method"],
   "references": [
     {
       "kind": "specification",

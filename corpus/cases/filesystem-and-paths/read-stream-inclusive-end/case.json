@@ -3,7 +3,7 @@
   "category": "filesystem-and-paths",
   "title": "createReadStream() treats the end offset as inclusive",
   "summary": "A file stream includes the byte at end. Buffer.subarray() uses an exclusive end, so the same indices select different bytes.",
-  "relatedCases": ["buffer-view-byte-range"],
+  "relatedCases": ["buffer-view-byte-range", "utf8-split-sequence"],
   "references": [
     {
       "kind": "documentation",

@@ -1,21 +1,43 @@
-# TextEncoder.encodeInto() stops before splitting a UTF-8 character
+# Why TextEncoder.encodeInto() can leave bytes unused
 
-Encoding `A💡Z` into four bytes writes only `A`. The next character needs four
-UTF-8 bytes and has three available. `encodeInto()` stops before that character
-and reports one UTF-16 code unit read.
+`TextEncoder.encodeInto()` writes only `A` when given `A💡Z` and four bytes of
+space. The bulb needs four bytes of its own. The encoder leaves the remaining
+three bytes untouched.
 
-## Observed behaviour
+## How far did the encoder get?
 
-The fixture tries three destination sizes for `A💡Z`.
+A writer filling fixed-size blocks needs two offsets to resume after each send.
+`read` counts UTF-16 code units consumed from the JavaScript string. `written`
+counts output bytes. The bulb occupies two of those input units and four UTF-8
+bytes.
 
-- 4 bytes: writes `A` and reports `{ read: 1, written: 1 }`.
-- 5 bytes: writes `A💡` and reports `{ read: 3, written: 5 }`.
-- 6 bytes: writes `A💡Z` and reports `{ read: 4, written: 6 }`.
+Run `node example.mjs` with Node.js 24+. Filling each block with `255` makes
+unused space visible.
 
-The unused bytes in the four-byte destination kept their original fill value.
+```js
+const encoder = new TextEncoder();
+const input = "A💡Z";
+for (const size of [4, 5, 6]) {
+  const block = new Uint8Array(size).fill(255);
+  const { read, written } = encoder.encodeInto(input, block);
+  console.log(read, written, block.join(","));
+  console.log(JSON.stringify(input.slice(read)));
+}
+// 1 1 65,255,255,255
+// "💡Z"
+// 3 5 65,240,159,146,161
+// "Z"
+// 4 6 65,240,159,146,161,90
+// ""
+```
 
-## Application considerations
+## Resume from the input count
 
-Resume from the reported `read` offset into the JavaScript string and advance
-the output cursor by `written`. Ensure a refill can fit the next character when
-no input was consumed.
+Send only `block.subarray(0, written)`. Continue with `input.slice(read)`. Using
+`written` for both would skip the final `Z` after the five-byte block.
+
+If `read` is zero while text remains, retry with enough space for the next code
+point. At most four bytes are needed to encode one Unicode code point in valid
+UTF-8. A
+[visible character can contain several code points](https://oddstate.dev/cases/emoji-grapheme-length),
+so display truncation needs its own rule.
