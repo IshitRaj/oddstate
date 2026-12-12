@@ -1,8 +1,9 @@
 {
   "id": "url-idna-unicode-hostname",
   "category": "web-platform",
-  "title": "A Unicode HTTPS hostname serialises as ASCII in new URL()",
-  "summary": "WHATWG URL parsing applies domain-to-ASCII conversion to HTTPS hosts. A Unicode spelling and its Punycode form can produce the same hostname and origin.",
+  "title": "Why new URL() turns a Unicode hostname into ASCII",
+  "summary": "An HTTPS hostname and its Punycode spelling can identify the same site. Removing accents can lead to a different site.",
+  "relatedCases": ["search-params-reserialisation", "unicode-normalized-keys"],
   "references": [
     {
       "kind": "specification",

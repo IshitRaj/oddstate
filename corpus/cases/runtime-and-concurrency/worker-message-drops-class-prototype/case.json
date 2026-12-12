@@ -1,9 +1,12 @@
 {
   "id": "worker-message-drops-class-prototype",
   "category": "runtime-and-concurrency",
-  "title": "A Node message channel drops custom class prototypes",
-  "summary": "MessagePort.postMessage() clones a custom instance as a plain object. Its own data survives, along with supported nested built-in types such as Date.",
-  "relatedCases": ["structured-clone-transfers-buffer"],
+  "title": "Why a class getter disappears in a Node worker message",
+  "summary": "MessagePort copies the instance’s own data into a plain object. A getter on the class prototype stays behind.",
+  "relatedCases": [
+    "structured-clone-transfers-buffer",
+    "worker-environment-snapshot"
+  ],
   "references": [
     {
       "kind": "documentation",

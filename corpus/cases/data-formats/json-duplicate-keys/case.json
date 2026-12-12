@@ -3,7 +3,10 @@
   "category": "data-formats",
   "title": "JSON.parse() keeps the last value for duplicate keys",
   "summary": "When a JSON object repeats a property name, JavaScript overwrites the earlier value during parsing.",
-  "relatedCases": ["json-integer-precision"],
+  "relatedCases": [
+    "csv-duplicate-header-columns",
+    "json-reviver-deletes-array-slot"
+  ],
   "references": [
     {
       "kind": "specification",

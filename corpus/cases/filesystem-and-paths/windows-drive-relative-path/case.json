@@ -1,8 +1,12 @@
 {
   "id": "windows-drive-relative-path",
   "title": "A Windows path with a drive letter can still be relative",
-  "summary": "path.win32 resolves C:reports\\daily.csv against a directory on C:, while C:\\reports\\daily.csv starts at the drive root.",
+  "summary": "The location of C:reports depends on the current directory on drive C. In Node, path.win32.isAbsolute() returns false for this path on any platform.",
   "category": "filesystem-and-paths",
+  "relatedCases": [
+    "path-join-versus-resolve-root",
+    "file-url-host-windows-unc"
+  ],
   "references": [
     {
       "kind": "documentation",

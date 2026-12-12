@@ -3,6 +3,7 @@
   "title": "A Worker keeps the environment from when it was created",
   "summary": "By default, a Node Worker gets its own process.env copy. Updating the parent after Worker construction leaves the worker’s value unchanged.",
   "category": "runtime-and-concurrency",
+  "relatedCases": ["worker-message-drops-class-prototype"],
   "references": [
     {
       "kind": "documentation",

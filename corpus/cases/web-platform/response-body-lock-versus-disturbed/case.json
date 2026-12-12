@@ -1,9 +1,12 @@
 {
   "id": "response-body-lock-versus-disturbed",
   "category": "web-platform",
-  "title": "A locked Response body can be unusable while bodyUsed is false",
-  "summary": "getReader() locks the stream without consuming it. Releasing an unread lock lets Response.text() work, but releasing after a read leaves the body disturbed.",
-  "relatedCases": ["readable-stream-tee-cancellation"],
+  "title": "Why Response.text() can fail when bodyUsed is false",
+  "summary": "A reader locks the body before it reads anything. Releasing an unused reader lets another component read the body.",
+  "relatedCases": [
+    "readable-stream-tee-cancellation",
+    "response-json-no-content"
+  ],
   "references": [
     {
       "kind": "specification",

@@ -1,19 +1,40 @@
 # URI APIs handle a lone UTF-16 surrogate differently
 
-JavaScript can hold a UTF-16 string containing only `0xD800`. This code unit
-is a high surrogate and needs a matching low surrogate to encode a Unicode
-character. `encodeURIComponent()` rejects an unpaired surrogate. The `URLSearchParams`
-interface uses Web IDL’s `USVString` conversion, which repairs malformed UTF-16
-by substituting the replacement character U+FFFD.
+`encodeURIComponent` throws `URIError` for a lone UTF-16 surrogate.
+`URLSearchParams` replaces it with `U+FFFD`, the replacement character, and
+produces `q=%EF%BF%BD`.
 
-## Observed behaviour
+## Half a bulb in a search box
 
-Both APIs encoded the valid light bulb surrogate pair identically. For the lone
-surrogate, `encodeURIComponent()` threw `URIError` and `URLSearchParams`
-produced `q=%EF%BF%BD`.
+A search field might shorten a string with `slice(0, 1)` to keep only its first
+character. The bulb `💡` needs two UTF-16 units called a surrogate pair. Taking
+only the first leaves a high surrogate with no matching low surrogate.
 
-## Application considerations
+Run `node example.mjs` with Node.js 24+.
 
-Choose whether to reject or repair ill-formed UTF-16 before using text as an
-identifier or query parameter. A lossy conversion can change a value silently as
-it goes into a URL.
+```js
+const bulb = "💡";
+const cut = bulb.slice(0, 1);
+console.log(cut.isWellFormed()); // false
+try {
+  encodeURIComponent(cut);
+} catch (error) {
+  console.log(error.name); // URIError
+}
+console.log(new URLSearchParams({ q: cut }).toString()); // q=%EF%BF%BD
+console.log(encodeURIComponent(cut.toWellFormed())); // %EF%BF%BD
+console.log(encodeURIComponent(bulb)); // %F0%9F%92%A1
+console.log(new URLSearchParams({ q: bulb }).toString()); // q=%F0%9F%92%A1
+```
+
+## Reject the input or repair it deliberately
+
+JavaScript can hold the unmatched unit in a string. `URLSearchParams` first
+replaces any unpaired surrogate with `U+FFFD`. The bytes `EF BF BD` are the
+UTF-8 encoding of that replacement. Decoding the query gives `�`. The original
+bulb cannot be recovered.
+
+Check `isWellFormed()` before accepting identifiers that must round-trip. For
+best-effort display, `toWellFormed()` makes the replacement explicit. To prevent
+the cut in a user-facing field,
+[truncate at a visible character boundary](https://oddstate.dev/cases/emoji-grapheme-length).

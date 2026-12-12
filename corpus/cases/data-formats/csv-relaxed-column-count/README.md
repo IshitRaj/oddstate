@@ -1,31 +1,48 @@
-# Relaxed CSV column counts can drop fields during object mapping
+# Why csv-parse can lose an extra field in a row
 
-With an `id,note` header, `A10,` contains an empty note and `A11` lacks
-the field entirely. Enabling both `columns` and `relax_column_count` in
-`csv-parse` accepts both rows. It also accepts a row with surplus fields,
-but fields beyond the header have no corresponding object property.
+With an `id,note` header, `csv-parse` can accept a third field and then discard
+it. This happens when `relax_column_count` allows uneven rows and `columns` maps
+values to names.
 
-## Observed behaviour
+## Three ways to fill in a delivery note
 
-Strict parsing rejected the file. With relaxed column counts and object mapping,
-the same three rows became these objects.
+An importer expects `id,note`. A10 ends with a comma, so it supplies an empty
+second value. A11 stops after the ID. A12 supplies two instructions, but only
+one has a heading.
 
-```json
-[
-  { "id": "A10", "note": "" },
-  { "id": "A11" },
-  {
-    "id": "A12",
-    "note": "Leave at door"
-  }
-]
+Run `node example.mjs` with Node.js 24+ and `csv-parse@7.0.3` installed.
+
+```js
+import { parse } from "csv-parse/sync";
+
+const csv = "id,note\nA10,\nA11\nA12,Leave at door,Call on arrival\n";
+try {
+  parse(csv, { columns: true });
+} catch (error) {
+  console.log(error.code); // CSV_RECORD_INCONSISTENT_COLUMNS
+}
+
+const options = { relax_column_count: true };
+const rows = parse(csv, { ...options, columns: true });
+console.log(JSON.stringify(rows[0])); // {"id":"A10","note":""}
+console.log(Object.hasOwn(rows[1], "note")); // false
+console.log(rows[2].note); // Leave at door
+
+const [header, ...records] = parse(csv, options);
+const uneven = records.filter((row) => row.length !== header.length);
+console.log(uneven.map((row) => row[0]).join(",")); // A11,A12
+console.log(uneven[1][2]); // Call on arrival
 ```
 
-The third row also contained `Call on arrival` in a column with no header. In
-array mode, all three fields survived and every row kept its original width.
+## Keep the original row until you accept it
 
-## Application considerations
+Strict mode accepts A10 and stops at A11. An empty field still occupies a
+position, while a missing field shortens the row. In relaxed object mode, the
+parser pairs fields with headings by position. The third field,
+`Call on arrival`, has no matching heading and disappears.
 
-When investigating a broken export, read rows as arrays or inspect the raw
-record before mapping fields to column names. Decide whether a missing field
-and an explicitly empty field mean the same thing for the importer.
+Use arrays to set uneven rows aside for review. Decide whether an absent note
+should leave an existing value untouched and an empty note should clear it.
+Check for
+[duplicate headers](https://oddstate.dev/cases/csv-duplicate-header-columns)
+separately, even when the widths match.

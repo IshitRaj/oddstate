@@ -1,19 +1,40 @@
-# A Map lookup can miss canonically equivalent Unicode keys
+# Why a JavaScript Map can miss a key that looks identical
 
-A `Map` storing `"caf\u00e9"` misses a lookup for `"cafe\u0301"`. Both spellings
-display as `café`. The first uses a single accented letter and the second uses
-an `e` followed by a combining acute accent. Unicode Normalisation Form C (NFC)
-gives both spellings the same representation. `Map` compares the underlying
-strings exactly, so the normalisation has to happen before the comparison.
+A `Map` can store `café` and still miss a lookup that looks identical. One
+spelling uses a single code point for `é`. The other uses two, an `e` followed
+by a combining acute accent.
 
-## Observed behaviour
+## A menu item with two keys
 
-In Node, the lookup succeeded after applying `normalize("NFC")` to the key at
-insertion and lookup. The fixture also shows the scope of NFC. It preserves the
-distinction between the ligature `ﬃ` and `ffi`. NFKC maps them together.
+Suppose a menu import uses one spelling and a search box supplies the other.
+Unicode calls these spellings canonically equivalent because they represent the
+same text. JavaScript compares the actual string contents when looking up a key.
 
-## Application considerations
+Run `node example.mjs` with Node.js 24+. The escapes show which code points each
+source sent.
 
-If an index should match canonically equivalent text, apply the same
-normalisation to writes and lookups. During migration, existing entries can
-converge on one key, so decide how to handle those collisions.
+```js
+const composed = "caf\u00e9";
+const separate = "cafe\u0301";
+const menu = new Map([[composed, "drink"]]);
+console.log(composed.length, separate.length); // 4 5
+console.log(menu.has(separate)); // false
+
+const key = (text) => text.normalize("NFC");
+const index = new Map([[key(composed), "drink"]]);
+console.log(index.get(key(separate))); // drink
+console.log("ﬃ".normalize("NFC") === "ffi"); // false
+console.log("ﬃ".normalize("NFKC") === "ffi"); // true
+```
+
+## Normalise both sides of the lookup
+
+Unicode Normalisation Form C (NFC) gives the two spellings a common
+representation. Apply it to both writes and searches if the index should treat
+them as one. Keep the original text for display. When converting an existing
+index, check for keys that will merge before overwriting anything.
+
+NFC still keeps the ligature `ﬃ`, a single symbol, distinct from the three
+letters `ffi`. Compatibility normalisation (NFKC) maps both to `ffi`. Use it
+only if the application wants that broader match. Neither choice settles
+[how to compare uppercase and lowercase letters](https://oddstate.dev/cases/turkish-locale-lowercase).

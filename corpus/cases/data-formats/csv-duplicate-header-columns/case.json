@@ -3,7 +3,7 @@
   "category": "data-formats",
   "title": "Duplicate CSV headers can discard earlier columns",
   "summary": "csv-parse with columns enabled keeps the last value for a repeated header unless group_columns_by_name collects all values.",
-  "relatedCases": ["csv-relaxed-column-count"],
+  "relatedCases": ["csv-relaxed-column-count", "json-duplicate-keys"],
   "references": [
     {
       "kind": "documentation",

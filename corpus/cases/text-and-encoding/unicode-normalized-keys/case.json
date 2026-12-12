@@ -1,12 +1,16 @@
 {
   "id": "unicode-normalized-keys",
-  "title": "A Map lookup can miss canonically equivalent Unicode keys",
-  "summary": "A composed key and a decomposed spelling of café can require NFC normalisation to match in a JavaScript Map.",
+  "title": "Why a JavaScript Map can miss a key that looks identical",
+  "summary": "Two spellings of café can contain different code points. NFC normalisation gives them a common lookup key.",
   "category": "text-and-encoding",
+  "relatedCases": [
+    "turkish-locale-lowercase",
+    "regex-word-boundary-accented-letter"
+  ],
   "references": [
     {
       "kind": "specification",
-      "title": "Unicode Standard Annex #15 — Normalization Forms",
+      "title": "Unicode Standard Annex #15: Normalization Forms",
       "url": "https://www.unicode.org/reports/tr15/#Norm_Forms"
     },
     {

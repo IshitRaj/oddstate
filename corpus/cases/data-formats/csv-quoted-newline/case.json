@@ -2,7 +2,8 @@
   "id": "csv-quoted-newline",
   "category": "data-formats",
   "title": "A quoted newline can belong to one CSV field",
-  "summary": "Splitting CSV on line breaks breaks multiline fields such as delivery notes.",
+  "summary": "A CSV record can span several lines. Parse quoted fields before counting deliveries or checking columns.",
+  "relatedCases": ["csv-relaxed-column-count"],
   "references": [
     {
       "kind": "specification",

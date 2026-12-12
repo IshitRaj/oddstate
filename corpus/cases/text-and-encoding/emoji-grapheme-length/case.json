@@ -1,9 +1,9 @@
 {
   "id": "emoji-grapheme-length",
   "category": "text-and-encoding",
-  "title": "Emoji string length can differ from grapheme count",
-  "summary": "JavaScript length counts UTF-16 code units. Intl.Segmenter can count a joined emoji as one grapheme cluster.",
-  "relatedCases": ["unicode-normalized-keys"],
+  "title": "Why one emoji has a JavaScript length of 7",
+  "summary": "For a limit on visible characters, count grapheme clusters with Intl.Segmenter. JavaScript length counts UTF-16 code units and can reject a single emoji.",
+  "relatedCases": ["utf8-byte-length", "uri-encoding-lone-surrogate"],
   "references": [
     {
       "kind": "specification",
@@ -19,6 +19,11 @@
       "kind": "specification",
       "title": "Unicode Standard Annex #29: Default grapheme cluster boundaries",
       "url": "https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries"
+    },
+    {
+      "kind": "specification",
+      "title": "WHATWG Encoding Standard: TextEncoder",
+      "url": "https://encoding.spec.whatwg.org/#interface-textencoder"
     }
   ],
   "compatibility": {

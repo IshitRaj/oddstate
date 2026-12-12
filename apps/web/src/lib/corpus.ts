@@ -72,8 +72,6 @@ export interface CasePageData {
   reproducerTestPath: string;
   reproducerCommand: string;
   relatedCases: Array<CaseSummary & { categoryTitle: string; href: string }>;
-  previousCase: { id: string; title: string; href: string } | null;
-  nextCase: { id: string; title: string; href: string } | null;
   githubUrl: string;
 }
 
@@ -430,15 +428,6 @@ export function getCasePageData(caseId: string): CasePageData | undefined {
     );
   }
 
-  const categoryCases = listCases({ category: edgeCase.category });
-  const currentIndex = categoryCases.findIndex((item) => item.id === caseId);
-  const previousSummary =
-    currentIndex > 0 ? categoryCases[currentIndex - 1] : undefined;
-  const nextSummary =
-    currentIndex >= 0 && currentIndex < categoryCases.length - 1
-      ? categoryCases[currentIndex + 1]
-      : undefined;
-
   const fixtures = edgeCase.fixtures.map((fixture) =>
     serializeFixture(edgeCase.id, fixture.id),
   );
@@ -501,20 +490,6 @@ export function getCasePageData(caseId: string): CasePageData | undefined {
     reproducerTestPath,
     reproducerCommand: `pnpm corpus:verify --case ${edgeCase.id}`,
     relatedCases: related,
-    previousCase: previousSummary
-      ? {
-          id: previousSummary.id,
-          title: previousSummary.title,
-          href: casePath(previousSummary.id),
-        }
-      : null,
-    nextCase: nextSummary
-      ? {
-          id: nextSummary.id,
-          title: nextSummary.title,
-          href: casePath(nextSummary.id),
-        }
-      : null,
     githubUrl: repoCaseUrl(edgeCase.category, edgeCase.id),
   };
 }

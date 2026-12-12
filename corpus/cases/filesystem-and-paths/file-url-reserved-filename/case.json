@@ -3,6 +3,7 @@
   "title": "A filename containing # or % needs file URL conversion",
   "summary": "pathToFileURL() encodes literal hash and percent characters. Interpolating the same path into a file URL can change the filename.",
   "category": "filesystem-and-paths",
+  "relatedCases": ["file-url-host-windows-unc"],
   "references": [
     {
       "kind": "documentation",

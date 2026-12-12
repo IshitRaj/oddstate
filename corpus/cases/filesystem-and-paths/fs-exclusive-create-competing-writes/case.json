@@ -1,8 +1,9 @@
 {
   "id": "fs-exclusive-create-competing-writes",
   "category": "filesystem-and-paths",
-  "title": "The wx flag lets one writer create a shared destination",
+  "title": "How wx prevents two writers from creating the same file",
   "summary": "Competing writes with the wx flag cannot both win. One creates the file and the other fails with EEXIST without overwriting it.",
+  "relatedCases": ["promise-all-rejection-side-effects"],
   "references": [
     {
       "kind": "documentation",

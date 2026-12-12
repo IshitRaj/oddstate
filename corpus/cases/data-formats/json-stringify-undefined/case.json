@@ -3,6 +3,10 @@
   "category": "data-formats",
   "title": "JSON.stringify() omits undefined object properties",
   "summary": "An undefined object property disappears from JSON, while an undefined array entry becomes null.",
+  "relatedCases": [
+    "json-reviver-deletes-array-slot",
+    "json-merge-patch-replaces-arrays"
+  ],
   "references": [
     {
       "kind": "specification",

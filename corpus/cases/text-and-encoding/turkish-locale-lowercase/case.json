@@ -2,8 +2,11 @@
   "id": "turkish-locale-lowercase",
   "category": "text-and-encoding",
   "title": "Turkish dotted and dotless I change lowercase matching",
-  "summary": "toLocaleLowerCase() with tr maps I and İ differently from JavaScript’s locale-independent toLowerCase().",
-  "relatedCases": ["unicode-normalized-keys"],
+  "summary": "In Turkish, I becomes ı and İ becomes i. Use the same casing rule to build an index and search it.",
+  "relatedCases": [
+    "collator-base-sensitivity-by-locale",
+    "unicode-normalized-keys"
+  ],
   "references": [
     {
       "kind": "specification",

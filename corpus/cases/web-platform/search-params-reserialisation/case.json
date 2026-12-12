@@ -3,7 +3,7 @@
   "category": "web-platform",
   "title": "URLSearchParams.sort() can reserialise %20 as +",
   "summary": "Sorting a URL’s searchParams can change its query string even when the decoded entries stay the same.",
-  "relatedCases": ["form-query-repeated-keys"],
+  "relatedCases": ["form-query-repeated-keys", "url-idna-unicode-hostname"],
   "references": [
     {
       "kind": "specification",

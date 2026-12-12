@@ -1,9 +1,9 @@
 {
   "id": "textencoder-encodeinto-partial-scalar",
   "category": "text-and-encoding",
-  "title": "TextEncoder.encodeInto() stops before splitting a UTF-8 character",
-  "summary": "encodeInto() reports UTF-16 code units read and UTF-8 bytes written. A buffer can have spare bytes that cannot fit the next character.",
-  "relatedCases": ["utf8-byte-length"],
+  "title": "Why TextEncoder.encodeInto() can leave bytes unused",
+  "summary": "TextEncoder.encodeInto() stops before splitting a UTF-8 character. Use read to advance through the string and written to count output bytes.",
+  "relatedCases": ["utf8-byte-length", "utf8-split-sequence"],
   "references": [
     {
       "kind": "specification",

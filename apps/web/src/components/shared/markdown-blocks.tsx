@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Fragment } from "react";
 import type { InlineNode, MarkdownBlock } from "@/lib/markdown";
+import { siteUrl } from "@/lib/seo";
 import styles from "./shared.module.css";
 
 function renderInlines(inlines: readonly InlineNode[]) {
@@ -18,9 +19,14 @@ function renderInlines(inlines: readonly InlineNode[]) {
         return <strong key={key}>{node.value}</strong>;
       }
       case "link": {
-        if (node.href.startsWith("/")) {
+        // Canonical links also work when corpus Markdown is read outside the site.
+        const href = node.href.startsWith(`${siteUrl}/`)
+          ? node.href.slice(siteUrl.length)
+          : node.href;
+
+        if (href.startsWith("/")) {
           return (
-            <Link key={key} href={node.href}>
+            <Link key={key} href={href}>
               {node.label}
             </Link>
           );

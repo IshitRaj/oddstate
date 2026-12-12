@@ -1,17 +1,21 @@
 {
   "id": "json-integer-precision",
-  "title": "JSON.parse can round large integer IDs",
-  "summary": "Distinct JSON numbers can become the same JavaScript value outside the safe integer range.",
+  "title": "Why JSON.parse() changes large integer IDs",
+  "summary": "Distinct JSON numbers can become the same JavaScript Number outside the safe integer range. Decimal strings preserve large IDs before rounding occurs.",
   "category": "data-formats",
+  "relatedCases": [
+    "sqlite-numeric-affinity-leading-zero",
+    "float32-nodata-sentinel-rounding"
+  ],
   "references": [
     {
       "kind": "specification",
-      "title": "RFC 8259 §6 — JSON numbers and interoperability",
+      "title": "RFC 8259 §6: JSON numbers and interoperability",
       "url": "https://www.rfc-editor.org/rfc/rfc8259.html#section-6"
     },
     {
       "kind": "specification",
-      "title": "ECMAScript 2026 — JSON.parse",
+      "title": "ECMAScript 2026: JSON.parse",
       "url": "https://tc39.es/ecma262/2026/multipage/structured-data.html#sec-json.parse"
     }
   ],

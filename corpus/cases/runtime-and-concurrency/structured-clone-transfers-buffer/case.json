@@ -3,7 +3,10 @@
   "title": "Transferring an ArrayBuffer detaches every source view",
   "summary": "structuredClone() with a transfer list moves the backing buffer. Sibling typed arrays become empty and an existing DataView can no longer read it.",
   "category": "runtime-and-concurrency",
-  "relatedCases": ["buffer-view-byte-range"],
+  "relatedCases": [
+    "buffer-view-byte-range",
+    "worker-message-drops-class-prototype"
+  ],
   "references": [
     {
       "kind": "specification",

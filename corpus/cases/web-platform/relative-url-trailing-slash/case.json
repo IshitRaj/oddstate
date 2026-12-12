@@ -3,6 +3,7 @@
   "category": "web-platform",
   "title": "new URL() drops the last base segment without a trailing slash",
   "summary": "Resolving a relative endpoint against /api/v1 gives a different path from resolving it against /api/v1/.",
+  "relatedCases": ["fetch-http-error"],
   "references": [
     {
       "kind": "specification",

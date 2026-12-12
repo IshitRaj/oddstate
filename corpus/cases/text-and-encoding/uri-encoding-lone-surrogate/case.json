@@ -3,7 +3,7 @@
   "category": "text-and-encoding",
   "title": "URI APIs handle a lone UTF-16 surrogate differently",
   "summary": "encodeURIComponent() throws URIError for an unpaired surrogate. URLSearchParams converts the same input to U+FFFD before percent encoding.",
-  "relatedCases": ["utf8-split-sequence"],
+  "relatedCases": ["emoji-grapheme-length", "utf8-split-sequence"],
   "references": [
     {
       "kind": "specification",

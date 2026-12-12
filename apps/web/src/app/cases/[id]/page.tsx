@@ -98,6 +98,9 @@ export default async function CasePage({
         <header className={styles.header}>
           <h1 className={styles.title}>{edgeCase.title}</h1>
           <p className={styles.summary}>{edgeCase.summary}</p>
+          <a href="#case-bench" className={styles.benchLink}>
+            Fixtures and full verification test
+          </a>
           {data.primarySources.length > 0 ? (
             <a href="#primary-sources" className={styles.sourceStrip}>
               <span className={styles.sourceStripLabel}>Primary sources</span>
@@ -240,41 +243,6 @@ export default async function CasePage({
               ))}
             </ul>
           </section>
-        ) : null}
-
-        {data.previousCase || data.nextCase ? (
-          <nav
-            className={styles.adjacentNav}
-            aria-label={`More in ${data.categoryTitle}`}
-            data-reveal-item=""
-          >
-            <div>
-              {data.previousCase ? (
-                <Link
-                  href={data.previousCase.href}
-                  className={styles.adjacentLink}
-                >
-                  <span className={styles.adjacentLabel}>Previous</span>
-                  <span className={styles.adjacentTitle}>
-                    {data.previousCase.title}
-                  </span>
-                </Link>
-              ) : null}
-            </div>
-            <div>
-              {data.nextCase ? (
-                <Link
-                  href={data.nextCase.href}
-                  className={`${styles.adjacentLink} ${styles.adjacentNext}`}
-                >
-                  <span className={styles.adjacentLabel}>Next</span>
-                  <span className={styles.adjacentTitle}>
-                    {data.nextCase.title}
-                  </span>
-                </Link>
-              ) : null}
-            </div>
-          </nav>
         ) : null}
       </article>
     </PageShell>

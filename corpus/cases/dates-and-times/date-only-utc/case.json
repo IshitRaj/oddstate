@@ -1,13 +1,13 @@
 {
   "id": "date-only-utc",
-  "title": "Date-only strings can display as the previous day",
-  "summary": "JavaScript parses YYYY-MM-DD as UTC. In a time zone west of UTC, a birthday can display a day early.",
+  "title": "Why JavaScript dates sometimes show the previous day",
+  "summary": "JavaScript parses YYYY-MM-DD as midnight UTC. Reading that instant in a time zone west of UTC can show the previous calendar day.",
   "category": "dates-and-times",
-  "relatedCases": ["lord-howe-dst-gap"],
+  "relatedCases": ["calendar-day-across-dst", "dst-repeated-local-time"],
   "references": [
     {
       "kind": "specification",
-      "title": "ECMAScript 2026 — Date.parse",
+      "title": "ECMAScript 2026: Date.parse",
       "url": "https://tc39.es/ecma262/2026/multipage/numbers-and-dates.html#sec-date.parse"
     }
   ],

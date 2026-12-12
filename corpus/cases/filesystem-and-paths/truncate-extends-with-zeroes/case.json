@@ -3,6 +3,10 @@
   "category": "filesystem-and-paths",
   "title": "fs.truncate() can grow a file and fill the new bytes with zeros",
   "summary": "A requested length larger than the current file extends it with readable zero bytes, while a shorter length removes trailing bytes.",
+  "relatedCases": [
+    "filehandle-writefile-leaves-tail",
+    "hard-link-shares-in-place-writes"
+  ],
   "references": [
     {
       "kind": "documentation",

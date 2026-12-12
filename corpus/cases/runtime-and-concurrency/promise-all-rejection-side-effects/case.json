@@ -1,8 +1,12 @@
 {
   "id": "promise-all-rejection-side-effects",
   "title": "Promise.all() can reject before another task writes",
-  "summary": "A rejected input settles the aggregate promise while sibling operations continue. Their writes can happen after the caller starts handling the error.",
+  "summary": "When one task fails, Promise.all() reports the error while other tasks can still write to shared data.",
   "category": "runtime-and-concurrency",
+  "relatedCases": [
+    "abort-signal-late-listener",
+    "fs-exclusive-create-competing-writes"
+  ],
   "references": [
     {
       "kind": "specification",

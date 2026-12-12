@@ -1,8 +1,9 @@
 {
   "id": "date-rejects-rfc3339-leap-second",
   "category": "dates-and-times",
-  "title": "An RFC 3339 leap second is outside ECMAScript Date’s format",
-  "summary": "RFC 3339 permits a seconds field of 60 at a positive leap second. Node’s Date accepts the neighbouring instants and rejects that timestamp.",
+  "title": "Why Node’s Date.parse() rejects an RFC 3339 leap second",
+  "summary": "Node parses the timestamps on either side of 23:59:60 UTC but returns NaN for the leap second itself.",
+  "relatedCases": ["date-timeclip-range", "rfc3339-sort-different-offsets"],
   "references": [
     {
       "kind": "specification",

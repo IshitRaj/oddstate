@@ -1,18 +1,51 @@
 # Raw DEFLATE and zlib-wrapped DEFLATE need different decoders
 
-A raw DEFLATE stream starts with compressed blocks. A zlib stream puts a header
-before those blocks and an Adler-32 checksum after them. A format description
-that only says “deflate” leaves the expected framing unclear.
+Use `inflateRawSync()` for raw DEFLATE and `inflateSync()` for zlib-wrapped
+DEFLATE. Both formats can carry the same reading. Only the second includes a
+zlib header and checksum.
 
-## Observed behaviour
+## Two devices send the same temperature
 
-Node decoded the two fixtures to the same reading using `inflateRawSync()` and
-`inflateSync()` respectively. Trying to inflate raw DEFLATE as a zlib stream
-produced an incorrect header error. Decoding the wrapped fixture as raw DEFLATE
-also raised a data error.
+Two sensors both describe their output as “deflate”. One sends compressed blocks
+alone. The other adds a header before the blocks and an Adler-32 checksum after
+them. The decoder uses the checksum to check the uncompressed data.
 
-## Application considerations
+Run `node example.mjs` with Node.js 24+.
 
-Check whether the protocol defines zlib framing before selecting a decoder. Keep
-examples of both forms when testing imports that get data from different
-producers.
+```js
+import {
+  deflateRawSync,
+  deflateSync,
+  inflateRawSync,
+  inflateSync,
+} from "node:zlib";
+
+const raw = deflateRawSync("21.5");
+const wrapped = deflateSync("21.5");
+for (const [decode, bytes] of [
+  [inflateSync, raw],
+  [inflateRawSync, wrapped],
+]) {
+  try {
+    decode(bytes);
+  } catch (error) {
+    console.log(error.code);
+  }
+}
+// Z_DATA_ERROR
+// Z_DATA_ERROR
+console.log(inflateRawSync(raw).toString()); // 21.5
+console.log(inflateSync(wrapped).toString()); // 21.5
+```
+
+## How to choose an inflater
+
+The wrapped decoder looks for a header where the raw stream already contains
+blocks. The raw decoder tries to interpret the header as compressed data. Both
+mismatches fail for these inputs. A particular error message is a poor way to
+identify arbitrary bytes.
+
+Check which format the sender specifies before choosing a decoder. If a wrapped
+stream fails its checksum, report the failure instead of silently retrying as
+raw data. A [gzip file](https://oddstate.dev/cases/gzip-concatenated-members)
+has its own header and trailer and needs a gzip reader.

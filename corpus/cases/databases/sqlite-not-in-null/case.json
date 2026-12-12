@@ -1,7 +1,7 @@
 {
   "id": "sqlite-not-in-null",
-  "title": "A NULL in a SQLite NOT IN subquery can hide unmatched rows",
-  "summary": "NOT IN evaluates to NULL for an unmatched ID when the right-hand set contains NULL. WHERE then filters out that ID too.",
+  "title": "Why a NULL in a SQLite NOT IN list can hide every row",
+  "summary": "A single NULL can make NOT IN discard every unmatched row. If missing IDs should be ignored, use NOT EXISTS to check for a matching ID.",
   "category": "databases",
   "references": [
     {
@@ -44,5 +44,9 @@
       "architecture": "arm64",
       "scenarioHash": "4f1259e13d9d503c042e150af96dd97ecec2565a438bb6413f7ce47b12657c73"
     }
-  }
+  },
+  "relatedCases": [
+    "sqlite-unique-allows-multiple-nulls",
+    "sqlite-left-join-count-star"
+  ]
 }

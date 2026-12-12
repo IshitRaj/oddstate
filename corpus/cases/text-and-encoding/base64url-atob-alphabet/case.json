@@ -3,6 +3,7 @@
   "category": "text-and-encoding",
   "title": "Buffer accepts base64url characters that atob() rejects",
   "summary": "Buffer.from(value, \"base64\") accepts both alphabets. atob() handles unpadded standard Base64 but rejects Base64url-specific characters.",
+  "relatedCases": ["form-query-repeated-keys"],
   "references": [
     {
       "kind": "documentation",

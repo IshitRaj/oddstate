@@ -1,9 +1,9 @@
 {
   "id": "execfile-maxbuffer-utf8-bytes",
   "category": "runtime-and-concurrency",
-  "title": "execFile() maxBuffer counts bytes before decoding stdout",
-  "summary": "Node’s child process can exceed maxBuffer with a multibyte character even when the decoded string would fit by JavaScript length.",
-  "relatedCases": ["utf8-byte-length"],
+  "title": "Why four characters can exceed a four-byte execFile() limit",
+  "summary": "Node’s execFile() applies maxBuffer to bytes on stdout and stderr. In UTF-8, éBCD takes five bytes despite its JavaScript length of four.",
+  "relatedCases": ["utf8-byte-length", "timer-unref-allows-process-exit"],
   "references": [
     {
       "kind": "documentation",

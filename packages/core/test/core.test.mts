@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import {
@@ -48,7 +49,16 @@ test("retrieves an exact case with Markdown, fixture descriptors and verificatio
 
   assert.ok(edgeCase);
   assert.equal(edgeCase.category, "dates-and-times");
-  assert.match(edgeCase.markdown, /## Observed behaviour/);
+  assert.equal(
+    edgeCase.markdown,
+    readFileSync(
+      new URL(
+        "../../../corpus/cases/dates-and-times/date-only-utc/README.md",
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+  );
   assert.equal(edgeCase.references[0]?.kind, "specification");
   assert.deepEqual(
     edgeCase.fixtures.map(({ role }) => role),
@@ -91,15 +101,19 @@ test("lists categories and case summaries in stable order and combines filters",
   assert.deepEqual(listCases({ category: "missing-category" }), []);
 });
 
-test("looks up direct related cases and reports unknown or absent results", () => {
+test("looks up direct related cases in declared order and handles unknown IDs", () => {
   assert.deepEqual(caseIds(getRelatedCases("date-only-utc")), [
-    "lord-howe-dst-gap",
-  ]);
-  assert.deepEqual(caseIds(getRelatedCases("lord-howe-dst-gap")), [
-    "date-only-utc",
+    "calendar-day-across-dst",
     "dst-repeated-local-time",
   ]);
-  assert.deepEqual(getRelatedCases("json-integer-precision"), []);
+  assert.deepEqual(caseIds(getRelatedCases("lord-howe-dst-gap")), [
+    "dst-repeated-local-time",
+    "calendar-day-across-dst",
+  ]);
+  assert.deepEqual(caseIds(getRelatedCases("json-integer-precision")), [
+    "sqlite-numeric-affinity-leading-zero",
+    "float32-nodata-sentinel-rounding",
+  ]);
 
   for (const id of [
     "",
@@ -156,7 +170,8 @@ test("caller mutations leave future lookups, relationship lists and searches int
   assert.ok(freshCase.references[0]);
   assert.notEqual(freshCase.verification.evidence.nodeVersion, "0.0.0");
   assert.deepEqual(caseIds(getRelatedCases("date-only-utc")), [
-    "lord-howe-dst-gap",
+    "calendar-day-across-dst",
+    "dst-repeated-local-time",
   ]);
   assert.notEqual(listCategories()[0]?.id, "changed");
   assert.equal(searchCases("date-only")[0]?.id, "date-only-utc");

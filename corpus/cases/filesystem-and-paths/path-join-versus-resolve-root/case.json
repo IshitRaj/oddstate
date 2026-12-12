@@ -3,7 +3,10 @@
   "category": "filesystem-and-paths",
   "title": "path.join() and path.resolve() handle a later absolute segment differently",
   "summary": "Node’s POSIX join appends the segment, while resolve starts from a later absolute path and discards earlier segments.",
-  "relatedCases": ["windows-drive-relative-path"],
+  "relatedCases": [
+    "windows-drive-relative-path",
+    "mkdtemp-prefix-needs-separator"
+  ],
   "references": [
     {
       "kind": "documentation",

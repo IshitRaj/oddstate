@@ -20,6 +20,18 @@ Start with the smallest useful input and its surprising result. Explain why it h
 
 Use concrete examples rather than abstract descriptions. Introduce technical terms where they help understanding. Keep explanations focused and let the complexity of each case determine its length.
 
+Keep the metadata summary short enough for a CLI lookup. Open the explanation
+with a direct answer, then introduce a realistic application scenario as an
+example, without presenting an imagined incident as fact. Show the mistaken
+assumption and its observed result before walking through the mechanism.
+Define unfamiliar terms where the reader first needs them.
+
+Give readers practical handling and explain when it fits. Contrast alternative
+policies where the application must choose, rather than prescribing a universal
+fix. Use topic-specific headings and short paragraphs; cases do not need an
+identical set of sections or a target word count. Link to related cases and
+lessons at the point where they help, using descriptive anchor text.
+
 Avoid generic introductions, repetitive conclusions, exaggerated claims, unnecessary headings and sentences that merely restate the example. Do not use em dashes or decorative punctuation in prose. Preserve punctuation where technically necessary.
 
 ## Research and accuracy
@@ -39,6 +51,18 @@ Fixtures must serve a clear testing purpose. Preserve their original bytes when 
 Try the exported fixture as a consumer would use it. Record any required transformation or environment setting in its fixture description.
 
 Recommendations should account for application requirements rather than imply that every unusual behaviour is a bug or that one solution fits every application.
+
+Make executable examples copyable with their imports, setup, input and expected
+result. State the runtime, dependencies, time zone and whether blocks run
+independently or in sequence. Use offline examples when practical. Check the
+actual code printed in the explanation, including the proposed handling and
+meaningful failure paths. Keep the full reproducer, original fixtures, runtime
+requirements and primary references available alongside the lesson.
+
+For examples of this approach, see the date-only, Fetch, grapheme, empty JSON
+response, integer precision and SQL NULL cases. Their displayed snippets are
+also exercised by `tests/case-examples.test.mts`. Editorial checks supplement
+the corpus verifier; they do not replace recorded scenario evidence.
 
 ## Verification
 

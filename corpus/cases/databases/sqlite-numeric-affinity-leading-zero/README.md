@@ -1,16 +1,41 @@
 # SQLite NUMERIC affinity can strip leading zeros from text IDs
 
-Binding `"000123"` as a string can still make SQLite store the integer `123`. A
-`NUMERIC` column applies affinity to text that represents a number. A `TEXT`
-column keeps the padded input.
+SQLite can store the string `"000123"` as the integer `123` in a `NUMERIC`
+column. A `TEXT` column keeps the leading zeros when you supply the original
+string.
 
-## Observed behaviour
+## Two product labels become one lookup
 
-Both digit-only identifiers produced the same integer in the numeric column. The
-alphanumeric control stayed text in both columns.
+Suppose `000123` and `123` name different products. An importer passes both as
+strings, yet a search in the numeric column matches two rows.
 
-## Application considerations
+Start `sqlite3 :memory:` and run these statements in order. `typeof()` reports
+how SQLite actually stored each value.
 
-Declare columns for IDs, postal codes or product codes with `TEXT` affinity when
-the original spelling carries meaning. Supply padded digits and their unpadded
-counterpart in import tests.
+```sql
+CREATE TABLE labels(as_number NUMERIC, as_code TEXT);
+INSERT INTO labels VALUES
+  ('000123', '000123'), ('123', '123'), ('A123', 'A123');
+
+SELECT as_number, typeof(as_number), as_code, typeof(as_code)
+FROM labels ORDER BY rowid;
+
+SELECT COUNT(*) FROM labels WHERE as_number = '000123';
+SELECT COUNT(*) FROM labels WHERE as_code = '000123';
+```
+
+The first two `as_number` values are both the integer `123`. The `as_code`
+column keeps the two spellings as text. `A123` stays text on both sides. The
+final counts are two and one.
+
+## Choose the type by what the digits mean
+
+SQLite calls a column's preferred type its affinity. In this ordinary table,
+`NUMERIC` tries to convert text that looks like a number. Quoting a value in SQL
+or binding a string does not turn off that conversion.
+
+Use a text column and keep identifiers as strings through the whole import.
+Converting `123` back to text cannot tell you how many zeros were there. Padding
+works only if a separate rule specifies the width. Check earlier steps too,
+since
+[JSON parsing can change large numeric IDs](https://oddstate.dev/cases/json-integer-precision).

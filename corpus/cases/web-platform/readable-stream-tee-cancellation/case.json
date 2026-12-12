@@ -1,8 +1,9 @@
 {
   "id": "readable-stream-tee-cancellation",
-  "title": "Cancelling one teed stream leaves its sibling readable",
-  "summary": "ReadableStream.tee() keeps the original source alive for the other branch. A branch’s cancel promise can remain pending while the sibling is active.",
+  "title": "Why cancelling one ReadableStream branch can leave you waiting",
+  "summary": "After tee(), awaiting cancellation of one branch before reading the other can stall the download. Start the remaining read before waiting for cancellation.",
   "category": "web-platform",
+  "relatedCases": ["response-body-lock-versus-disturbed"],
   "references": [
     {
       "kind": "specification",

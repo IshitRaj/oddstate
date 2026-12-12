@@ -3,7 +3,7 @@
   "category": "databases",
   "title": "A SQLite WAL reader can keep seeing old data after a writer commits",
   "summary": "An open read transaction in SQLite WAL mode sees its original snapshot until it ends. Another connection can commit changes in the meantime.",
-  "relatedCases": ["sqlite-foreign-keys-per-connection"],
+  "relatedCases": ["sqlite-returning-before-after-trigger"],
   "references": [
     {
       "kind": "documentation",

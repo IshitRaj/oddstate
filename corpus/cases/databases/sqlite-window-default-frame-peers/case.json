@@ -1,8 +1,8 @@
 {
   "id": "sqlite-window-default-frame-peers",
   "category": "databases",
-  "title": "SQLite’s default window frame groups rows with equal sort keys",
-  "summary": "A SUM window ordered by timestamp uses the default RANGE frame and includes its timestamp peers. ROWS with a tie-break produces per-row running totals.",
+  "title": "Why two SQLite rows can show the same running total",
+  "summary": "The default window frame includes tied timestamps. Use ROWS and a consistent order for a balance after each payment.",
   "relatedCases": ["sqlite-sum-empty-is-null"],
   "references": [
     {

@@ -1,9 +1,9 @@
 {
   "id": "csv-relaxed-column-count",
-  "title": "Relaxed CSV column counts can drop fields during object mapping",
-  "summary": "In csv-parse, relaxed column counts with a header can yield missing properties and silently discard extra fields.",
+  "title": "Why csv-parse can lose an extra field in a row",
+  "summary": "With relaxed column counts, mapping CSV rows to objects drops values that have no matching header.",
   "category": "data-formats",
-  "relatedCases": ["csv-quoted-newline"],
+  "relatedCases": ["csv-duplicate-header-columns", "csv-quoted-newline"],
   "references": [
     {
       "kind": "documentation",

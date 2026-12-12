@@ -1,22 +1,40 @@
 # A Windows path with a drive letter can still be relative
 
-`C:reports\daily.csv` names a path relative to the current directory on
-drive `C:`. Adding a backslash after the colon anchors it at the root of that
-drive. A configuration parser that checks only for a drive letter can accept
-a location whose meaning changes with the working directory.
+`C:reports\daily.csv` is relative to a directory on drive C. The backslash after
+the colon in `C:\reports\daily.csv` anchors the path at the root of that drive.
 
-## Observed behaviour
+## Why the same drive can lead to two folders
 
-`path.win32.isAbsolute()` returns false for the drive-relative input and true
-for the rooted input. With `C:\jobs\nightly` as the supplied base,
-`path.win32.resolve()` keeps that directory only for the relative input.
-`path.posix.basename()` treats the backslashes as ordinary characters.
-The test exercises the path grammars without opening files.
+A nightly task starts in `C:\jobs\nightly`. A configuration check accepts any
+path starting with `C:`. The first spelling now puts the report under the task's
+folder, even if the operator expected it at the drive root.
 
-## Application considerations
+Run `node example.mjs` with Node.js 24+. The example uses Windows path rules on
+any host and opens no files. Each doubled backslash in a JavaScript string
+represents one backslash.
 
-Use `path.win32` to interpret Windows paths in a manifest on any host. If a
-setting requires a fully qualified Windows path, account for paths that name a
-drive without its root and paths that start at the root of the current drive
-without naming it. A fixed base on the same drive makes the fixture independent
-of per-drive working directories.
+```js
+import { win32, posix } from "node:path";
+
+const base = "C:\\jobs\\nightly";
+const relative = "C:reports\\daily.csv";
+const rooted = "C:\\reports\\daily.csv";
+console.log(win32.isAbsolute(relative)); // false
+console.log(win32.isAbsolute(rooted)); // true
+console.log(win32.resolve(base, relative)); // C:\jobs\nightly\reports\daily.csv
+console.log(win32.resolve(base, rooted)); // C:\reports\daily.csv
+console.log(win32.basename(rooted)); // daily.csv
+console.log(posix.basename(rooted)); // C:\reports\daily.csv
+```
+
+## Check the root as well as the drive
+
+The explicit base on the same drive makes the relative result predictable.
+Without it, resolving a drive-relative name can depend on the current directory
+for that drive. POSIX treats backslashes as ordinary filename characters, which
+explains the final line.
+
+Use `win32` for Windows manifests. If you require a specific drive and root,
+check both. A leading backslash alone can mean the current drive's root. Decide
+separately whether to allow
+[network share paths](https://oddstate.dev/cases/file-url-host-windows-unc).

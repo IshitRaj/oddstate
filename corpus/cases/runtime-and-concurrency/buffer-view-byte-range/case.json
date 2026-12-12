@@ -1,8 +1,12 @@
 {
   "id": "buffer-view-byte-range",
-  "title": "Buffer.buffer can include bytes outside a Buffer view",
+  "title": "Why a two-byte Buffer can expose four bytes",
   "summary": "A view’s ArrayBuffer can contain framing bytes before and after its payload. Preserve byteOffset and byteLength when passing the view to a binary API.",
   "category": "runtime-and-concurrency",
+  "relatedCases": [
+    "read-stream-inclusive-end",
+    "structured-clone-transfers-buffer"
+  ],
   "references": [
     {
       "kind": "documentation",

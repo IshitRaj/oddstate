@@ -1,22 +1,47 @@
 # Transferring an ArrayBuffer detaches every source view
 
-Transferring the backing buffer of one typed array also detaches other views
-of that buffer. A normal structured clone copies the bytes. With
-`structuredClone(buffer, { transfer: [buffer] })`, the receiving buffer gets
-the bytes and the original buffer is detached. All its views lose access to
-their shared storage. This matters when a worker receives a
-buffer that the sender was still using to read headers or track progress.
+Transferring an `ArrayBuffer` moves access to its bytes to the receiver. Every
+typed array using the original buffer loses access, even one that only covered
+the header.
 
-## Observed behaviour
+## What happens to the header?
 
-An ordinary `structuredClone()` left both source views readable. Transferring
-the same backing buffer delivered all four bytes to the clone. The original
-buffer and both typed arrays reported zero bytes. An existing `DataView`
-threw `TypeError` when asked to read the detached storage.
+A sender wants to give a worker a message while keeping its first two bytes for
+progress reports. The header and the full message share a single buffer. Listing
+that buffer for transfer hands over all four bytes.
 
-## Application considerations
+Run `node example.mjs` with Node.js 24+. `structuredClone` demonstrates the
+difference without starting a worker.
 
-Transfer a dedicated buffer when the sender is finished with every view of
-it. If the sender or another consumer still needs those bytes, clone or copy
-the relevant range before transfer. Node applies extra restrictions to some
-pooled Buffers.
+```js
+const bytes = Uint8Array.of(1, 2, 3, 4);
+const header = bytes.subarray(0, 2);
+const data = new DataView(bytes.buffer);
+const saved = structuredClone(header);
+console.log(header.byteLength); // 2
+
+const buffer = bytes.buffer;
+const moved = structuredClone(buffer, { transfer: [buffer] });
+console.log(new Uint8Array(moved).join(",")); // 1,2,3,4
+console.log(buffer.byteLength, bytes.byteLength, header.byteLength); // 0 0 0
+console.log(saved.join(",")); // 1,2
+try {
+  data.getUint8(0);
+} catch (error) {
+  console.log(error.name); // TypeError
+}
+```
+
+## Copy what must stay readable
+
+An ordinary clone gives `saved` separate storage, so it still reads `1,2` after
+the transfer. Transfer detaches the original buffer, meaning the original views
+can no longer read it. The typed arrays report zero length and the existing
+`DataView` throws when read.
+
+Transfer a dedicated buffer when the sender has finished with all its views. To
+keep just the header bytes, copy them with `Uint8Array.from(header)` before
+transfer. A
+[small view may have a much larger backing buffer](https://oddstate.dev/cases/buffer-view-byte-range).
+Pooled Node buffers can have transfer restrictions, and shared memory follows
+different rules.

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { renameSync } from "node:fs";
+import { renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 
@@ -99,10 +99,13 @@ test("show, evidence and related expose the appropriate core data", () => {
 
   const { stdout } = run(["show", id]);
   const description = stdout.toString("utf8");
-  assert.match(description, /## Observed behaviour/);
+  assert.ok(description.includes(edgeCase.markdown));
   assert.match(description, /Fixtures\n\s+date-inputs/);
   assert.match(description, /References\n/);
-  assert.match(description, /Related cases\n\s+lord-howe-dst-gap/);
+  assert.match(
+    description,
+    /Related cases\n\s+calendar-day-across-dst\n\s+dst-repeated-local-time/,
+  );
   assert.match(description, /Reproduce from the repository root/);
   assert.match(
     description,
@@ -120,13 +123,30 @@ test("empty lists are successful in both output formats", () => {
   assert.deepEqual(json(["list", "--category", "missing-category"]), []);
   assert.deepEqual(json(["list", "--node-major", "23"]), []);
   assert.deepEqual(json(["search", "sequen"]), []);
-  assert.deepEqual(json(["related", "json-integer-precision"]), []);
   assert.equal(
     run(["search", "sequen"]).stdout.toString("utf8"),
     "No cases found. Try fewer words, an API name or broader filters.\n",
   );
+});
+
+test("a case without related links returns an empty list in both formats", () => {
+  const standalone = isolatedCli();
+  const snapshot = join(
+    standalone.directory,
+    "node_modules",
+    "@oddstate",
+    "core",
+    "dist",
+    "corpus-data.js",
+  );
+  writeFileSync(
+    snapshot,
+    'export const corpus = { cases: [{ metadata: { id: "standalone" } }] };\n',
+  );
+
+  assert.deepEqual(standalone.json(["related", "standalone"]), []);
   assert.equal(
-    run(["related", "json-integer-precision"]).stdout.toString("utf8"),
+    standalone.run(["related", "standalone"]).stdout.toString("utf8"),
     "No related cases found.\n",
   );
 });

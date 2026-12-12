@@ -1,8 +1,8 @@
 {
   "id": "fetch-http-error",
   "category": "web-platform",
-  "title": "fetch() resolves on HTTP 404",
-  "summary": "A 404 fulfils the Fetch promise with Response.ok set to false. A network error rejects it.",
+  "title": "Why fetch() does not throw on HTTP 404",
+  "summary": "Check response.ok before treating a fetch() result as a success. A catch block alone can miss HTTP errors such as 404.",
   "references": [
     {
       "kind": "specification",
@@ -49,5 +49,6 @@
       "role": "expected",
       "description": "Status, ok flag and body for the fulfilled Response, and the rejection type for the network failure."
     }
-  ]
+  ],
+  "relatedCases": ["response-json-no-content", "relative-url-trailing-slash"]
 }

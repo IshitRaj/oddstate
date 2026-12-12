@@ -1,8 +1,12 @@
 {
   "id": "abort-signal-late-listener",
   "title": "An AbortSignal does not replay abort for late listeners",
-  "summary": "An abort listener added after cancellation never sees the past event. Check the signal’s current state before starting work.",
+  "summary": "A signal can already be cancelled when work starts. Check its state before waiting for future events.",
   "category": "web-platform",
+  "relatedCases": [
+    "events-once-same-tick",
+    "promise-all-rejection-side-effects"
+  ],
   "references": [
     {
       "kind": "specification",

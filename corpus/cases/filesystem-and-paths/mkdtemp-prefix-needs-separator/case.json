@@ -3,6 +3,7 @@
   "category": "filesystem-and-paths",
   "title": "mkdtemp() appends to its prefix and can create a sibling",
   "summary": "Passing a directory path as the mkdtemp() prefix creates a sibling whose name starts with that path. A trailing separator makes the result a child.",
+  "relatedCases": ["path-join-versus-resolve-root"],
   "references": [
     {
       "kind": "documentation",

@@ -1,9 +1,12 @@
 {
   "id": "sqlite-abort-leaves-transaction-open",
   "category": "databases",
-  "title": "A SQLite constraint error can leave earlier transaction writes in place",
-  "summary": "SQLite’s default ABORT conflict policy rolls back the failing statement and leaves the transaction active with earlier writes.",
-  "relatedCases": ["sqlite-replace-cascades-delete"],
+  "title": "Why a failed SQLite insert can leave a transaction open",
+  "summary": "SQLite’s default ABORT policy undoes the failing statement. Earlier writes can still be committed.",
+  "relatedCases": [
+    "sqlite-replace-cascades-delete",
+    "sqlite-unique-allows-multiple-nulls"
+  ],
   "references": [
     {
       "kind": "documentation",
@@ -14,6 +17,11 @@
       "kind": "documentation",
       "title": "SQLite transaction behaviour on errors",
       "url": "https://www.sqlite.org/lang_transaction.html#response_to_errors_within_a_transaction"
+    },
+    {
+      "kind": "documentation",
+      "title": "SQLite extended result codes",
+      "url": "https://www.sqlite.org/rescode.html"
     }
   ],
   "compatibility": {

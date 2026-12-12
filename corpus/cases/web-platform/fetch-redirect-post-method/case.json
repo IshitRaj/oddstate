@@ -3,7 +3,7 @@
   "title": "Fetch turns a POST into GET on 303 and preserves it on 307",
   "summary": "The redirect status determines whether Fetch drops the original body or sends the POST again to the redirected URL.",
   "category": "web-platform",
-  "relatedCases": ["fetch-http-error"],
+  "relatedCases": ["fetch-http-error", "formdata-blob-filename"],
   "references": [
     {
       "kind": "specification",
