@@ -9,6 +9,9 @@ test("URLSearchParams repairs input that encodeURIComponent rejects", () => {
   const paired = String.fromCharCode(...input.paired);
 
   assert.throws(() => encodeURIComponent(lone), URIError);
+  const cut = paired.slice(0, 1);
+  assert.throws(() => encodeURIComponent(cut), URIError);
+  assert.equal(new URLSearchParams({ q: cut }).toString(), expected.query);
   const query = new URLSearchParams({ q: lone });
   assert.equal(query.get("q"), expected.replacement);
   assert.equal(query.toString(), expected.query);

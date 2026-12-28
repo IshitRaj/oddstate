@@ -3,7 +3,7 @@
   "category": "databases",
   "title": "Why two SQLite rows can show the same running total",
   "summary": "The default window frame includes tied timestamps. Use ROWS and a consistent order for a balance after each payment.",
-  "relatedCases": ["sqlite-sum-empty-is-null"],
+  "relatedCases": ["sqlite-sum-empty-is-null", "sqlite-group-concat-order"],
   "references": [
     {
       "kind": "documentation",

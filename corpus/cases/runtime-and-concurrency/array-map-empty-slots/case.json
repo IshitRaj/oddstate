@@ -1,0 +1,42 @@
+{
+  "id": "array-map-empty-slots",
+  "title": "Why map() skips an array created with new Array(3)",
+  "summary": "A length of three can describe three empty slots. Array.map() skips missing entries. Array.from() can initialise each position.",
+  "category": "runtime-and-concurrency",
+  "relatedCases": [
+    "json-reviver-deletes-array-slot",
+    "array-fill-shared-object",
+    "array-map-parseint"
+  ],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Array.prototype.map",
+      "url": "https://tc39.es/ecma262/multipage/indexed-collections.html#sec-array.prototype.map"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Array.from",
+      "url": "https://tc39.es/ecma262/multipage/indexed-collections.html#sec-array.from"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "A page count for a numbered navigation list."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "d892c23183886b6c6f918a29326a6bd5ae495df61e3b0e7d852e01874a22e95e"
+    }
+  }
+}

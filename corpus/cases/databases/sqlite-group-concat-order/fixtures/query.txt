@@ -1,0 +1,4 @@
+WITH stops(pos, name) AS (VALUES (2, 'Park'), (1, 'Pier'))
+SELECT group_concat(name, ', ' ORDER BY pos) AS outbound,
+       group_concat(name, ', ' ORDER BY pos DESC) AS inbound
+FROM stops;

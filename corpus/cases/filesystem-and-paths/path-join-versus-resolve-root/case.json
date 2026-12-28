@@ -1,11 +1,12 @@
 {
   "id": "path-join-versus-resolve-root",
   "category": "filesystem-and-paths",
-  "title": "path.join() and path.resolve() handle a later absolute segment differently",
-  "summary": "Node’s POSIX join appends the segment, while resolve starts from a later absolute path and discards earlier segments.",
+  "title": "Node.js path.join() vs path.resolve() with absolute paths",
+  "summary": "On POSIX paths, join() keeps the earlier folder. A later absolute path makes resolve() start again from the root.",
   "relatedCases": [
     "windows-drive-relative-path",
-    "mkdtemp-prefix-needs-separator"
+    "mkdtemp-prefix-needs-separator",
+    "path-relative-empty"
   ],
   "references": [
     {

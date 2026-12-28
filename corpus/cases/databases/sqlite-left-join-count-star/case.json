@@ -1,9 +1,13 @@
 {
   "id": "sqlite-left-join-count-star",
   "category": "databases",
-  "title": "Why COUNT(*) can show one issue for an empty project",
-  "summary": "After a LEFT JOIN, COUNT(*) includes projects without issues. Count a required field such as issues.id to get zero for those projects.",
-  "relatedCases": ["sqlite-sum-empty-is-null", "sqlite-not-in-null"],
+  "title": "Why COUNT(*) returns 1 after a SQLite LEFT JOIN",
+  "summary": "A LEFT JOIN keeps a row even if nothing matches. Count a required column from the right table to get zero for an empty group.",
+  "relatedCases": [
+    "sqlite-sum-empty-is-null",
+    "sqlite-not-in-null",
+    "sqlite-left-join-where"
+  ],
   "references": [
     {
       "kind": "documentation",

@@ -197,7 +197,7 @@ const guidesList: readonly GuideArticle[] = [
   },
   {
     slug: "dates-and-time-zones",
-    title: "Calendar dates, instants and clock shifts",
+    title: "How to test dates, time zones and daylight saving",
     summary:
       "Choose between calendar dates, instants and local appointments, then test formatting, clock changes and timestamp sorting with runnable examples.",
     accent: "bubblegum",
@@ -206,9 +206,9 @@ const guidesList: readonly GuideArticle[] = [
   },
   {
     slug: "text-bytes-and-unicode",
-    title: "Bytes, code points and visible characters",
+    title: "How to count Unicode characters and UTF-8 bytes",
     summary:
-      "Why string length, UTF-8 byte counts, visually identical words, and locale casing rarely agree.",
+      "Compare string length, byte counts and visible characters. Learn why two words can look identical and still fail a lookup.",
     accent: "iris",
     readingMinutes: 5,
     sections: [
@@ -333,9 +333,9 @@ const guidesList: readonly GuideArticle[] = [
   },
   {
     slug: "boundaries-and-formats",
-    title: "Parsers, SQL nulls and platform boundaries",
+    title: "How to test JSON, CSV, SQL NULL and web APIs",
     summary:
-      "How data shifts silently when it crosses JSON, CSV, SQLite, Fetch, URLs, and open file handles.",
+      "Trace a value through parsers, database queries, HTTP responses and files to find the step that changed it.",
     accent: "iris",
     readingMinutes: 5,
     sections: [

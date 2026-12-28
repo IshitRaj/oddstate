@@ -30,8 +30,8 @@ COMMIT;
 
 The update reports `Final, 1`. The select reads `Final, 2`. The outer statement
 changed only the title. The trigger uses `NEW.id` to find that same row and
-increment its revision. It listens only for changes to `title`, so changing
-`revision` does not run it again.
+increment its revision. The trigger runs when the `SET` clause assigns `title`,
+even if the title stays the same. Updating only `revision` does not run it again.
 
 ## Read the revision before committing
 

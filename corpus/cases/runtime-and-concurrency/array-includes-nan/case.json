@@ -1,0 +1,38 @@
+{
+  "id": "array-includes-nan",
+  "title": "Why includes(NaN) works but indexOf(NaN) returns -1",
+  "summary": "JavaScript includes() treats NaN as a match for itself. indexOf() uses strict equality and misses it. Use findIndex(Number.isNaN) for the position.",
+  "category": "runtime-and-concurrency",
+  "relatedCases": ["json-nonfinite-null", "array-splice-minus-one"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Array.prototype.includes",
+      "url": "https://tc39.es/ecma262/multipage/indexed-collections.html#sec-array.prototype.includes"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Array.prototype.indexOf",
+      "url": "https://tc39.es/ecma262/multipage/indexed-collections.html#sec-array.prototype.indexof"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "Two valid readings with an invalid numeric string between them."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "1df2c5c979dbf755795badc6d67527d54a06121fa7adc1d75e24522cf8dcfc4e"
+    }
+  }
+}

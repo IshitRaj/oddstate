@@ -44,11 +44,11 @@
   ],
   "verification": {
     "evidence": {
-      "date": "2026-12-02",
+      "date": "2026-12-27",
       "nodeVersion": "24.22.3",
       "platform": "darwin",
       "architecture": "arm64",
-      "scenarioHash": "3cabc00b016e53a17314c520704cbaf19540aa0309ae8778e727ed8642c99631"
+      "scenarioHash": "5706bd40011d502f15495f82b0c6d9ba8c56145f28fc5df938401f9100bf04e8"
     }
   }
 }

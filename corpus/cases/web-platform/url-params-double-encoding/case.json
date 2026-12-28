@@ -1,0 +1,33 @@
+{
+  "id": "url-params-double-encoding",
+  "title": "Why URLSearchParams changes %20 to %2520",
+  "summary": "URLSearchParams encodes the percent sign in a value you already escaped. Pass decoded text to set() to avoid double encoding.",
+  "category": "web-platform",
+  "relatedCases": ["search-params-reserialisation", "form-query-repeated-keys"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "URL Standard, form serialisation",
+      "url": "https://url.spec.whatwg.org/#urlencoded-serializing"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "A search term with one space and its percent-encoded spelling."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "01fb5353e08e048e7ce432b59bfaef9a569707ed23db829a97cb1f3fdc7639f8"
+    }
+  }
+}

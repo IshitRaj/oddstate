@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { FormEvent, KeyboardEvent, MouseEvent } from "react";
 import { createPortal } from "react-dom";
-import { searchCases } from "@oddstate/core/search";
+import type { searchCases } from "@oddstate/core/search";
 
 import {
   FaultStepIcon,
@@ -15,45 +15,14 @@ import {
 import { casePath } from "@/lib/routes";
 import styles from "./search-sheet.module.css";
 
-const featuredCases = [
-  {
-    id: "lord-howe-dst-gap",
-    category: "dates-and-times",
-    title: "Lord Howe’s DST gap shifts local times by 30 minutes",
-  },
-  {
-    id: "utf8-split-sequence",
-    category: "text-and-encoding",
-    title: "TextDecoder can corrupt UTF-8 decoded chunk by chunk",
-  },
-  {
-    id: "json-integer-precision",
-    category: "data-formats",
-    title: "JSON.parse can round large integer IDs",
-  },
-  {
-    id: "unicode-normalized-keys",
-    category: "text-and-encoding",
-    title: "Visually identical Unicode strings can miss map lookups",
-  },
-  {
-    id: "sqlite-not-in-null",
-    category: "databases",
-    title: "A NULL in a SQLite NOT IN subquery can hide unmatched rows",
-  },
-  {
-    id: "fetch-http-error",
-    category: "web-platform",
-    title: "fetch() resolves on HTTP 404",
-  },
-] as const;
-
 const emptySubscribe = () => () => {};
 
 export function SearchSheet({
   open,
+  featuredCases,
   onClose,
 }: {
+  featuredCases: readonly { id: string; title: string }[];
   open: boolean;
   onClose: () => void;
 }) {
@@ -68,6 +37,17 @@ export function SearchSheet({
   const inputRef = useRef<HTMLInputElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const [query, setQuery] = useState("");
+  const [search, setSearch] = useState<typeof searchCases>();
+  const [unavailable, setUnavailable] = useState(false);
+
+  useEffect(() => {
+    if (open && !search) {
+      void import("@oddstate/core/search").then(
+        ({ searchCases }) => setSearch(() => searchCases),
+        () => setUnavailable(true),
+      );
+    }
+  }, [open, search]);
 
   useEffect(() => {
     const overlay = overlayRef.current;
@@ -142,7 +122,7 @@ export function SearchSheet({
   }
 
   const trimmed = query.trim();
-  const matches = trimmed ? searchCases(trimmed) : featuredCases;
+  const matches = trimmed ? (search?.(trimmed) ?? []) : featuredCases;
   const visibleMatches = matches.slice(0, 8);
   const exploreHref = trimmed
     ? `/explore?q=${encodeURIComponent(trimmed)}`
@@ -202,12 +182,19 @@ export function SearchSheet({
         </form>
 
         <div className={styles.results}>
-          {visibleMatches.length > 0 ? (
+          {trimmed && !search ? (
+            <p className={styles.empty} role="status">
+              {unavailable
+                ? "Search could not load. Open Explore to browse by topic."
+                : "Loading search…"}
+            </p>
+          ) : visibleMatches.length > 0 ? (
             <ul className={styles.list}>
               {visibleMatches.map((item) => (
                 <li key={item.id}>
                   <Link
                     className={styles.resultLink}
+                    prefetch={false}
                     href={casePath(item.id)}
                     onClick={handleClose}
                   >
@@ -231,10 +218,11 @@ export function SearchSheet({
           <Link
             className={styles.repoSearchLink}
             href={exploreHref}
+            prefetch={false}
             onClick={handleClose}
           >
             <span>
-              {trimmed
+              {trimmed && search
                 ? `View ${matches.length === 1 ? "1 match" : `all ${matches.length} matches`} on Explore`
                 : "Browse every case on Explore"}
             </span>

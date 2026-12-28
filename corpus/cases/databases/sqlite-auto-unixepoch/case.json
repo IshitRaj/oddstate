@@ -1,0 +1,33 @@
+{
+  "id": "sqlite-auto-unixepoch",
+  "title": "Why SQLite misreads Unix timestamps from early 1970",
+  "summary": "SQLite’s auto date modifier can read small Unix timestamps as Julian day numbers. Use unixepoch when you know the input is in seconds.",
+  "category": "databases",
+  "relatedCases": ["date-only-utc", "sqlite-between-inclusive"],
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "SQLite: The auto and unixepoch modifiers",
+      "url": "https://www.sqlite.org/lang_datefunc.html"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "query",
+      "file": "query.txt",
+      "format": "text",
+      "role": "input",
+      "description": "One day after the Unix epoch interpreted with two date modifiers."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "090d82fb69bb5f8fa519e1fc43079e32f95bd640a23244c8a6331d8276a6538f"
+    }
+  }
+}

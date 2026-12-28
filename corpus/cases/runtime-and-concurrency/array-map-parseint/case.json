@@ -1,0 +1,38 @@
+{
+  "id": "array-map-parseint",
+  "title": "Why map(parseInt) returns NaN for valid digits",
+  "summary": "Array.map() passes the index as a second argument. parseInt() reads it as the number base, so the same digits can produce different results.",
+  "category": "runtime-and-concurrency",
+  "relatedCases": ["array-sort-numbers"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Array.prototype.map",
+      "url": "https://tc39.es/ecma262/multipage/indexed-collections.html#sec-array.prototype.map"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMAScript: parseInt",
+      "url": "https://tc39.es/ecma262/multipage/global-object.html#sec-parseint-string-radix"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "Three decimal strings at indexes zero, one and two."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "a3526b1495cfe1258e4c541d3a55d43b886dca77a31d950ee5ac9ee454f3653a"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "names": [
+    ".env",
+    ".env.local",
+    "report.",
+    "backup.tar.gz"
+  ]
+}

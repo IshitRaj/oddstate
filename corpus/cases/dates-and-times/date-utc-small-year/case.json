@@ -1,0 +1,38 @@
+{
+  "id": "date-utc-small-year",
+  "title": "Why Date.UTC() turns year 42 into 1942",
+  "summary": "JavaScript adds 1900 to years 0 through 99 in Date.UTC(). Use setUTCFullYear() to keep the literal year.",
+  "category": "dates-and-times",
+  "relatedCases": ["date-set-utc-month-overflow"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Date.UTC",
+      "url": "https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-date.utc"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Date.prototype.setUTCFullYear",
+      "url": "https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-date.prototype.setutcfullyear"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "A historical year supplied as a number, with January as month zero."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "5ba5b87ab4d71c7943c1f2a9019e535b5ce1932c7d8fb8943dce9c9b8a688232"
+    }
+  }
+}

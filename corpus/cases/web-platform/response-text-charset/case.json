@@ -1,0 +1,41 @@
+{
+  "id": "response-text-charset",
+  "title": "Why Response.text() ignores the charset header",
+  "summary": "Fetch decodes Response.text() as UTF-8. For a Windows-1252 file, read the bytes and use TextDecoder with the agreed encoding.",
+  "category": "web-platform",
+  "relatedCases": ["utf8-split-sequence"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "Fetch Standard, text method",
+      "url": "https://fetch.spec.whatwg.org/#dom-body-text"
+    },
+    {
+      "kind": "specification",
+      "title": "Encoding Standard, windows-1252",
+      "url": "https://encoding.spec.whatwg.org/#windows-1252"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "Windows-1252 bytes for café and the matching Content-Type value."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "96909a0963dbc646bc0c430ae7cba85ce48e818cc84ade7ccb038ee2d0fdd8f6"
+    }
+  }
+}

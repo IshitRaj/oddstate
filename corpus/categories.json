@@ -2,36 +2,36 @@
   {
     "id": "data-formats",
     "title": "Data formats",
-    "description": "How structured data changes when it crosses format and parser boundaries."
+    "description": "Find out why JSON loses a value, CSV drops a column or a binary decoder reads the wrong bytes."
   },
   {
     "id": "databases",
     "title": "Databases",
-    "description": "How query semantics, constraints and connection settings affect stored data and query results."
+    "description": "See how SQLite handles NULL, joins, constraints and transactions when a query gives an unexpected result."
   },
   {
     "id": "dates-and-times",
     "title": "Dates and times",
-    "description": "Calendar values, instants, time zones and clock changes."
+    "description": "Learn why JavaScript dates shift by a day and how time zones, daylight saving and UTC affect a timestamp."
   },
   {
     "id": "filesystem-and-paths",
     "title": "Filesystem and paths",
-    "description": "Path interpretation, file URLs and the behaviour of open file handles."
+    "description": "Compare Windows and POSIX paths and see how Node.js reads, writes and names files."
   },
   {
     "id": "runtime-and-concurrency",
     "title": "Runtime and concurrency",
-    "description": "How memory views, event ordering and execution contexts affect programs."
+    "description": "Trace JavaScript array methods, promises, Node.js streams and workers one step at a time."
   },
   {
     "id": "text-and-encoding",
     "title": "Text and encoding",
-    "description": "How byte sequences, code points and string representations affect text processing."
+    "description": "Compare UTF-8 bytes, Unicode characters and JavaScript strings. See how regular expressions and case changes affect a match."
   },
   {
     "id": "web-platform",
     "title": "Web platform",
-    "description": "Behaviour specified by web APIs and formats."
+    "description": "See why a Fetch request fails, a URL changes or an HTTP response is hard to read."
   }
 ]

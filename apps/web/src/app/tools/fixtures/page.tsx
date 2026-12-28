@@ -39,8 +39,8 @@ export default function FixturesToolPage() {
               Fixtures<span className={sys.irisPeriod}>.</span>
             </h1>
             <p className={sys.lead}>
-              Click any specimen to inspect the full file, copy it, or download
-              the exact bytes.
+              Choose a test fixture to inspect its contents, copy it or download
+              the original bytes.
             </p>
           </div>
 

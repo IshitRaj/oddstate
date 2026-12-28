@@ -1,0 +1,41 @@
+{
+  "id": "url-search-params-live",
+  "title": "Why editing URL.searchParams also changes the URL",
+  "summary": "URL.searchParams returns a live list. Make a separate URLSearchParams copy to try a filter without changing the original address.",
+  "category": "web-platform",
+  "relatedCases": ["search-params-reserialisation", "form-query-repeated-keys"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "URL searchParams",
+      "url": "https://url.spec.whatwg.org/#dom-url-searchparams"
+    },
+    {
+      "kind": "specification",
+      "title": "Updating a URL from search parameters",
+      "url": "https://url.spec.whatwg.org/#concept-urlsearchparams-update"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "A shared search address and a new page number for a preview."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "3df3417ab042219cc2905d5b5570ca50bae41c98ea0a5c5ebb89e2fe3e3427da"
+    }
+  }
+}

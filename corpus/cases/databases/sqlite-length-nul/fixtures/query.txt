@@ -1,0 +1,5 @@
+WITH labels(value) AS (VALUES ('A' || char(0) || 'B'))
+SELECT length(value) AS characters,
+       length(CAST(value AS BLOB)) AS bytes,
+       hex(value) AS encoded
+FROM labels;

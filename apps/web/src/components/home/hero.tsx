@@ -1,3 +1,4 @@
+import { getCase } from "@oddstate/core";
 import Link from "next/link";
 import { FaultStepIcon } from "@/components/oddstate-icons";
 import { RegistrationFrame, SteppedDatumRule } from "./fault-field-art";
@@ -5,6 +6,21 @@ import type { HeroFaultSpecimen } from "./hero-data";
 import { HeroFaultSculpture } from "./hero-fault-sculpture";
 import { HeroSearchTrigger } from "./hero-search-trigger";
 import styles from "./hero.module.css";
+
+const featuredCases = [
+  "lord-howe-dst-gap",
+  "utf8-split-sequence",
+  "json-integer-precision",
+  "unicode-normalized-keys",
+  "sqlite-not-in-null",
+  "fetch-http-error",
+].map((id) => {
+  const entry = getCase(id);
+  if (!entry) {
+    throw new Error(`Missing featured case ${id}`);
+  }
+  return { id, title: entry.title };
+});
 
 export function Hero({ specimen }: { specimen: HeroFaultSpecimen }) {
   return (
@@ -62,15 +78,15 @@ export function Hero({ specimen }: { specimen: HeroFaultSpecimen }) {
         <div className={styles.lowerRow}>
           <div className={styles.editorialFoot}>
             <p className={styles.description}>
-              Oddstate documents surprising software edge cases with runnable
-              tests and fixtures.
+              Learn why software edge cases happen. Run the examples and reuse
+              the test fixtures.
             </p>
             <div className={styles.actions}>
               <Link className={styles.primaryAction} href="/explore">
                 <span>Explore cases</span>
                 <FaultStepIcon className={styles.actionGlyph} />
               </Link>
-              <HeroSearchTrigger />
+              <HeroSearchTrigger featuredCases={featuredCases} />
             </div>
           </div>
 

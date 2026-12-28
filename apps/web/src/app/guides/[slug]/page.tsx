@@ -12,7 +12,10 @@ import styles from "@/components/guides/guides.module.css";
 import { FaultStepIcon } from "@/components/oddstate-icons";
 import { MarkdownBlocks } from "@/components/shared/markdown-blocks";
 import { PageShell } from "@/components/shared/page-shell";
-import { BreadcrumbData } from "@/components/shared/structured-data";
+import {
+  ArticleData,
+  BreadcrumbData,
+} from "@/components/shared/structured-data";
 import { getGuide, listGuides, resolveGuideCaseHref } from "@/lib/guides";
 import type { InlineSegment } from "@/lib/guides";
 import { guidePath } from "@/lib/routes";
@@ -96,6 +99,11 @@ export default async function GuideDetailPage({
 
   return (
     <PageShell activeRoute="guides">
+      <ArticleData
+        path={guidePath(slug)}
+        title={guide.title}
+        summary={guide.summary}
+      />
       <BreadcrumbData
         trail={[
           { name: "Oddstate", path: "/" },

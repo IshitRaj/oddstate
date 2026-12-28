@@ -1,9 +1,13 @@
 {
   "id": "form-query-repeated-keys",
   "title": "URLSearchParams.get() returns the first repeated value",
-  "summary": "Use URLSearchParams.getAll() to read duplicate query parameters in the order they appeared.",
+  "summary": "URLSearchParams.getAll() reads duplicate query parameters in order. A plus sign becomes a space during parsing. Use %2B for a literal plus.",
   "category": "web-platform",
-  "relatedCases": ["search-params-reserialisation", "base64url-atob-alphabet"],
+  "relatedCases": [
+    "search-params-reserialisation",
+    "base64url-atob-alphabet",
+    "url-search-params-full-url"
+  ],
   "references": [
     {
       "kind": "specification",
@@ -21,10 +25,7 @@
       "url": "https://url.spec.whatwg.org/#dom-urlsearchparams-getall"
     }
   ],
-  "compatibility": {
-    "runtime": "node",
-    "minimumMajor": 24
-  },
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
   "fixtures": [
     {
       "id": "raw-query",

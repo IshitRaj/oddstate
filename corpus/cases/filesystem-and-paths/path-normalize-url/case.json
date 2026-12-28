@@ -1,0 +1,38 @@
+{
+  "id": "path-normalize-url",
+  "title": "Why path.normalize() turns https:// into https:/",
+  "summary": "Node’s POSIX path normalisation collapses repeated slashes. Use the URL API to resolve web addresses and preserve the host.",
+  "category": "filesystem-and-paths",
+  "relatedCases": ["relative-url-trailing-slash"],
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "Node.js: path.normalize",
+      "url": "https://nodejs.org/docs/latest-v24.x/api/path.html#pathnormalizepath"
+    },
+    {
+      "kind": "specification",
+      "title": "URL constructor",
+      "url": "https://url.spec.whatwg.org/#dom-url-url"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "An HTTPS asset location with a parent directory step."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "cb8f0e5adf67f70d86ec590c36bac5e9a57f2f32a25c0f43b21c25a81ad74a5a"
+    }
+  }
+}

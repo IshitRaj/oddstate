@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getCase } from "@oddstate/core";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CaseDetailBench } from "@/components/cases/case-detail-bench";
@@ -8,7 +9,10 @@ import { CategoryGlyph } from "@/components/home/domain-glyphs";
 import { ExternalShiftIcon, FaultStepIcon } from "@/components/oddstate-icons";
 import { MarkdownBlocks } from "@/components/shared/markdown-blocks";
 import { PageShell } from "@/components/shared/page-shell";
-import { BreadcrumbData } from "@/components/shared/structured-data";
+import {
+  ArticleData,
+  BreadcrumbData,
+} from "@/components/shared/structured-data";
 import { getAllCaseIds, getCasePageData } from "@/lib/corpus";
 import { parseCaseMarkdown } from "@/lib/markdown";
 import { casePath, isCategoryId } from "@/lib/routes";
@@ -24,15 +28,15 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
-  const data = getCasePageData(id);
+  const edgeCase = getCase(id);
 
-  if (!data) {
+  if (!edgeCase) {
     return { title: "Case not found | Oddstate" };
   }
 
   return pageMetadata(casePath(id), {
-    title: data.edgeCase.title,
-    description: data.edgeCase.summary,
+    title: edgeCase.title,
+    description: edgeCase.summary,
     image: "cases",
     article: true,
   });
@@ -73,6 +77,11 @@ export default async function CasePage({
 
   return (
     <PageShell activeRoute="explore">
+      <ArticleData
+        path={casePath(id)}
+        title={edgeCase.title}
+        summary={edgeCase.summary}
+      />
       <BreadcrumbData
         trail={[
           { name: "Oddstate", path: "/" },

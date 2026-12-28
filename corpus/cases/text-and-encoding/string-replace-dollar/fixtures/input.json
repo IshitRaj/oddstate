@@ -1,0 +1,4 @@
+{
+  "template": "Hello NAME",
+  "name": "$& Co"
+}

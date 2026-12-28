@@ -1,0 +1,33 @@
+{
+  "id": "path-delimiter-windows",
+  "title": "Why splitting PATH on a colon breaks Windows paths",
+  "summary": "Windows separates PATH entries with semicolons. A colon can be part of a drive name, so split the list with the correct path.delimiter.",
+  "category": "filesystem-and-paths",
+  "relatedCases": ["path-windows-basename", "windows-drive-relative-path"],
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "Node.js: path.delimiter and search paths",
+      "url": "https://nodejs.org/docs/latest-v24.x/api/path.html#pathdelimiter"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "A Windows search path containing two drive letters."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "5cd59dd961ebf24eb57c6a11dc049df59137a1b004461eb34541b4617e608d79"
+    }
+  }
+}

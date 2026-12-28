@@ -33,3 +33,31 @@ export function BreadcrumbData({
     />
   );
 }
+
+/** Use the visible headline and summary. A test run date is not a publication date. */
+export function ArticleData({
+  path,
+  title,
+  summary,
+}: {
+  path: string;
+  title: string;
+  summary: string;
+}) {
+  return (
+    <StructuredData
+      data={{
+        "@type": "Article",
+        mainEntityOfPage: siteAddress(path),
+        headline: title,
+        description: summary,
+        inLanguage: "en",
+        publisher: {
+          "@type": "Organization",
+          name: "Oddstate",
+          url: siteAddress("/"),
+        },
+      }}
+    />
+  );
+}

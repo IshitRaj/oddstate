@@ -1,0 +1,33 @@
+{
+  "id": "sqlite-union-duplicates",
+  "title": "Why SQLite UNION removes a sale that UNION ALL keeps",
+  "summary": "UNION removes duplicate result rows. Two different sales can look identical if the query selects only the amount.",
+  "category": "databases",
+  "relatedCases": ["sqlite-sum-empty-is-null"],
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "SQLite: Compound SELECT statements",
+      "url": "https://www.sqlite.org/lang_select.html"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "query",
+      "file": "query.txt",
+      "format": "text",
+      "role": "input",
+      "description": "Two sales of equal value in separate batches, with and without duplicate removal."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "37acf3d360eda693be4bfdf85937b63d11acc3075ff28acc78666f54be2ab06b"
+    }
+  }
+}

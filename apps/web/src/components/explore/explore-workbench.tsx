@@ -174,7 +174,7 @@ export function ExploreWorkbench({ data }: { data: ExploreData }) {
                 >
                   <span>{category.description}</span>
                   <Link href={category.categoryUrl}>
-                    <span>Domain page</span>
+                    <span>Browse {category.title.toLowerCase()}</span>
                     <FaultStepIcon />
                   </Link>
                 </p>
@@ -190,7 +190,7 @@ export function ExploreWorkbench({ data }: { data: ExploreData }) {
         aria-labelledby="collection-heading"
       >
         <h2 id="collection-heading" className={styles.srOnly}>
-          Browse the collection
+          Browse software edge cases
         </h2>
         <div className={styles.collectionLayout}>
           <div className={styles.browse}>
@@ -203,27 +203,20 @@ export function ExploreWorkbench({ data }: { data: ExploreData }) {
             >
               Showing 8 of {data.totalCases} cases
             </p>
-            <ul className={styles.caseList} id="collection-results">
-              {data.allCases.map((item, index) => (
-                <li
-                  key={item.id}
-                  data-case-id={item.id}
-                  data-reveal-item="offscreen"
-                  hidden={index >= 8}
-                >
-                  <Link href={item.caseUrl} className={styles.caseLink}>
-                    <span>
-                      <span className={styles.caseCategory}>
-                        {item.categoryTitle}
-                      </span>
-                      <span className={styles.caseTitle}>{item.title}</span>
-                      <span className={styles.caseSummary}>{item.summary}</span>
-                    </span>
-                    <FaultStepIcon />
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <ExploreDiscovery
+              cases={data.allCases.map(({ id, category, title }) => ({
+                id,
+                category,
+                title,
+              }))}
+              categories={data.categories.map(({ id, title }) => ({
+                id,
+                title,
+              }))}
+            />
+            <p className={styles.searchError} role="alert">
+              Search could not load. Try again or browse by category.
+            </p>
             <div className={styles.empty} data-shelf-empty hidden>
               <h3>Nothing matches that query.</h3>
               <p>
@@ -245,8 +238,7 @@ export function ExploreWorkbench({ data }: { data: ExploreData }) {
         <noscript>
           <style>{`[data-shelf-console], [data-shelf-more], [data-shelf-random], #collection-results { display: none; }`}</style>
           <p className={styles.noscriptNote}>
-            Interactive search requires JavaScript. Browse every category and
-            case directly below.
+            Browse all cases by category. Search requires JavaScript.
           </p>
           {data.categories.map((category) => (
             <details key={category.id} className={styles.fallbackCategory} open>
@@ -257,7 +249,7 @@ export function ExploreWorkbench({ data }: { data: ExploreData }) {
               <ul>
                 {category.cases.map((item) => (
                   <li key={item.id}>
-                    <Link href={item.caseUrl}>{item.title}</Link>
+                    <a href={item.caseUrl}>{item.title}</a>
                   </li>
                 ))}
               </ul>
@@ -265,18 +257,6 @@ export function ExploreWorkbench({ data }: { data: ExploreData }) {
           ))}
         </noscript>
       </section>
-      <ExploreDiscovery
-        cases={data.allCases.map(({ id, category, caseUrl }) => ({
-          id,
-          category,
-          caseUrl,
-        }))}
-        categories={data.categories.map(({ id, title, categoryUrl }) => ({
-          id,
-          title,
-          categoryUrl,
-        }))}
-      />
     </div>
   );
 }

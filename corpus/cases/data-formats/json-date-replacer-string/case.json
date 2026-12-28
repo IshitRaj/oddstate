@@ -1,0 +1,38 @@
+{
+  "id": "json-date-replacer-string",
+  "title": "Why a JSON.stringify() replacer sees a string for a Date",
+  "summary": "JSON.stringify() calls Date.toJSON() before the replacer runs. A check for instanceof Date inside the replacer can miss every timestamp.",
+  "category": "data-formats",
+  "relatedCases": ["date-iso-offset-lost", "date-timeclip-range"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Order of toJSON and the replacer",
+      "url": "https://tc39.es/ecma262/multipage/structured-data.html#sec-serializejsonproperty"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Date.prototype.toJSON",
+      "url": "https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-date.prototype.tojson"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "One event time to export as Unix milliseconds."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "3b7083157a4b44c3e884c5da3433af37700fba8325f37dcfb830ac02ac82b666"
+    }
+  }
+}

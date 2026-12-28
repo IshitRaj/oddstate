@@ -1,9 +1,13 @@
 {
   "id": "regex-word-boundary-accented-letter",
   "category": "text-and-encoding",
-  "title": "A JavaScript regex word boundary can miss an accented word",
-  "summary": "JavaScript’s regex word boundary follows the engine’s word-character rules. A Unicode word segmenter can find café where a whole-word regex misses it.",
-  "relatedCases": ["unicode-normalized-keys", "emoji-grapheme-length"],
+  "title": "Why a JavaScript regex can miss a word ending in é",
+  "summary": "The word boundary in a JavaScript regex can miss café. Use Intl.Segmenter when a search needs language-aware word boundaries.",
+  "relatedCases": [
+    "unicode-normalized-keys",
+    "emoji-grapheme-length",
+    "regex-unicode-digits"
+  ],
   "references": [
     {
       "kind": "specification",

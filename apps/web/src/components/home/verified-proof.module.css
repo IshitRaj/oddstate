@@ -120,11 +120,11 @@
   color: rgba(183, 233, 225, 0.78);
 }
 
-/* Complete 10 × 8 verification matrix representing all 80 passing reproducers across 7 domains. */
+/* Each cell represents one verified case. */
 .matrix {
   padding: 22px 0;
   display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--matrix-columns), minmax(0, 1fr));
   gap: 7px;
 }
 

@@ -2,7 +2,7 @@
   "id": "textencoder-encodeinto-partial-scalar",
   "category": "text-and-encoding",
   "title": "Why TextEncoder.encodeInto() can leave bytes unused",
-  "summary": "TextEncoder.encodeInto() stops before splitting a UTF-8 character. Use read to advance through the string and written to count output bytes.",
+  "summary": "TextEncoder.encodeInto() stops before splitting a UTF-8 character. The result tells you how many UTF-16 units it read and how many bytes it wrote.",
   "relatedCases": ["utf8-byte-length", "utf8-split-sequence"],
   "references": [
     {
@@ -11,10 +11,7 @@
       "url": "https://encoding.spec.whatwg.org/#dom-textencoder-encodeinto"
     }
   ],
-  "compatibility": {
-    "runtime": "node",
-    "minimumMajor": 24
-  },
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
   "fixtures": [
     {
       "id": "input",

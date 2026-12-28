@@ -1,4 +1,4 @@
-# A SQLite WAL reader can keep seeing old data after a writer commits
+# Why SQLite still shows old data after a commit
 
 In SQLite WAL mode, a reader can still see `queued` after another connection
 commits `completed`. Repeating the query inside the same read transaction keeps

@@ -1,4 +1,4 @@
-# Date picks the earlier instant when a local time occurs twice
+# Which 1:30 does JavaScript Date pick when clocks go back?
 
 New York had two local times labelled 01:30 on 3 November 2024. Parsing
 `2024-11-03T01:30:00` there with JavaScript `Date` picks the earlier one,

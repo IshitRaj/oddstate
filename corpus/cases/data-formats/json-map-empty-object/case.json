@@ -1,0 +1,42 @@
+{
+  "id": "json-map-empty-object",
+  "title": "Why JSON.stringify() turns a Map into {}",
+  "summary": "JSON.stringify() skips Map entries. An array of key and value pairs keeps a numeric key distinct from its text equivalent.",
+  "category": "data-formats",
+  "relatedCases": [
+    "unicode-normalized-keys",
+    "json-duplicate-keys",
+    "json-circular-reference"
+  ],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Serialising objects",
+      "url": "https://tc39.es/ecma262/multipage/structured-data.html#sec-serializejsonobject"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Map entries",
+      "url": "https://tc39.es/ecma262/multipage/keyed-collections.html#sec-map.prototype.entries"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "A stock count with separate numeric and string keys."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "4e29622bc3a21e643e511e10b4ed9a8db6fc3ba4673f573000b50ba7bbd37b04"
+    }
+  }
+}

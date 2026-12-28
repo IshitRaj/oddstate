@@ -11,9 +11,7 @@ import {
 export interface ExploreCaseItem {
   id: string;
   title: string;
-  summary: string;
   category: string;
-  categoryTitle: string;
   caseUrl: string;
 }
 
@@ -57,9 +55,7 @@ const categories: ExploreCategoryGroup[] = orderedCategories.map((spec) => {
     const item: ExploreCaseItem = {
       id: summary.id,
       title: summary.title,
-      summary: summary.summary,
       category: summary.category,
-      categoryTitle: spec.title,
       caseUrl: casePath(summary.id),
     };
 

@@ -1,4 +1,4 @@
-# URI APIs handle a lone UTF-16 surrogate differently
+# Why encodeURIComponent() throws URIError on a cut emoji
 
 `encodeURIComponent` throws `URIError` for a lone UTF-16 surrogate.
 `URLSearchParams` replaces it with `U+FFFD`, the replacement character, and
@@ -8,7 +8,9 @@ produces `q=%EF%BF%BD`.
 
 A search field might shorten a string with `slice(0, 1)` to keep only its first
 character. The bulb `💡` needs two UTF-16 units called a surrogate pair. Taking
-only the first leaves a high surrogate with no matching low surrogate.
+only the first leaves a high surrogate with no matching low surrogate. The
+bulb starts with `0xD83D`. The fixture also tests `0xD800` on its own. Both
+produce the same error when left unpaired.
 
 Run `node example.mjs` with Node.js 24+.
 

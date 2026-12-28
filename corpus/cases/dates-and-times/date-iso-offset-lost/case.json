@@ -1,0 +1,38 @@
+{
+  "id": "date-iso-offset-lost",
+  "title": "Why toISOString() changes the time and drops the offset",
+  "summary": "JavaScript Date stores an instant. toISOString() formats it in UTC with Z, so the original time zone offset cannot be recovered from the Date.",
+  "category": "dates-and-times",
+  "relatedCases": ["rfc3339-sort-different-offsets", "date-only-utc"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Date.prototype.toISOString",
+      "url": "https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-date.prototype.toisostring"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Date.parse",
+      "url": "https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-date.parse"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "Two clock readings for one flight departure, one with an explicit positive offset."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "383fb11e0644b0697f2f156183f21792f033fcdd6a987808d0c4173e1d04ff30"
+    }
+  }
+}

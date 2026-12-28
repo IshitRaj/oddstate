@@ -5,7 +5,9 @@
   "summary": "In Turkish, I becomes ı and İ becomes i. Use the same casing rule to build an index and search it.",
   "relatedCases": [
     "collator-base-sensitivity-by-locale",
-    "unicode-normalized-keys"
+    "unicode-normalized-keys",
+    "sqlite-like-unicode",
+    "string-uppercase-length"
   ],
   "references": [
     {

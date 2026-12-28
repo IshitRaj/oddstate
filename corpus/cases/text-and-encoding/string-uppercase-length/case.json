@@ -1,0 +1,38 @@
+{
+  "id": "string-uppercase-length",
+  "title": "Why uppercasing a word can change its length",
+  "summary": "JavaScript toUpperCase() can turn ß into SS. A match position in the uppercase string can point to a different letter in the original.",
+  "category": "text-and-encoding",
+  "relatedCases": ["turkish-locale-lowercase", "emoji-grapheme-length"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript: String.prototype.toUpperCase",
+      "url": "https://tc39.es/ecma262/multipage/text-processing.html#sec-string.prototype.touppercase"
+    },
+    {
+      "kind": "specification",
+      "title": "Unicode special casing data",
+      "url": "https://www.unicode.org/Public/UCD/latest/ucd/SpecialCasing.txt"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "A German street label followed by a house number."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "8f9564b5a9e2f0e15e7985d88271b62ef86d136264c351d1acb13365cdd416e8"
+    }
+  }
+}

@@ -5,7 +5,9 @@
   "category": "runtime-and-concurrency",
   "relatedCases": [
     "abort-signal-late-listener",
-    "fs-exclusive-create-competing-writes"
+    "fs-exclusive-create-competing-writes",
+    "promise-finally-rejection",
+    "promise-race-empty"
   ],
   "references": [
     {
@@ -14,10 +16,7 @@
       "url": "https://tc39.es/ecma262/2026/multipage/control-abstraction-objects.html#sec-performpromiseall"
     }
   ],
-  "compatibility": {
-    "runtime": "node",
-    "minimumMajor": 24
-  },
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
   "fixtures": [
     {
       "id": "input",

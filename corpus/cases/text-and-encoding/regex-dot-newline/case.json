@@ -1,0 +1,38 @@
+{
+  "id": "regex-dot-newline",
+  "title": "Why a JavaScript regex with m still stops at a newline",
+  "summary": "The multiline flag changes ^ and $. Use the dotAll flag s when a dot must match line breaks inside the text.",
+  "category": "text-and-encoding",
+  "relatedCases": ["string-split-captures"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Regular expression atoms",
+      "url": "https://tc39.es/ecma262/multipage/text-processing.html#sec-compileatom"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Regular expression assertions",
+      "url": "https://tc39.es/ecma262/multipage/text-processing.html#sec-compileassertion"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "A two-line note between opening and closing markers."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "e1a6619ddac0298bc11208e08b53866f9416086b493a65156418cec3469964a6"
+    }
+  }
+}

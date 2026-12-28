@@ -24,7 +24,8 @@ export default function GuidesIndexPage() {
             </span>
           </h1>
           <p className={styles.intro}>
-            Short reads connecting edge cases with practical ways to test them.
+            Learn how to test dates, Unicode, JSON and SQL with examples you can
+            run.
           </p>
           <div className={styles.headerRule} aria-hidden="true" />
         </header>

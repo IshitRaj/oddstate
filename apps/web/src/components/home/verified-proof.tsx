@@ -10,7 +10,7 @@ interface MatrixCell {
   isDomainLead: boolean;
 }
 
-const matrixColumns = 10;
+const matrixColumns = 15;
 
 function buildVerificationMatrix(
   domainCounts: readonly number[],
@@ -45,7 +45,6 @@ export function VerifiedProof({ proof }: { proof: VerifiedProofData }) {
       aria-labelledby="verified-title"
     >
       <div className={styles.inner}>
-        {/* Architectural Charcoal proof plate anchoring the 80 passing reproducers and runtime record */}
         <figure
           className={styles.proofPlate}
           data-reveal-item=""
@@ -64,7 +63,7 @@ export function VerifiedProof({ proof }: { proof: VerifiedProofData }) {
             <div className={styles.plateStatus}>
               <span className={styles.statusTitle}>
                 <span className={styles.statusPip} aria-hidden="true" />
-                <span>Passing reproducers</span>
+                <span>Passing tests</span>
               </span>
               <span className={styles.statusSub}>
                 {proof.domainCount} domains verified
@@ -72,8 +71,11 @@ export function VerifiedProof({ proof }: { proof: VerifiedProofData }) {
             </div>
           </div>
 
-          {/* Complete 10 × 8 matrix: every single corpus case standing verified, domain leads marked in Pure White */}
-          <div className={styles.matrix} aria-hidden="true">
+          <div
+            className={styles.matrix}
+            style={{ ["--matrix-columns" as string]: matrixColumns }}
+            aria-hidden="true"
+          >
             {matrixCells.map((cell) => (
               <span
                 key={`cell-${cell.index}`}
@@ -115,8 +117,8 @@ export function VerifiedProof({ proof }: { proof: VerifiedProofData }) {
             </h2>
 
             <p className={styles.summary}>
-              Nothing is taken on trust. Every case runs and cites its
-              specification.
+              Run the test yourself and check the result against the original
+              sources.
             </p>
           </header>
 

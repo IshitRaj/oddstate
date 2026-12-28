@@ -1,4 +1,4 @@
-# path.join() and path.resolve() handle a later absolute segment differently
+# Node.js path.join() vs path.resolve() with absolute paths
 
 `path.posix.join("/imports/staged", "/archive/report.csv")` keeps the staging
 directory. `path.posix.resolve` with the same arguments returns

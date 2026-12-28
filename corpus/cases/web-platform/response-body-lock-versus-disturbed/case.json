@@ -2,10 +2,11 @@
   "id": "response-body-lock-versus-disturbed",
   "category": "web-platform",
   "title": "Why Response.text() can fail when bodyUsed is false",
-  "summary": "A reader locks the body before it reads anything. Releasing an unused reader lets another component read the body.",
+  "summary": "A reader can lock a Fetch response while bodyUsed is still false. Release the unused reader before calling response.text().",
   "relatedCases": [
     "readable-stream-tee-cancellation",
-    "response-json-no-content"
+    "response-json-no-content",
+    "response-clone-after-read"
   ],
   "references": [
     {

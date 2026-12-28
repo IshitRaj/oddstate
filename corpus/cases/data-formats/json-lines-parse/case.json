@@ -1,0 +1,38 @@
+{
+  "id": "json-lines-parse",
+  "title": "Why JSON.parse() fails on the second line of a JSONL file",
+  "summary": "JSON.parse() accepts one JSON value. JSON Lines stores one value per line, so parse each complete record separately.",
+  "category": "data-formats",
+  "relatedCases": ["json-parse-trailing-comma", "csv-quoted-newline"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "JSON Lines format",
+      "url": "https://jsonlines.org/"
+    },
+    {
+      "kind": "specification",
+      "title": "RFC 8259, JSON grammar",
+      "url": "https://www.rfc-editor.org/rfc/rfc8259#section-2"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "A JSON Lines string with two records, an escaped newline and a final newline."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "c9aebd9d643ffdc1794edc57e050ad2e44c3b89f12a6bf2cd371651b35b3117e"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "path-relative-empty",
+  "title": "Why path.relative() returns an empty string",
+  "summary": "Node.js returns an empty string when both paths resolve to the same place in the path tree. Use a dot if a tool needs a visible argument.",
+  "category": "filesystem-and-paths",
+  "relatedCases": ["path-join-versus-resolve-root"],
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "Node.js: path.relative",
+      "url": "https://nodejs.org/docs/latest-v24.x/api/path.html#pathrelativefrom-to"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "A workspace and an equivalent path containing a redundant segment."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "ead97338bccfd4db824cd8e7d3fbbb1d56b3c656b7e9ad77ece61c02996c0213"
+    }
+  }
+}

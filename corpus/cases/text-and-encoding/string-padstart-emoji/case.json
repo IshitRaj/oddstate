@@ -1,0 +1,38 @@
+{
+  "id": "string-padstart-emoji",
+  "title": "How padStart() can split an emoji in half",
+  "summary": "JavaScript padStart() measures UTF-16 code units. If only one unit fits, it can insert an incomplete character before the original string.",
+  "category": "text-and-encoding",
+  "relatedCases": ["emoji-grapheme-length", "uri-encoding-lone-surrogate"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript: String.prototype.padStart",
+      "url": "https://tc39.es/ecma262/multipage/text-processing.html#sec-string.prototype.padstart"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMAScript: StringPad",
+      "url": "https://tc39.es/ecma262/multipage/text-processing.html#sec-stringpad"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "A one-digit badge and a two-unit star used as padding."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "f23b665c5899c4c3207a9e708fc3b94c1f44a0be77d181ca93eae2c89e297705"
+    }
+  }
+}

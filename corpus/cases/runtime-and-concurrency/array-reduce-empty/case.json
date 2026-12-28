@@ -1,0 +1,33 @@
+{
+  "id": "array-reduce-empty",
+  "title": "Why reduce() throws on an empty array",
+  "summary": "Without an initial value, Array.reduce() takes the first available item as its starting point. An empty array has no such item.",
+  "category": "runtime-and-concurrency",
+  "relatedCases": ["array-every-empty", "sqlite-sum-empty-is-null"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Array.prototype.reduce",
+      "url": "https://tc39.es/ecma262/multipage/indexed-collections.html#sec-array.prototype.reduce"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "Two prices that both fall below a minimum order value."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "ea9384e40ebffd860b22ddef1fe7778cdb38a86ac031d0149fdf863cc6d4c03e"
+    }
+  }
+}

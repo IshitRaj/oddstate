@@ -1,0 +1,42 @@
+{
+  "id": "regex-test-lastindex",
+  "title": "Why JavaScript RegExp.test() alternates true and false",
+  "summary": "A regex with the global flag remembers lastIndex between test() calls. Reusing it can reject the same input on every second call.",
+  "category": "text-and-encoding",
+  "relatedCases": [
+    "regex-word-boundary-accented-letter",
+    "regex-dot-newline",
+    "string-replace-dollar"
+  ],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript: RegExpBuiltinExec",
+      "url": "https://tc39.es/ecma262/multipage/text-processing.html#sec-regexpbuiltinexec"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMAScript: RegExp.prototype.test",
+      "url": "https://tc39.es/ecma262/multipage/text-processing.html#sec-regexp.prototype.test"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "Three checks of the same ticket number with one shared pattern."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "b38f21802590cb6f09fa3292f8d1b4c377e426d4b518b7a346fed018f6e107ba"
+    }
+  }
+}

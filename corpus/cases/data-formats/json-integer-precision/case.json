@@ -1,7 +1,7 @@
 {
   "id": "json-integer-precision",
   "title": "Why JSON.parse() changes large integer IDs",
-  "summary": "Distinct JSON numbers can become the same JavaScript Number outside the safe integer range. Decimal strings preserve large IDs before rounding occurs.",
+  "summary": "JSON.parse() can round two large IDs to the same JavaScript number. Send the IDs as decimal strings to keep every digit.",
   "category": "data-formats",
   "relatedCases": [
     "sqlite-numeric-affinity-leading-zero",

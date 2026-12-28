@@ -1,8 +1,8 @@
 {
   "id": "filehandle-writefile-leaves-tail",
   "category": "filesystem-and-paths",
-  "title": "Why FileHandle.writeFile() can leave old text at the end",
-  "summary": "A shorter write with r+ can leave invalid JSON. To replace a document, writeFile() with a path clears the file first by default.",
+  "title": "Why FileHandle.writeFile() leaves old bytes at the end",
+  "summary": "A shorter write to a file opened with r+ can leave broken JSON. Writing to the path with the default writeFile() options truncates the file first.",
   "relatedCases": [
     "truncate-extends-with-zeroes",
     "filehandle-readfile-current-position"

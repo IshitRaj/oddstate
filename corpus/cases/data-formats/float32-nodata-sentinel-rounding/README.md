@@ -1,4 +1,4 @@
-# Why a Float32 no-data value can slip through a filter
+# Why a Float32 filter can keep a missing pixel
 
 A missing pixel can pass through a filter because the number in the JSON
 metadata gets rounded when stored in 32 bits. If the file reserves that rounded

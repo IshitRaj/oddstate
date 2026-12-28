@@ -5,39 +5,39 @@ export const siteUrl = "https://oddstate.dev";
 type SharingImage = "site" | "cases" | "guides";
 
 const sharingImages = {
-  site: { url: "/share/oddstate.png", alt: "Oddstate — Software edge cases" },
-  cases: { url: "/share/cases.png", alt: "Oddstate — Reproducible edge cases" },
+  site: { url: "/share/oddstate.png", alt: "Oddstate | Software edge cases" },
+  cases: { url: "/share/cases.png", alt: "Oddstate | Reproducible edge cases" },
   guides: {
     url: "/share/guides.png",
-    alt: "Oddstate — Guides for testing edge cases",
+    alt: "Oddstate | Guides for testing edge cases",
   },
 } satisfies Record<SharingImage, { url: string; alt: string }>;
 
 export const staticPages = {
   "/": {
-    title: "Software edge cases and test fixtures",
+    title: "Software edge cases explained with tests and fixtures",
     description:
-      "Explore reproducible software edge cases, learn why they happen, and download exact test fixtures for your own regression tests.",
+      "Find out why JavaScript, SQLite and web APIs behave unexpectedly. Run small examples and download the inputs for your own tests.",
   },
   "/about": {
-    title: "About the software edge case corpus",
+    title: "About Oddstate and its test fixtures",
     description:
-      "Learn how Oddstate connects software specifications, reproducible tests, and reusable fixtures in an open-source reference.",
+      "See how Oddstate explains software bugs and unexpected results with runnable examples, original sources and open licences.",
   },
   "/contribute": {
     title: "Contribute a software edge case",
     description:
-      "Share a software edge case with Oddstate. Start with a small input, explain the behavior, and add a runnable test.",
+      "Share a software edge case with Oddstate. Start with a small input, explain the behaviour, and add a runnable test.",
   },
   "/explore": {
-    title: "Explore software edge cases",
+    title: "Find edge cases by API, error or symptom",
     description:
-      "Find verified edge cases by API, error, or symptom. Browse dates, Unicode, data formats, databases, and other software boundaries.",
+      "Search examples of JavaScript errors, SQL queries, date changes, Unicode, file paths and HTTP responses. Each case includes a runnable test.",
   },
   "/guides": {
     title: "Guides to testing software edge cases",
     description:
-      "Learn to test tricky behavior in dates, time zones, Unicode, parsers, and SQL with examples you can turn into regression tests.",
+      "Turn unexpected results into regression tests for dates, time zones, Unicode, JSON, CSV and SQL.",
     image: "guides",
   },
   "/tools": {
@@ -56,12 +56,12 @@ export const staticPages = {
       "Install the Oddstate CLI from npm to search software edge cases offline, check verification evidence, and export exact fixture bytes.",
   },
   "/tools/core": {
-    title: "JavaScript and TypeScript core library",
+    title: "Use @oddstate/core in JavaScript and TypeScript",
     description:
       "Use @oddstate/core to look up cases and load exact fixtures in JavaScript or TypeScript. The library includes a browser search entry point.",
   },
   "/tools/fixtures": {
-    title: "Download software test fixtures",
+    title: "Download JSON, text and binary test fixtures",
     description:
       "Inspect and download original JSON, text, and binary fixtures from verified Oddstate cases, with their exact bytes preserved.",
     image: "cases",

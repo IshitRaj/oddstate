@@ -1,8 +1,8 @@
 {
   "id": "sqlite-wal-read-snapshot",
   "category": "databases",
-  "title": "A SQLite WAL reader can keep seeing old data after a writer commits",
-  "summary": "An open read transaction in SQLite WAL mode sees its original snapshot until it ends. Another connection can commit changes in the meantime.",
+  "title": "Why SQLite still shows old data after a commit",
+  "summary": "In WAL mode, an open read transaction keeps the same view of the database. Start a new transaction to see changes committed by another connection.",
   "relatedCases": ["sqlite-returning-before-after-trigger"],
   "references": [
     {

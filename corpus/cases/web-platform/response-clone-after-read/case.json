@@ -1,0 +1,41 @@
+{
+  "id": "response-clone-after-read",
+  "title": "Why Response.clone() throws after reading the body",
+  "summary": "Cloning a Fetch response after text() or json() has consumed it throws a TypeError. Clone first if two readers need the body.",
+  "category": "web-platform",
+  "relatedCases": [
+    "response-body-lock-versus-disturbed",
+    "readable-stream-tee-cancellation"
+  ],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "Fetch Standard, cloning a Response",
+      "url": "https://fetch.spec.whatwg.org/#dom-response-clone"
+    },
+    {
+      "kind": "specification",
+      "title": "Streams Standard, tee",
+      "url": "https://streams.spec.whatwg.org/#rs-tee"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "A small JSON response used by a parser and a diagnostic logger."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "f3b2e0471f8b1b0311b3b2f7d4a3a2104ad2a0b2bb3467da682ab10a027f8434"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "promise-finally-rejection",
+  "title": "Why Promise.finally() can hide the original error",
+  "summary": "A throw or rejection inside finally() replaces the earlier outcome. A normal return leaves the original value or error alone.",
+  "category": "runtime-and-concurrency",
+  "relatedCases": ["promise-all-rejection-side-effects"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Promise.prototype.finally",
+      "url": "https://tc39.es/ecma262/multipage/control-abstraction-objects.html#sec-promise.prototype.finally"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "Different failures for a failed import and its cleanup step."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "15b50b4d6708a7a24e14d65952807c013988dc1b027cdb0ddb47e7500fabc42f"
+    }
+  }
+}

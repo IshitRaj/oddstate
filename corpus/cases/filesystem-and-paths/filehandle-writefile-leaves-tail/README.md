@@ -1,4 +1,4 @@
-# Why FileHandle.writeFile() can leave old text at the end
+# Why FileHandle.writeFile() leaves old bytes at the end
 
 Writing shorter JSON through a handle opened with `r+` can leave the end of the
 old document behind. The `r+` flag opens an existing file for reading and

@@ -1,7 +1,7 @@
 {
   "id": "fetch-redirect-post-method",
-  "title": "Fetch turns a POST into GET on 303 and preserves it on 307",
-  "summary": "The redirect status determines whether Fetch drops the original body or sends the POST again to the redirected URL.",
+  "title": "Why Fetch changes POST to GET after a 303 redirect",
+  "summary": "A 303 redirect turns a POST into a GET and drops the request body. A 307 redirect keeps the POST method and body.",
   "category": "web-platform",
   "relatedCases": ["fetch-http-error", "formdata-blob-filename"],
   "references": [

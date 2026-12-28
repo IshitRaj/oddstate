@@ -1,0 +1,33 @@
+{
+  "id": "string-split-limit",
+  "title": "Why split() with a limit drops the rest of the string",
+  "summary": "In JavaScript, split(\"=\", 2) stops after two pieces. To keep everything after the first equals sign, find its index and slice the string.",
+  "category": "text-and-encoding",
+  "relatedCases": ["string-split-captures"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript: String.prototype.split",
+      "url": "https://tc39.es/ecma262/multipage/text-processing.html#sec-string.prototype.split"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "A setting whose value contains another equals sign."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "26c860140ff30c80ec0c7967d3445cac84066feda8a801694b474e83709d3a28"
+    }
+  }
+}

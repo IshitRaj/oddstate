@@ -1,4 +1,4 @@
-# fs.truncate() can grow a file and fill the new bytes with zeros
+# Why fs.truncate() can make a file larger
 
 `truncate(path, 8)` extends a four-byte file to eight bytes. The argument
 specifies the final size. Reading the four new bytes gives zeros.

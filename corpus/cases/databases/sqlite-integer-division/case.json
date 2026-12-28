@@ -1,0 +1,33 @@
+{
+  "id": "sqlite-integer-division",
+  "title": "Why SQLite returns 0 for 3 divided by 4",
+  "summary": "SQLite drops the fraction when both operands are integers. Convert one operand to REAL before dividing to get 0.75.",
+  "category": "databases",
+  "relatedCases": ["sqlite-numeric-affinity-leading-zero"],
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "SQLite: Arithmetic operators",
+      "url": "https://www.sqlite.org/lang_expr.html"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "query",
+      "file": "query.txt",
+      "format": "text",
+      "role": "input",
+      "description": "Compare three ways to calculate the fraction of completed tasks."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "68e2cd9dedf615a9df173ca7a87aae9b2fa43c2c93f2946e8e84ef531aa91b9e"
+    }
+  }
+}

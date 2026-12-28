@@ -1,0 +1,36 @@
+{
+  "id": "url-default-port",
+  "title": "Why URL.port is empty even when the URL says 443",
+  "summary": "JavaScript drops the default port when parsing an HTTPS URL. Use origin for comparisons and keep the input if the spelling matters.",
+  "category": "web-platform",
+  "relatedCases": ["url-idna-unicode-hostname"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "URL Standard, port parsing",
+      "url": "https://url.spec.whatwg.org/#port-state"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "HTTPS addresses with the default port, no port and a custom port."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "e9454e094a94a061a4b5f9ba674848ac22752bdc36848bca84035d0017ab2273"
+    }
+  }
+}

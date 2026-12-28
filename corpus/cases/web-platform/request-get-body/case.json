@@ -1,0 +1,33 @@
+{
+  "id": "request-get-body",
+  "title": "Why a Fetch GET request with a body throws a TypeError",
+  "summary": "The Fetch Request constructor rejects a body on GET or HEAD, even an empty string. Put simple read filters in the query string.",
+  "category": "web-platform",
+  "relatedCases": ["fetch-http-error", "url-params-double-encoding"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "Fetch Standard, Request constructor",
+      "url": "https://fetch.spec.whatwg.org/#dom-request"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "A search URL and a term for a local Request. No network access is needed."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "fae76de258991ba1614a02d3bd95b30673a2d5cca0064175878687ae30b719e3"
+    }
+  }
+}

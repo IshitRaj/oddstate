@@ -1,4 +1,4 @@
-# Windows mode converts a hosted file URL to a UNC path
+# Why fileURLToPath() rejects a network path on POSIX
 
 Node can turn `file://nas/exports/orders.csv` into `\\nas\exports\orders.csv` in
 Windows mode. In POSIX mode, used on systems such as Linux, the same remote host

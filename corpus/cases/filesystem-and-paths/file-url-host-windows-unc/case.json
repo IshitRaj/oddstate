@@ -1,7 +1,7 @@
 {
   "id": "file-url-host-windows-unc",
   "category": "filesystem-and-paths",
-  "title": "Windows mode converts a hosted file URL to a UNC path",
+  "title": "Why fileURLToPath() rejects a network path on POSIX",
   "summary": "fileURLToPath() converts a hosted file URL to a Windows network path and rejects the same URL in POSIX mode.",
   "relatedCases": ["file-url-reserved-filename", "windows-drive-relative-path"],
   "references": [

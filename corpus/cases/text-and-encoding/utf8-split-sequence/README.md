@@ -1,4 +1,4 @@
-# Why TextDecoder can lose a UTF-8 character split across chunks
+# Why TextDecoder breaks UTF-8 characters between chunks
 
 Decoding two chunks separately can turn `A💡B` into `A���B` even when all the
 UTF-8 bytes arrived. Use one `TextDecoder` with `stream: true` and finish with

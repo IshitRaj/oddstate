@@ -1,11 +1,12 @@
 {
   "id": "utf8-split-sequence",
-  "title": "Why TextDecoder can lose a UTF-8 character split across chunks",
-  "summary": "Streaming keeps a character intact across a byte boundary where separate decodes insert replacement characters.",
+  "title": "Why TextDecoder breaks UTF-8 characters between chunks",
+  "summary": "Use one TextDecoder with stream set to true, then call decode() to finish. Decoding each chunk alone can turn one emoji into replacement characters.",
   "category": "text-and-encoding",
   "relatedCases": [
     "textencoder-encodeinto-partial-scalar",
-    "read-stream-inclusive-end"
+    "read-stream-inclusive-end",
+    "response-text-charset"
   ],
   "references": [
     {
@@ -19,10 +20,7 @@
       "url": "https://encoding.spec.whatwg.org/#utf-8-decoder"
     }
   ],
-  "compatibility": {
-    "runtime": "node",
-    "minimumMajor": 24
-  },
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
   "fixtures": [
     {
       "id": "first-chunk",

@@ -1,0 +1,38 @@
+{
+  "id": "url-search-params-full-url",
+  "title": "Why URLSearchParams.get() misses the first parameter",
+  "summary": "URLSearchParams expects a query string. Passing a full URL makes the address part of the first key. Parse the URL first.",
+  "category": "web-platform",
+  "relatedCases": ["form-query-repeated-keys"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "URLSearchParams constructor",
+      "url": "https://url.spec.whatwg.org/#dom-urlsearchparams-urlsearchparams"
+    },
+    {
+      "kind": "specification",
+      "title": "URL searchParams",
+      "url": "https://url.spec.whatwg.org/#dom-url-searchparams"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "A product address with two query parameters and a fragment."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "06a3da3a4f33206e84173bb79316bf089334fa2f72b49f919d5b811138837f12"
+    }
+  }
+}

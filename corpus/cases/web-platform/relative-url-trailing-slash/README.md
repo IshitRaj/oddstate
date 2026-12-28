@@ -1,4 +1,4 @@
-# new URL() drops the last base segment without a trailing slash
+# Why new URL() drops the last part of a base path
 
 `new URL("users", "https://example.com/api/v1")` gives
 `https://example.com/api/users`. Add a trailing slash to the base to keep `v1`

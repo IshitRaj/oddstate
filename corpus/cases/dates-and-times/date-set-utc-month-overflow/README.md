@@ -1,4 +1,4 @@
-# Date.setUTCMonth() can skip February
+# Why Date.setUTCMonth() skips February
 
 Calling `setUTCMonth(1)` on 31 January 2023 gives 3 March. JavaScript numbers
 months from zero, so `1` means February. Without a second argument, the method

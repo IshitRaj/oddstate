@@ -1,8 +1,8 @@
 {
   "id": "float32-nodata-sentinel-rounding",
   "category": "data-formats",
-  "title": "Why a Float32 no-data value can slip through a filter",
-  "summary": "A missing pixel can survive an equality check when the JSON marker and the stored sample use different precision.",
+  "title": "Why a Float32 filter can keep a missing pixel",
+  "summary": "A no-data marker from JSON can round to a different number in Float32 storage. Compare both values at the same precision.",
   "relatedCases": ["json-integer-precision"],
   "references": [
     {

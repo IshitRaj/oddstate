@@ -1,8 +1,8 @@
 {
   "id": "utf8-bom-textdecoder",
   "category": "text-and-encoding",
-  "title": "TextDecoder strips a leading UTF-8 BOM by default",
-  "summary": "Setting ignoreBOM to true retains U+FEFF in decoded text, which can cause JSON.parse() to reject the result.",
+  "title": "Why TextDecoder keeps the BOM with ignoreBOM set to true",
+  "summary": "TextDecoder removes a leading UTF-8 byte order mark by default. Setting ignoreBOM to true keeps U+FEFF and can break JSON.parse().",
   "relatedCases": ["trim-versus-unicode-white-space", "utf8-split-sequence"],
   "references": [
     {
@@ -21,10 +21,7 @@
       "url": "https://tc39.es/ecma262/2026/multipage/structured-data.html#sec-json.parse"
     }
   ],
-  "compatibility": {
-    "runtime": "node",
-    "minimumMajor": 24
-  },
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
   "verification": {
     "evidence": {
       "date": "2026-12-02",

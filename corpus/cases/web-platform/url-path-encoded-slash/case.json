@@ -1,0 +1,38 @@
+{
+  "id": "url-path-encoded-slash",
+  "title": "Why decoding a URL path can add an extra segment",
+  "summary": "A path segment can contain %2F as data. Split the encoded pathname before decoding each segment to keep a slash inside a label.",
+  "category": "web-platform",
+  "relatedCases": ["url-params-double-encoding"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "URL path serialisation",
+      "url": "https://url.spec.whatwg.org/#url-path-serializer"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMAScript decodeURIComponent",
+      "url": "https://tc39.es/ecma262/multipage/global-object.html#sec-decodeuricomponent-encodeduricomponent"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "A single catalogue label containing a slash encoded as %2F."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "442b758a54b41c9b02979980fb6faf5fe5baa54a6ebb5684df91bffc45ff5792"
+    }
+  }
+}

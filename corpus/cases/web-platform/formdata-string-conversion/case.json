@@ -1,0 +1,41 @@
+{
+  "id": "formdata-string-conversion",
+  "title": "Why FormData sends false as a truthy string",
+  "summary": "A text field in FormData holds a string. The value \"false\" is non-empty, so Boolean() treats it as true. Compare the allowed values explicitly.",
+  "category": "web-platform",
+  "relatedCases": ["formdata-blob-filename"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "XMLHttpRequest Standard, FormData",
+      "url": "https://xhr.spec.whatwg.org/#interface-formdata"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMAScript ToBoolean",
+      "url": "https://tc39.es/ecma262/multipage/abstract-operations.html#sec-toboolean"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "A false notification setting converted to a string for a form field."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "e0c25da8c31396c258fc1d309b637052c9118c7426513e16e065877993dbeb59"
+    }
+  }
+}

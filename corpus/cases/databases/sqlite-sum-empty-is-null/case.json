@@ -5,7 +5,8 @@
   "summary": "SQLite SUM() returns NULL when there are no non-NULL inputs. TOTAL() returns the floating-point value 0.0.",
   "relatedCases": [
     "sqlite-left-join-count-star",
-    "sqlite-window-default-frame-peers"
+    "sqlite-window-default-frame-peers",
+    "sqlite-union-duplicates"
   ],
   "references": [
     {

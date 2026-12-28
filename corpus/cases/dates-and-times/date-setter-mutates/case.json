@@ -1,0 +1,38 @@
+{
+  "id": "date-setter-mutates",
+  "title": "Why changing one JavaScript Date changes another",
+  "summary": "Assigning a Date to a new variable shares the same object. Date setters change it in place and return a timestamp in milliseconds.",
+  "category": "dates-and-times",
+  "relatedCases": ["date-set-utc-month-overflow"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Date.prototype.setUTCDate",
+      "url": "https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-date.prototype.setutcdate"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Date constructor",
+      "url": "https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-date-constructor"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "The start of a one-day booking in UTC."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "72c141213bc2c8a46985d9c9a8e5d3c78961627e4230758b7d82789248bc0a1b"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "sqlite-cast-integer-prefix",
+  "title": "Why SQLite casts '12kg' to 12 without an error",
+  "summary": "CAST AS INTEGER reads a numeric prefix and ignores trailing text. An invalid quantity can even turn into zero.",
+  "category": "databases",
+  "relatedCases": ["sqlite-integer-division"],
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "SQLite: CAST expressions",
+      "url": "https://www.sqlite.org/lang_expr.html"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "query",
+      "file": "query.txt",
+      "format": "text",
+      "role": "input",
+      "description": "Two malformed quantities and a genuine zero, converted to integers."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "68fb7584c25e11168c34a856d5365f258f356d6aa0b4236af9d13242923a523f"
+    }
+  }
+}

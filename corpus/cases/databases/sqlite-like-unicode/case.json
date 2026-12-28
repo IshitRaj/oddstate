@@ -1,0 +1,33 @@
+{
+  "id": "sqlite-like-unicode",
+  "title": "Why SQLite LIKE misses non-ASCII capital letters",
+  "summary": "SQLite’s built-in LIKE matches a and A by default, but treats æ and Æ as different letters. Test non-ASCII searches separately.",
+  "category": "databases",
+  "relatedCases": ["turkish-locale-lowercase"],
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "SQLite: LIKE and Unicode case folding",
+      "url": "https://www.sqlite.org/lang_expr.html"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "query",
+      "file": "query.txt",
+      "format": "text",
+      "role": "input",
+      "description": "Compare two name prefixes using SQLite’s default LIKE operator."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "dd20056c1726f1213cf5dd2aa14151a3d8613a16bbac2622ff5801c23c0a85fb"
+    }
+  }
+}
