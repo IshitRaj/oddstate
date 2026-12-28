@@ -5,7 +5,8 @@
   "summary": "An undefined object property disappears from JSON, while an undefined array entry becomes null.",
   "relatedCases": [
     "json-reviver-deletes-array-slot",
-    "json-merge-patch-replaces-arrays"
+    "json-merge-patch-replaces-arrays",
+    "json-replacer-nested-keys"
   ],
   "references": [
     {
@@ -19,10 +20,7 @@
       "url": "https://tc39.es/ecma262/2026/multipage/structured-data.html#sec-serializejsonobject"
     }
   ],
-  "compatibility": {
-    "runtime": "node",
-    "minimumMajor": 24
-  },
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
   "verification": {
     "evidence": {
       "date": "2026-12-02",

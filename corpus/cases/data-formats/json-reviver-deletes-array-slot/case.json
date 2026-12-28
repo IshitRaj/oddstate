@@ -1,9 +1,13 @@
 {
   "id": "json-reviver-deletes-array-slot",
   "category": "data-formats",
-  "title": "A JSON.parse() reviver can leave a hole in an array",
-  "summary": "Returning undefined from the reviver deletes an array property while preserving the length and later indices.",
-  "relatedCases": ["json-stringify-undefined", "json-duplicate-keys"],
+  "title": "Why a JSON.parse() reviver leaves an empty array slot",
+  "summary": "Returning undefined from a reviver removes a value. The array keeps its length and later items keep their positions.",
+  "relatedCases": [
+    "json-stringify-undefined",
+    "json-duplicate-keys",
+    "array-map-empty-slots"
+  ],
   "references": [
     {
       "kind": "specification",
@@ -16,10 +20,7 @@
       "url": "https://tc39.es/ecma262/2026/multipage/indexed-collections.html#sec-array.prototype.map"
     }
   ],
-  "compatibility": {
-    "runtime": "node",
-    "minimumMajor": 24
-  },
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
   "fixtures": [
     {
       "id": "queue-json",

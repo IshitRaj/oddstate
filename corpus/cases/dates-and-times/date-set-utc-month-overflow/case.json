@@ -1,9 +1,9 @@
 {
   "id": "date-set-utc-month-overflow",
   "category": "dates-and-times",
-  "title": "Date.setUTCMonth() can skip February",
-  "summary": "Changing January 31 to February retains the day of the month and rolls into March.",
-  "relatedCases": ["calendar-day-across-dst"],
+  "title": "Why Date.setUTCMonth() skips February",
+  "summary": "Changing the month on 31 January keeps the day number. JavaScript carries the extra days into March.",
+  "relatedCases": ["calendar-day-across-dst", "date-utc-month-index"],
   "references": [
     {
       "kind": "specification",
@@ -16,10 +16,7 @@
       "url": "https://tc39.es/ecma262/2026/multipage/numbers-and-dates.html#sec-makeday"
     }
   ],
-  "compatibility": {
-    "runtime": "node",
-    "minimumMajor": 24
-  },
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
   "verification": {
     "evidence": {
       "date": "2026-12-02",

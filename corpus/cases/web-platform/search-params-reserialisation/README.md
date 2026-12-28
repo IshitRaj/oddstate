@@ -1,4 +1,4 @@
-# URLSearchParams.sort() can reserialise %20 as +
+# Why URLSearchParams.sort() changes %20 to +
 
 `url.searchParams.sort()` can change `?q=red%20tea` to `?q=red+tea`. The search
 term stays `red tea`.

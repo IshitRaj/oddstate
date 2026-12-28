@@ -1,8 +1,8 @@
 {
   "id": "truncate-extends-with-zeroes",
   "category": "filesystem-and-paths",
-  "title": "fs.truncate() can grow a file and fill the new bytes with zeros",
-  "summary": "A requested length larger than the current file extends it with readable zero bytes, while a shorter length removes trailing bytes.",
+  "title": "Why fs.truncate() can make a file larger",
+  "summary": "In Node.js, setting a file length beyond its current end adds zero bytes. A shorter length cuts off the remaining data.",
   "relatedCases": [
     "filehandle-writefile-leaves-tail",
     "hard-link-shares-in-place-writes"

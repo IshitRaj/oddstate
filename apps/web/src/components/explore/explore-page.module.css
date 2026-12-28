@@ -673,22 +673,8 @@
   color: var(--color-iris);
 }
 
-.caseSummary {
+.page:not([data-search-error]) .searchError {
   display: none;
-  color: var(--color-muted);
-  font-size: 15px;
-  line-height: 1.65;
-  margin-top: 16px;
-  max-width: 60ch;
-}
-
-.page[data-random="true"] .caseSummary {
-  display: block;
-}
-
-.page[data-random="true"] .caseList {
-  grid-template-columns: 1fr;
-  max-width: 760px;
 }
 
 /* The domain is already stated above the list while filtered. */
@@ -792,10 +778,6 @@
   transform: translateY(18px);
 }
 
-.caseList > li[data-reveal="armed"] .caseSummary {
-  opacity: 0;
-}
-
 .caseList > li[data-reveal="armed"] .caseLink > svg {
   opacity: 0;
   transform: translate(-10px, 8px) scale(0.85);
@@ -815,10 +797,6 @@
 
 .caseList > li[data-reveal="visible"] .caseTitle {
   animation: exploreCaseTitleUnmask 580ms 120ms var(--ease-out) backwards;
-}
-
-.caseList > li[data-reveal="visible"] .caseSummary {
-  animation: exploreCasePrint 520ms 190ms var(--ease-out) backwards;
 }
 
 .caseList > li[data-reveal="visible"] .caseLink > svg {

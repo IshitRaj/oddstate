@@ -1,0 +1,36 @@
+{
+  "id": "promise-all-order",
+  "title": "Why Promise.all() returns results in input order",
+  "summary": "Promise.all() keeps each result in its original position even when a later job finishes first. Track completion separately if you need the order of arrival.",
+  "category": "runtime-and-concurrency",
+  "relatedCases": ["promise-all-rejection-side-effects", "promise-any-errors"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript: PerformPromiseAll",
+      "url": "https://tc39.es/ecma262/multipage/control-abstraction-objects.html#sec-performpromiseall"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "A slow cover image and a fast thumbnail listed in that order."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "b1e79c903ccd812e3523fab43be356a06ffe0cb2cc117eb3da981f352dab6805"
+    }
+  }
+}

@@ -1,4 +1,4 @@
-# Why csv-parse can lose an extra field in a row
+# Why csv-parse drops extra columns from a row
 
 With an `id,note` header, `csv-parse` can accept a third field and then discard
 it. This happens when `relax_column_count` allows uneven rows and `columns` maps

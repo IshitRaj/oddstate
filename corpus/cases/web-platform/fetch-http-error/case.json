@@ -50,5 +50,9 @@
       "description": "Status, ok flag and body for the fulfilled Response, and the rejection type for the network failure."
     }
   ],
-  "relatedCases": ["response-json-no-content", "relative-url-trailing-slash"]
+  "relatedCases": [
+    "response-json-no-content",
+    "relative-url-trailing-slash",
+    "request-get-body"
+  ]
 }

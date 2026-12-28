@@ -46,6 +46,7 @@
 
 /* Expressive editorial case header */
 .header {
+  overflow-wrap: anywhere;
   display: flex;
   flex-direction: column;
   gap: 14px;

@@ -1,9 +1,13 @@
 {
   "id": "uri-encoding-lone-surrogate",
   "category": "text-and-encoding",
-  "title": "URI APIs handle a lone UTF-16 surrogate differently",
+  "title": "Why encodeURIComponent() throws URIError on a cut emoji",
   "summary": "encodeURIComponent() throws URIError for an unpaired surrogate. URLSearchParams converts the same input to U+FFFD before percent encoding.",
-  "relatedCases": ["emoji-grapheme-length", "utf8-split-sequence"],
+  "relatedCases": [
+    "emoji-grapheme-length",
+    "utf8-split-sequence",
+    "string-padstart-emoji"
+  ],
   "references": [
     {
       "kind": "specification",
@@ -43,11 +47,11 @@
   ],
   "verification": {
     "evidence": {
-      "date": "2026-12-02",
+      "date": "2026-12-27",
       "nodeVersion": "24.22.3",
       "platform": "darwin",
       "architecture": "arm64",
-      "scenarioHash": "bc21b3adc9876580d8457ec390d1a71ea0610e054f4ae28290704cf61e477336"
+      "scenarioHash": "86ec74805dced3ec1716301e6427217e236f492f448772bb35fb51a4e5bb6f2b"
     }
   }
 }

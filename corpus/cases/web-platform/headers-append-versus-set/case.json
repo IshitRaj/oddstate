@@ -1,0 +1,33 @@
+{
+  "id": "headers-append-versus-set",
+  "title": "Why Headers.append() keeps the old header value",
+  "summary": "Fetch Headers treats names as case-insensitive. append() adds a value and set() replaces the values already stored for that name.",
+  "category": "web-platform",
+  "relatedCases": ["multiple-set-cookie-headers"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "Fetch Standard, Headers methods",
+      "url": "https://fetch.spec.whatwg.org/#headers-class"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "Two media types for the same Accept header with different name casing."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "706be995d2091b268bcb64d223945695e0fb4e51b8955adb88a9dc88efbf6b4c"
+    }
+  }
+}

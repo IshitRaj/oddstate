@@ -1,4 +1,4 @@
-# TextDecoder strips a leading UTF-8 BOM by default
+# Why TextDecoder keeps the BOM with ignoreBOM set to true
 
 A default UTF-8 `TextDecoder` removes a leading byte order mark (BOM). With
 `ignoreBOM: true` it keeps the mark as `U+FEFF`, which can make `JSON.parse()`

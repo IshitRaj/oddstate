@@ -1,0 +1,38 @@
+{
+  "id": "json-replacer-nested-keys",
+  "title": "Why a JSON.stringify() replacer drops nested fields",
+  "summary": "An array of property names passed to JSON.stringify() applies at every object level. Listing only the outer keys can leave an empty object.",
+  "category": "data-formats",
+  "relatedCases": ["json-stringify-undefined"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript: The replacer argument",
+      "url": "https://tc39.es/ecma262/multipage/structured-data.html#sec-json.stringify"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Property selection",
+      "url": "https://tc39.es/ecma262/multipage/structured-data.html#sec-serializejsonobject"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "A parcel with a nested address and an internal delivery note."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "a39d1930b4ad180d9d25721b88453edefbfb17d4eaa5408c29ed87c14526b3d6"
+    }
+  }
+}

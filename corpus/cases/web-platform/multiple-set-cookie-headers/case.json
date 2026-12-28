@@ -3,7 +3,10 @@
   "category": "web-platform",
   "title": "Multiple Set-Cookie headers cannot be split on commas",
   "summary": "An Expires date contains a comma. Headers.getSetCookie() preserves each Set-Cookie field value separately.",
-  "relatedCases": ["fetch-decoded-body-content-length"],
+  "relatedCases": [
+    "fetch-decoded-body-content-length",
+    "headers-append-versus-set"
+  ],
   "references": [
     {
       "kind": "specification",

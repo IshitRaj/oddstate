@@ -1,0 +1,6 @@
+WITH shops(id) AS (VALUES (1), (2)),
+     orders(shop, status) AS (VALUES (1, 'open'), (2, 'closed'))
+SELECT (SELECT count(*) FROM shops LEFT JOIN orders ON shop = id
+        WHERE status = 'open') AS after_join,
+       (SELECT count(*) FROM shops LEFT JOIN orders
+        ON shop = id AND status = 'open') AS during_join;

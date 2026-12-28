@@ -1,8 +1,8 @@
 {
   "id": "dst-repeated-local-time",
   "category": "dates-and-times",
-  "title": "Date picks the earlier instant when a local time occurs twice",
-  "summary": "During the New York DST fall-back, two instants display as 01:30. An offsetless Date picks the earlier one.",
+  "title": "Which 1:30 does JavaScript Date pick when clocks go back?",
+  "summary": "In New York, 01:30 occurs twice when daylight saving ends. A Date without an offset picks the earlier time.",
   "relatedCases": ["lord-howe-dst-gap", "rfc3339-sort-different-offsets"],
   "references": [
     {

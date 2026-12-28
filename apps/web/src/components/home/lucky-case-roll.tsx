@@ -182,6 +182,7 @@ export function LuckyCaseRoll({ cases }: { cases: CollectionCaseRef[] }) {
     <div ref={groupRef} className={styles.luckyGroup} data-reveal-item="">
       <Link
         className={styles.luckyButton}
+        prefetch={false}
         href={luckyHref}
         data-rolling={rolling}
         aria-label={

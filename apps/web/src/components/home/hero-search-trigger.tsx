@@ -7,10 +7,11 @@ import { OddSearchIcon } from "@/components/oddstate-icons";
 import { SearchSheet } from "./search-sheet";
 import styles from "./hero.module.css";
 
-const fallbackSearchUrl =
-  "https://github.com/IshitRaj/oddstate/search?q=corpus&type=code";
-
-export function HeroSearchTrigger() {
+export function HeroSearchTrigger({
+  featuredCases,
+}: {
+  featuredCases: readonly { id: string; title: string }[];
+}) {
   const [searchOpen, setSearchOpen] = useState(false);
 
   const closeSearch = useCallback(() => {
@@ -58,7 +59,7 @@ export function HeroSearchTrigger() {
   return (
     <>
       <a
-        href={fallbackSearchUrl}
+        href="/explore"
         className={styles.searchButton}
         aria-label="Search edge cases"
         title="Search edge cases (/)"
@@ -66,7 +67,11 @@ export function HeroSearchTrigger() {
       >
         <OddSearchIcon />
       </a>
-      <SearchSheet open={searchOpen} onClose={closeSearch} />
+      <SearchSheet
+        featuredCases={featuredCases}
+        open={searchOpen}
+        onClose={closeSearch}
+      />
     </>
   );
 }

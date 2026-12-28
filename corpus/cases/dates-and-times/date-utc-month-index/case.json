@@ -1,0 +1,41 @@
+{
+  "id": "date-utc-month-index",
+  "title": "Why Date.UTC() turns month 12 into January",
+  "summary": "JavaScript numbers months from 0 to 11 in Date.UTC(). A month value of 12 rolls over to January of the following year.",
+  "category": "dates-and-times",
+  "relatedCases": ["date-set-utc-month-overflow", "date-get-day-versus-date"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Date.UTC",
+      "url": "https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-date.utc"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMAScript: MakeDay",
+      "url": "https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-makeday"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "A form date with a month numbered from 1 to 12."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "a8a3881f61a37b7ac792dc0f218f1ad38318ca0e02b66deb0bda2f0c8550fcad"
+    }
+  }
+}

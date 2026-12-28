@@ -1,0 +1,38 @@
+{
+  "id": "date-utc-single-argument",
+  "title": "Why Date.UTC(2024) and new Date(2024) disagree",
+  "summary": "A single number means a year to Date.UTC() and milliseconds since 1970 to the Date constructor. The two calls return different types too.",
+  "category": "dates-and-times",
+  "relatedCases": ["date-unix-seconds", "date-utc-small-year"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Date.UTC",
+      "url": "https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-date.utc"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Date constructor",
+      "url": "https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-date-constructor"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "A report year passed to two JavaScript date APIs."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "69d660c4cec633879bb4e5dfa40785cbbcd89c5ee914588985d8aefd7eab0f03"
+    }
+  }
+}

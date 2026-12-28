@@ -1,0 +1,38 @@
+{
+  "id": "promise-race-empty",
+  "title": "Why Promise.race([]) never settles",
+  "summary": "Promise.race() needs a first result. An empty list stays pending, while Promise.all([]) fulfils with an empty array.",
+  "category": "runtime-and-concurrency",
+  "relatedCases": ["promise-all-order"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Promise.race",
+      "url": "https://tc39.es/ecma262/multipage/control-abstraction-objects.html#sec-promise.race"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Promise.all",
+      "url": "https://tc39.es/ecma262/multipage/control-abstraction-objects.html#sec-promise.all"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "A list of endpoints after every endpoint has been disabled."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "d5cd1075d85843f4df90fbfae8cf42f47033d6bf895ab0b9e4bfef9c31847b74"
+    }
+  }
+}

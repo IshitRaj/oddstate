@@ -14,6 +14,17 @@ import { getCategoryOverview, getOrderedCategories } from "@/lib/corpus";
 import { casePath, categoryPath } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 
+const categoryTitles = {
+  "data-formats": "JSON, CSV and binary data edge cases",
+  databases: "SQLite edge cases and SQL query examples",
+  "dates-and-times": "JavaScript Date and time zone edge cases",
+  "filesystem-and-paths": "Node.js file and path edge cases",
+  "runtime-and-concurrency":
+    "JavaScript arrays, promises and Node.js concurrency",
+  "text-and-encoding": "Unicode, UTF-8 and JavaScript string edge cases",
+  "web-platform": "Fetch, HTTP and URL edge cases",
+};
+
 export function generateStaticParams() {
   return getOrderedCategories().map((category) => ({ id: category.id }));
 }
@@ -31,8 +42,8 @@ export async function generateMetadata({
   }
 
   return pageMetadata(categoryPath(id), {
-    title: `${category.title} edge cases`,
-    description: `${category.description} Browse ${category.caseCount} verified cases with runnable reproducers and fixtures.`,
+    title: categoryTitles[category.id],
+    description: `${category.description} Try ${category.caseCount} examples with tests and fixtures.`,
     image: "cases",
   });
 }
@@ -118,7 +129,11 @@ export default async function CategoryPage({
           <ul className={styles.caseList}>
             {category.cases.map((item) => (
               <li key={item.id} className={styles.caseItem} data-reveal-item="">
-                <Link href={casePath(item.id)} className={styles.caseLink}>
+                <Link
+                  prefetch={false}
+                  href={casePath(item.id)}
+                  className={styles.caseLink}
+                >
                   <span className={styles.caseTitleLine}>
                     {item.title}
                     <FaultStepIcon className={styles.caseArrow} />

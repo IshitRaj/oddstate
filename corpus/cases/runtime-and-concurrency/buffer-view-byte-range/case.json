@@ -5,7 +5,8 @@
   "category": "runtime-and-concurrency",
   "relatedCases": [
     "read-stream-inclusive-end",
-    "structured-clone-transfers-buffer"
+    "structured-clone-transfers-buffer",
+    "buffer-json-shape"
   ],
   "references": [
     {

@@ -1,0 +1,33 @@
+{
+  "id": "json-bigint-stringify",
+  "title": "Why JSON.stringify() throws on BigInt",
+  "summary": "JSON.stringify() raises a TypeError for a BigInt by default. Send a decimal string to preserve every digit of a large ID.",
+  "category": "data-formats",
+  "relatedCases": ["json-integer-precision"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Serialising JSON properties",
+      "url": "https://tc39.es/ecma262/multipage/structured-data.html#sec-serializejsonproperty"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "An order ID written as decimal text, just above the safe integer range."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "79b3b75a76ce355971f218ab1858455d083e262693ddad2e140a10062f73fde8"
+    }
+  }
+}

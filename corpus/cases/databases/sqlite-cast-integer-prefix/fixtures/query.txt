@@ -1,0 +1,3 @@
+SELECT CAST('12kg' AS INTEGER) AS suffix,
+       CAST('none' AS INTEGER) AS invalid,
+       CAST('0' AS INTEGER) AS valid;

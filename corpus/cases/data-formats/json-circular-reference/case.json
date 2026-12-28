@@ -1,0 +1,36 @@
+{
+  "id": "json-circular-reference",
+  "title": "Why JSON.stringify() throws on a circular reference",
+  "summary": "JSON.stringify() can write the same object twice. If an object points to itself through a field like parent, it throws a TypeError.",
+  "category": "data-formats",
+  "relatedCases": ["json-map-empty-object"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Cycle detection in JSON objects",
+      "url": "https://tc39.es/ecma262/multipage/structured-data.html#sec-serializejsonobject"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "A label used twice in a list, then copied to make a self-reference."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "c4b8a5637bacfd50198a18458233625fe30ba254e93a36eceebd6191f8b2d9e7"
+    }
+  }
+}

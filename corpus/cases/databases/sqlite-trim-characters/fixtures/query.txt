@@ -1,0 +1,6 @@
+WITH files(name) AS (VALUES ('sales.csv'))
+SELECT trim(name, '.csv') AS trimmed,
+       CASE WHEN substr(name, -4) = '.csv'
+            THEN substr(name, 1, length(name) - 4)
+            ELSE name END AS stem
+FROM files;

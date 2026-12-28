@@ -1,4 +1,4 @@
-# Why SQLite can accept an invoice with a missing customer
+# Why SQLite can ignore a foreign key constraint
 
 A foreign key declaration is shared by everyone opening a SQLite file. Whether
 SQLite checks a new invoice against its customer depends on the connection doing

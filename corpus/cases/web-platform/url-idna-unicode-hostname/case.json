@@ -1,9 +1,13 @@
 {
   "id": "url-idna-unicode-hostname",
   "category": "web-platform",
-  "title": "Why new URL() turns a Unicode hostname into ASCII",
-  "summary": "An HTTPS hostname and its Punycode spelling can identify the same site. Removing accents can lead to a different site.",
-  "relatedCases": ["search-params-reserialisation", "unicode-normalized-keys"],
+  "title": "Why new URL() converts Unicode domains to Punycode",
+  "summary": "JavaScript can show an international domain with an xn-- prefix. Removing accents can send you to a different site.",
+  "relatedCases": [
+    "search-params-reserialisation",
+    "unicode-normalized-keys",
+    "url-default-port"
+  ],
   "references": [
     {
       "kind": "specification",
@@ -44,11 +48,11 @@
   ],
   "verification": {
     "evidence": {
-      "date": "2026-12-02",
+      "date": "2026-12-27",
       "nodeVersion": "24.22.3",
       "platform": "darwin",
       "architecture": "arm64",
-      "scenarioHash": "afb39a5f80e0194cfa0906b6d6f4e1bf2ef6156fd207f4d6e9d412e1d8350682"
+      "scenarioHash": "d729eff3a4ef49dc10f70b22837db49ffbae50285e2fa3b188ce0a30f9a4463a"
     }
   }
 }

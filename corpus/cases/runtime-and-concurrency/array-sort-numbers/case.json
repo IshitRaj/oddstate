@@ -1,0 +1,38 @@
+{
+  "id": "array-sort-numbers",
+  "title": "Why JavaScript sort() puts 10 before 2",
+  "summary": "Array.sort() compares strings by default. For ascending finite numbers, sort a copy with a numeric comparison function.",
+  "category": "runtime-and-concurrency",
+  "relatedCases": ["rfc3339-sort-different-offsets"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Array.prototype.sort",
+      "url": "https://tc39.es/ecma262/multipage/indexed-collections.html#sec-array.prototype.sort"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Comparing array elements",
+      "url": "https://tc39.es/ecma262/multipage/indexed-collections.html#sec-comparearrayelements"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "Three page numbers whose numeric and text orders differ."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "2c25d9853c572c1c1f5c5dd0c3086df54b1e5e101a70e734eef0230b3dcdaad4"
+    }
+  }
+}

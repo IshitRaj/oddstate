@@ -1,0 +1,33 @@
+{
+  "id": "buffer-hex-truncation",
+  "title": "Why Buffer.from() silently cuts a hex string short",
+  "summary": "Node.js stops decoding hex at an invalid character and drops a final unpaired digit. Check the whole string before accepting the bytes.",
+  "category": "data-formats",
+  "relatedCases": ["base64url-atob-alphabet"],
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "Node.js: Hex encoding and truncation",
+      "url": "https://nodejs.org/docs/latest-v24.x/api/buffer.html#buffers-and-character-encodings"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "Two broken hex strings and one complete two-byte value."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "b2ad340da148e3111b3e9e08d204c35e8ef7963ea55b1006cf1041fd60428586"
+    }
+  }
+}

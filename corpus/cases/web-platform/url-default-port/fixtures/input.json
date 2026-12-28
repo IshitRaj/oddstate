@@ -1,0 +1,5 @@
+{
+  "explicit": "https://example.org:443/",
+  "implicit": "https://example.org/",
+  "custom": "https://example.org:8443/"
+}

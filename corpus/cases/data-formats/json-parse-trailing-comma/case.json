@@ -1,0 +1,38 @@
+{
+  "id": "json-parse-trailing-comma",
+  "title": "Why JSON.parse() rejects a trailing comma",
+  "summary": "JavaScript allows a final comma in an array literal. JSON requires another value after the comma, so JSON.parse() throws a SyntaxError.",
+  "category": "data-formats",
+  "relatedCases": ["json-duplicate-keys", "json-lines-parse"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "RFC 8259, arrays",
+      "url": "https://www.rfc-editor.org/rfc/rfc8259#section-5"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMAScript: JSON.parse",
+      "url": "https://tc39.es/ecma262/multipage/structured-data.html#sec-json.parse"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "A list with a trailing comma and a valid string containing the same punctuation."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "9b7a4458365543d91b0b67e3af0c8fb39929760440395f6153e3855f417d98f8"
+    }
+  }
+}

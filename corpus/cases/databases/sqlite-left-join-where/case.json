@@ -1,0 +1,33 @@
+{
+  "id": "sqlite-left-join-where",
+  "title": "Why a WHERE clause drops rows after a LEFT JOIN",
+  "summary": "Filtering the right table in WHERE can remove unmatched rows. Put the filter in ON to keep every row from the left table.",
+  "category": "databases",
+  "relatedCases": ["sqlite-left-join-count-star"],
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "SQLite: Join processing and WHERE filtering",
+      "url": "https://www.sqlite.org/lang_select.html"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "query",
+      "file": "query.txt",
+      "format": "text",
+      "role": "input",
+      "description": "Two shops, one open order and one closed order. Compare the two shop counts."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "7b95649d5fa1bffe5aef8897825cb968981c5fce38edc86bf7439306036f783a"
+    }
+  }
+}

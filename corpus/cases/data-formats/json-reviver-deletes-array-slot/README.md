@@ -1,4 +1,4 @@
-# A JSON.parse() reviver can leave a hole in an array
+# Why a JSON.parse() reviver leaves an empty array slot
 
 Deleting the middle entry of `["A10",null,"A12"]` with a `JSON.parse()` reviver
 leaves an array of length three. `map()` visits only two positions.

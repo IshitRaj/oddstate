@@ -1,0 +1,38 @@
+{
+  "id": "unicode-nfkc-folds-symbols",
+  "title": "Why Unicode NFKC can change a product code",
+  "summary": "NFKC normalisation can turn a circled digit into an ordinary digit. That can merge two lookup keys in a product catalogue.",
+  "category": "text-and-encoding",
+  "relatedCases": ["unicode-normalized-keys"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "Unicode Standard Annex 15, normalisation forms",
+      "url": "https://unicode.org/reports/tr15/"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMAScript: String.prototype.normalize",
+      "url": "https://tc39.es/ecma262/multipage/text-processing.html#sec-string.prototype.normalize"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "Two labels that differ only by a circled digit."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "8baddd6053e058861f2acde2eae2f46da26dff085f4ea339617a60af4448d970"
+    }
+  }
+}

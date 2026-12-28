@@ -10,25 +10,7 @@
   inset: 12px 0 0 0;
   pointer-events: none;
   z-index: 0;
-  overflow: hidden;
-}
-
-.pixelDesktop,
-.pixelMobile {
-  position: absolute;
-  display: block;
-}
-
-.pixelDesktop {
-  left: 50%;
-  bottom: 0;
-  width: 1920px;
-  height: 352px;
-  transform: translateX(-50%);
-}
-
-.pixelMobile {
-  display: none;
+  background: url("/art/footer/desktop.svg") center bottom no-repeat;
 }
 
 .inner {
@@ -462,16 +444,7 @@
 }
 
 @media (max-width: 599px) {
-  .pixelDesktop {
-    display: none;
-  }
-
-  .pixelMobile {
-    display: block;
-    left: 50%;
-    bottom: 0;
-    width: 600px;
-    height: 600px;
-    transform: translateX(-50%);
+  .pixelField {
+    background-image: url("/art/footer/mobile.svg");
   }
 }

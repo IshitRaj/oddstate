@@ -1,0 +1,33 @@
+{
+  "id": "path-windows-basename",
+  "title": "Why path.basename() returns a whole Windows path on Linux",
+  "summary": "On POSIX systems a backslash can be part of a filename. Use path.win32.basename() for Windows paths on any Node.js host.",
+  "category": "filesystem-and-paths",
+  "relatedCases": ["windows-drive-relative-path", "path-delimiter-windows"],
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "Node.js: Windows and POSIX path conventions",
+      "url": "https://nodejs.org/docs/latest-v24.x/api/path.html#windows-vs-posix"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "A Windows document path stored in a cross-platform manifest."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "760b3abb42c36a352daf9f4dd28396f7534a53cb7b89001cb1ac114abc450a5c"
+    }
+  }
+}

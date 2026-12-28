@@ -1,0 +1,2 @@
+SELECT date(86400, 'auto') = date(86400, 'unixepoch') AS same_day,
+       date(86400, 'unixepoch') AS explicit_day;

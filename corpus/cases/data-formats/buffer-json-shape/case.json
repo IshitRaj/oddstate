@@ -1,0 +1,37 @@
+{
+  "id": "buffer-json-shape",
+  "title": "Why JSON.stringify() turns a Node Buffer into an object",
+  "summary": "Buffer.toJSON() writes a type and an array of bytes. If an API expects base64 text, encode the buffer explicitly.",
+  "category": "data-formats",
+  "relatedCases": [
+    "json-date-replacer-string",
+    "base64url-atob-alphabet",
+    "buffer-hex-truncation"
+  ],
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "Node.js: Buffer.toJSON and Buffer.from",
+      "url": "https://nodejs.org/docs/latest-v24.x/api/buffer.html#buftojson"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "Two bytes including a value outside ASCII, for JSON and base64 export."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "1c1bd8a2ca6d43426b9a02f54978ec54daf6a2cc8cd2aa54eb84f500b809d047"
+    }
+  }
+}

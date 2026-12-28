@@ -1,0 +1,33 @@
+{
+  "id": "sqlite-length-nul",
+  "title": "Why SQLite length() stops at a NUL character",
+  "summary": "SQLite counts text only up to the first U+0000. A BLOB length and a hex dump reveal the bytes after it.",
+  "category": "databases",
+  "relatedCases": ["utf8-byte-length"],
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "SQLite: length, char and hex",
+      "url": "https://www.sqlite.org/lang_corefunc.html"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "query",
+      "file": "query.txt",
+      "format": "text",
+      "role": "input",
+      "description": "An ASCII label with a zero byte between A and B in a UTF-8 database."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "f6208eb749f8149dbea129ecc46ae462230a7ee59b523681c28834cb92d09fce"
+    }
+  }
+}

@@ -24,9 +24,9 @@ export default function AboutPage() {
 
         <div className={styles.story}>
           <p className={motion.text} data-reveal-item="">
-            Dates, encodings, parsers and APIs can behave differently from what
-            you expect. Oddstate collects small examples of those differences
-            and explains the rules behind them.
+            Why does a birthday show up a day early? Why does fetch() return a
+            response for a missing page? Oddstate shows the smallest example
+            that explains each result.
           </p>
           <p className={motion.text} data-reveal-item="">
             Each case includes an explanation, original sources, a test and
@@ -45,9 +45,9 @@ export default function AboutPage() {
               <span>One source to maintain.</span>
             </h2>
             <p className={motion.text} data-reveal-item="">
-              The corpus powers the website, core library, CLI and agent skill.
-              The website is static; the library and CLI include an offline
-              snapshot. No accounts, analytics or remote code execution.
+              The website, library, CLI and agent skill share one collection.
+              The site is static. Each release includes an offline copy, so
+              newer cases may appear here first.
             </p>
           </section>
           <a

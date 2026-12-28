@@ -1,0 +1,42 @@
+{
+  "id": "json-parse-overflow",
+  "title": "Why JSON.parse() can return Infinity for a number",
+  "summary": "The JSON number 1e400 is valid syntax but exceeds JavaScript’s finite Number range. Check Number.isFinite() before using parsed measurements.",
+  "category": "data-formats",
+  "relatedCases": [
+    "json-nonfinite-null",
+    "json-integer-precision",
+    "json-bigint-stringify"
+  ],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "RFC 8259, number range and precision",
+      "url": "https://www.rfc-editor.org/rfc/rfc8259#section-6"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMAScript: JSON.parse",
+      "url": "https://tc39.es/ecma262/multipage/structured-data.html#sec-json.parse"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "Two JSON numbers with exponents on opposite sides of the finite range."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "9531864ba962dec420169a2d7946b947b8fecb38dc3c5b82bddbeccce55dde86"
+    }
+  }
+}

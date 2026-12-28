@@ -1,0 +1,33 @@
+{
+  "id": "sqlite-between-inclusive",
+  "title": "Why SQLite BETWEEN counts midnight twice",
+  "summary": "BETWEEN includes both endpoints. Use a lower bound with >= and an upper bound with < to keep adjacent reporting periods separate.",
+  "category": "databases",
+  "relatedCases": ["rfc3339-sort-different-offsets"],
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "SQLite: The BETWEEN operator",
+      "url": "https://www.sqlite.org/lang_expr.html"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "query",
+      "file": "query.txt",
+      "format": "text",
+      "role": "input",
+      "description": "A single UTC timestamp on the boundary between two daily reports."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "11c8ca513cdce13194d5fa5b492d4d146716fc7ff214e96959807052f62dbf9c"
+    }
+  }
+}

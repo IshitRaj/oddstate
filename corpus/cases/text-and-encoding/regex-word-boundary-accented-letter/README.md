@@ -1,4 +1,4 @@
-# A JavaScript regex word boundary can miss an accented word
+# Why a JavaScript regex can miss a word ending in é
 
 `/\bcafé\b/u` misses `café,` in JavaScript. The final `é` and the comma both
 count as non-word characters for this expression, so there is no regex word

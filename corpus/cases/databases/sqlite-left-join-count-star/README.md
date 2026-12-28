@@ -1,4 +1,4 @@
-# Why COUNT(*) can show one issue for an empty project
+# Why COUNT(*) returns 1 after a SQLite LEFT JOIN
 
 A project with no issues can show a count of one after a `LEFT JOIN`. `COUNT(*)`
 counts every result row. `COUNT(issues.id)` counts only rows with an issue ID.

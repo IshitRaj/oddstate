@@ -1,0 +1,33 @@
+{
+  "id": "path-format-base",
+  "title": "Why path.format() ignores a new file extension",
+  "summary": "After path.parse(), the base field still holds the old filename. Node.js uses it before name and ext when rebuilding a path.",
+  "category": "filesystem-and-paths",
+  "relatedCases": ["path-extname-dotfiles", "path-parse-trailing-slash"],
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "Node.js: path.format field priority",
+      "url": "https://nodejs.org/docs/latest-v24.x/api/path.html#pathformatpathobject"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "A photo path and a replacement extension for a converted image."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "f67fcdb624275d3549ad797d9f07fbdafc2d9dbc82e0fada675ecf6b77d4b781"
+    }
+  }
+}

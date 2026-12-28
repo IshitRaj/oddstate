@@ -1,0 +1,33 @@
+{
+  "id": "sqlite-trim-characters",
+  "title": "Why SQLite trim() removes more than a suffix",
+  "summary": "The second argument to trim() lists individual characters. Passing '.csv' can remove letters from the filename itself.",
+  "category": "databases",
+  "relatedCases": ["file-url-reserved-filename", "sqlite-length-nul"],
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "SQLite: trim and substr",
+      "url": "https://www.sqlite.org/lang_corefunc.html"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "query",
+      "file": "query.txt",
+      "format": "text",
+      "role": "input",
+      "description": "Compare character trimming with removal of one known filename extension."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "621275da39fd39f9eaf46e757876c56db3cdc000a071e26e1a8cfa2d21e1e4ef"
+    }
+  }
+}

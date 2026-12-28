@@ -1,0 +1,38 @@
+{
+  "id": "string-slice-substring",
+  "title": "Why slice() and substring() give different results for -1",
+  "summary": "JavaScript slice() counts a negative index from the end. substring() clamps it to zero and can swap the two endpoints.",
+  "category": "text-and-encoding",
+  "relatedCases": ["string-split-limit"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript: String.prototype.slice",
+      "url": "https://tc39.es/ecma262/multipage/text-processing.html#sec-string.prototype.slice"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMAScript: String.prototype.substring",
+      "url": "https://tc39.es/ecma262/multipage/text-processing.html#sec-string.prototype.substring"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "A filename with no dot and one with an extension."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "541af6f82ad7b1f80f04fc752c7134df61a06eff2f2e944fde8a1737f692c8f2"
+    }
+  }
+}

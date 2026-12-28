@@ -1,0 +1,33 @@
+{
+  "id": "promise-any-errors",
+  "title": "Where Promise.any() puts the individual errors",
+  "summary": "If every task rejects, Promise.any() rejects with AggregateError. Its errors array follows input order even if the failures arrived in reverse.",
+  "category": "runtime-and-concurrency",
+  "relatedCases": ["promise-all-order"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript: PerformPromiseAny",
+      "url": "https://tc39.es/ecma262/multipage/control-abstraction-objects.html#sec-performpromiseany"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "Two named mirror failures, with the second mirror failing first."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "7865fead84609c44dbdec558c73d66d1c81ad4a0ec5dda0b6cee5632125fcd60"
+    }
+  }
+}

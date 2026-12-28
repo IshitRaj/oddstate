@@ -39,8 +39,8 @@ export function CorpusAtlas({ atlas }: { atlas: CorpusAtlasData }) {
               </span>
             </h2>
             <p className={styles.subtitle}>
-              Explained with real inputs across seven domains. Start anywhere,
-              or open one at random.
+              Browse by topic, from JavaScript dates to SQLite queries, or try a
+              random case.
             </p>
           </header>
 

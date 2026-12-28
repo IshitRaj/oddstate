@@ -1,0 +1,38 @@
+{
+  "id": "array-fill-shared-object",
+  "title": "Why Array.fill() changes every row at once",
+  "summary": "Array.fill() stores the same object in every slot. Use Array.from() with a function to create an independent object for each row.",
+  "category": "runtime-and-concurrency",
+  "relatedCases": ["date-setter-mutates"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Array.prototype.fill",
+      "url": "https://tc39.es/ecma262/multipage/indexed-collections.html#sec-array.prototype.fill"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Array.from",
+      "url": "https://tc39.es/ecma262/multipage/indexed-collections.html#sec-array.from"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "Three counters with the same initial value."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "ce87e4fc847bd8f2bc40185ba019571a76355fe90428eaa83895cbb8e8ad6475"
+    }
+  }
+}

@@ -1,8 +1,8 @@
 {
   "id": "relative-url-trailing-slash",
   "category": "web-platform",
-  "title": "new URL() drops the last base segment without a trailing slash",
-  "summary": "Resolving a relative endpoint against /api/v1 gives a different path from resolving it against /api/v1/.",
+  "title": "Why new URL() drops the last part of a base path",
+  "summary": "Without a final slash, new URL() replaces v1 in /api/v1 when resolving a relative endpoint. Use /api/v1/ to keep the version.",
   "relatedCases": ["fetch-http-error"],
   "references": [
     {
@@ -16,10 +16,7 @@
       "url": "https://url.spec.whatwg.org/#relative-state"
     }
   ],
-  "compatibility": {
-    "runtime": "node",
-    "minimumMajor": 24
-  },
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
   "verification": {
     "evidence": {
       "date": "2026-12-02",

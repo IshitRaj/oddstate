@@ -1,0 +1,33 @@
+{
+  "id": "string-split-captures",
+  "title": "Why JavaScript split() keeps the separators",
+  "summary": "Capturing groups in a separator regex add their matches to the result of split(). Use a non-capturing group to leave the separators out.",
+  "category": "text-and-encoding",
+  "relatedCases": ["regex-test-lastindex"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript: RegExp split algorithm",
+      "url": "https://tc39.es/ecma262/multipage/text-processing.html#sec-regexp.prototype-%symbol.split%"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "A short list separated by a comma and a semicolon."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "586dc7c67992db5e99917848317cff510859711d6ed02e6a62ee2b60f6815267"
+    }
+  }
+}

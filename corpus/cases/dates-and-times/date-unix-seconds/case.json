@@ -1,0 +1,37 @@
+{
+  "id": "date-unix-seconds",
+  "title": "Why a JavaScript timestamp shows a date in 1970",
+  "summary": "new Date(number) expects milliseconds. Passing Unix seconds can turn a 2024 timestamp into a date in January 1970.",
+  "category": "dates-and-times",
+  "relatedCases": [
+    "sqlite-auto-unixepoch",
+    "date-timeclip-range",
+    "date-utc-single-argument"
+  ],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Date constructor",
+      "url": "https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-date-constructor"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "A Unix timestamp in seconds for midnight UTC on 1 January 2024."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "e4dbf9c5291b856d0b56af9d920292b2e8c88caa4fc8272b179385c9af870c06"
+    }
+  }
+}

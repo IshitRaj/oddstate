@@ -1,0 +1,38 @@
+{
+  "id": "sqlite-group-concat-order",
+  "title": "How to sort values inside SQLite group_concat()",
+  "summary": "An outer ORDER BY sorts result rows. Put ORDER BY inside group_concat() to control the order of names within each list.",
+  "category": "databases",
+  "relatedCases": ["sqlite-window-default-frame-peers"],
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "SQLite: Ordering inputs to group_concat",
+      "url": "https://www.sqlite.org/lang_aggfunc.html"
+    },
+    {
+      "kind": "documentation",
+      "title": "SQLite: SQLite 3.44.0 release notes",
+      "url": "https://www.sqlite.org/releaselog/3_44_0.html"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "query",
+      "file": "query.txt",
+      "format": "text",
+      "role": "input",
+      "description": "Build two route descriptions from the same stops in SQLite 3.44 or later."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "e22e74c3b23ec6d15557132a8b751d9e6e4226fff03fe65891c2da501bc123d1"
+    }
+  }
+}

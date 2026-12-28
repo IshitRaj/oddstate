@@ -1,0 +1,33 @@
+{
+  "id": "path-extname-dotfiles",
+  "title": "Why path.extname() returns an empty string for .env",
+  "summary": "Node.js treats a leading dot as part of the filename. A second dot can start an extension, and a trailing dot counts on its own.",
+  "category": "filesystem-and-paths",
+  "relatedCases": ["sqlite-trim-characters"],
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "Node.js: path.extname",
+      "url": "https://nodejs.org/docs/latest-v24.x/api/path.html#pathextnamepath"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "Four names covering a dotfile, a second dot, a trailing dot and a compound suffix."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "4c1cfeee669345ac7a4e66b1fe43c49fc407de4b099ea5f6f47728713195bf4a"
+    }
+  }
+}

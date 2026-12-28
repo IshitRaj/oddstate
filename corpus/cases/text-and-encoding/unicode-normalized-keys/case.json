@@ -5,7 +5,8 @@
   "category": "text-and-encoding",
   "relatedCases": [
     "turkish-locale-lowercase",
-    "regex-word-boundary-accented-letter"
+    "regex-word-boundary-accented-letter",
+    "unicode-nfkc-folds-symbols"
   ],
   "references": [
     {
@@ -19,10 +20,7 @@
       "url": "https://tc39.es/ecma262/2026/multipage/keyed-collections.html#sec-map.prototype.get"
     }
   ],
-  "compatibility": {
-    "runtime": "node",
-    "minimumMajor": 24
-  },
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
   "fixtures": [
     {
       "id": "equivalent-keys",

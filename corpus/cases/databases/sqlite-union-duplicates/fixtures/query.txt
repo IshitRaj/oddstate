@@ -1,0 +1,4 @@
+SELECT (SELECT sum(amount) FROM
+          (SELECT 15 AS amount UNION SELECT 15)) AS distinct_total,
+       (SELECT sum(amount) FROM
+          (SELECT 15 AS amount UNION ALL SELECT 15)) AS event_total;

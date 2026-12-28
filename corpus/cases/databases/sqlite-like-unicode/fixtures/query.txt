@@ -1,0 +1,2 @@
+SELECT 'Ada' LIKE 'a%' AS ascii_match,
+       'Ægir' LIKE 'æ%' AS extended_match;

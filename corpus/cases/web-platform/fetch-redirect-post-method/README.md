@@ -1,4 +1,4 @@
-# Fetch turns a POST into GET on 303 and preserves it on 307
+# Why Fetch changes POST to GET after a 303 redirect
 
 After a form POST, Fetch follows `303 See Other` with a GET and no body. A
 `307 Temporary Redirect` keeps the POST method and sends the body again if it

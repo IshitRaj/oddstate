@@ -1,4 +1,4 @@
-# SQLite NUMERIC affinity can strip leading zeros from text IDs
+# Why SQLite drops leading zeros from text IDs
 
 SQLite can store the string `"000123"` as the integer `123` in a `NUMERIC`
 column. A `TEXT` column keeps the leading zeros when you supply the original

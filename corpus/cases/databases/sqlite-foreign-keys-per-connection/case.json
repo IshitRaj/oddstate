@@ -1,7 +1,7 @@
 {
   "id": "sqlite-foreign-keys-per-connection",
-  "title": "Why SQLite can accept an invoice with a missing customer",
-  "summary": "SQLite checks foreign keys per connection. An importer with checks disabled can write rows the main application would reject.",
+  "title": "Why SQLite can ignore a foreign key constraint",
+  "summary": "SQLite checks foreign keys per connection. Check PRAGMA foreign_keys on the connection that writes the data.",
   "category": "databases",
   "relatedCases": ["sqlite-replace-cascades-delete"],
   "references": [

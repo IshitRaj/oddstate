@@ -1,0 +1,41 @@
+{
+  "id": "json-nonfinite-null",
+  "title": "Why JSON.stringify() turns NaN and Infinity into null",
+  "summary": "JSON has no value for NaN or Infinity. JavaScript writes both as null, which can hide a failed calculation in an API response.",
+  "category": "data-formats",
+  "relatedCases": [
+    "json-stringify-undefined",
+    "date-timeclip-range",
+    "json-negative-zero",
+    "json-parse-overflow"
+  ],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Serialising numeric values",
+      "url": "https://tc39.es/ecma262/multipage/structured-data.html#sec-serializejsonproperty"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "Zero attempts and one success for testing division by zero."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "dc5a31a9217dd3c26ec827020102a28f6f533ed2834272c07ecaeba7791972a9"
+    }
+  }
+}

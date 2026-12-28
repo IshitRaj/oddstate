@@ -1,8 +1,11 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
-import { searchCases } from "@oddstate/core/search";
+import Link from "next/link";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { FaultStepIcon } from "@/components/oddstate-icons";
+import { casePath } from "@/lib/routes";
+import styles from "./explore-page.module.css";
 import type { ExploreCaseItem } from "./explore-data";
 
 const pageSize = 8;
@@ -11,18 +14,81 @@ const lastRandomStorageKey = "oddstate:last-random-case";
 interface CategoryMeta {
   id: string;
   title: string;
-  categoryUrl: string;
 }
 
-/** Enhances the static Explore listing without moving corpus copy into the client bundle. */
+type Result = Pick<ExploreCaseItem, "id" | "category" | "title">;
+
+/** Only the current page of titles needs DOM nodes. Full text search loads on demand. */
 export function ExploreDiscovery({
   cases,
   categories,
 }: {
-  cases: readonly Pick<ExploreCaseItem, "id" | "category" | "caseUrl">[];
+  cases: readonly Result[];
   categories: readonly CategoryMeta[];
 }) {
   const router = useRouter();
+  const [visible, setVisible] = useState<readonly Result[]>(() =>
+    cases.slice(0, pageSize),
+  );
+  const categoryTitles = new Map(
+    categories.map(({ id, title }) => [id, title]),
+  );
+  const focusIndex = useRef<number | null>(null);
+  const previousHeight = useRef<number | null>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    if (!list) {
+      return;
+    }
+    if (focusIndex.current !== null) {
+      list.querySelectorAll("a")[focusIndex.current]?.focus();
+      focusIndex.current = null;
+    }
+    const height = previousHeight.current;
+    previousHeight.current = null;
+    if (
+      height === null ||
+      typeof list.animate !== "function" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    const animations = [
+      list.animate(
+        [
+          { height: height + "px" },
+          { height: list.getBoundingClientRect().height + "px" },
+        ],
+        { duration: 280, easing: "cubic-bezier(0.16, 1, 0.3, 1)" },
+      ),
+    ];
+    for (const row of list.children) {
+      if (row.getAttribute("data-reveal") !== "armed") {
+        animations.push(
+          row.animate(
+            [
+              { opacity: 0, transform: "translateY(14px)" },
+              { opacity: 1, transform: "translateY(0)" },
+            ],
+            {
+              duration: 380,
+              delay: (animations.length - 1) * 45,
+              fill: "backwards",
+              easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+            },
+          ),
+        );
+      }
+    }
+    return () => {
+      for (const animation of animations) {
+        animation.cancel();
+      }
+    };
+  }, [visible]);
 
   useEffect(() => {
     const root = document.getElementById("curiosity-shelf");
@@ -31,7 +97,7 @@ export function ExploreDiscovery({
     const clearButton =
       root?.querySelector<HTMLButtonElement>("[data-shelf-clear]");
     const collection = root?.querySelector<HTMLElement>("#collection");
-    const list = root?.querySelector<HTMLUListElement>("#collection-results");
+    const list = listRef.current;
     const status = root?.querySelector<HTMLElement>("[data-shelf-status]");
     const countNumber = root?.querySelector<HTMLElement>(
       "[data-shelf-count-number]",
@@ -77,41 +143,14 @@ export function ExploreDiscovery({
       more,
     };
 
-    const categoryMap = new Map(categories.map((cat) => [cat.id, cat]));
+    const categoryIds = new Set(categories.map(({ id }) => id));
     const controls = Array.from(
       root.querySelectorAll<HTMLButtonElement>("[data-category]"),
-    );
-    const rows = new Map(
-      Array.from(list.querySelectorAll<HTMLLIElement>("[data-case-id]")).map(
-        (row) => [row.dataset.caseId, row],
-      ),
     );
     const categoryRail = root.querySelector<HTMLElement>(
       "[data-shelf-categories]",
     );
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const resultAnimations = new Set<Animation>();
-
-    function stopResultAnimations() {
-      for (const animation of resultAnimations) {
-        animation.cancel();
-      }
-      resultAnimations.clear();
-    }
-
-    function animateResult(
-      element: HTMLElement,
-      frames: Keyframe[],
-      options?: KeyframeAnimationOptions,
-    ) {
-      const animation = element.animate(frames, {
-        duration: 280,
-        easing: "cubic-bezier(0.16, 1, 0.3, 1)",
-        ...options,
-      });
-      resultAnimations.add(animation);
-      animation.onfinish = () => resultAnimations.delete(animation);
-    }
 
     function updateSculpturalCount(total: number, label: string) {
       const digits = String(total);
@@ -150,30 +189,60 @@ export function ExploreDiscovery({
     const options = { signal: abort.signal };
     let category = "";
     let limit = pageSize;
-    let randomId: string | undefined;
+    let search: typeof import("@oddstate/core/search").searchCases | undefined;
+    let loading = false;
+
+    function loadSearch() {
+      if (search || loading) {
+        return;
+      }
+
+      loading = true;
+      void import("@oddstate/core/search").then(
+        ({ searchCases }) => {
+          if (abort.signal.aborted) {
+            return;
+          }
+
+          loading = false;
+          search = searchCases;
+          if (elements.input.value.trim()) {
+            render();
+          }
+        },
+        () => {
+          loading = false;
+          if (!abort.signal.aborted && elements.input.value.trim()) {
+            elements.root.dataset.searchError = "true";
+            elements.status.textContent =
+              "Search unavailable. Try again or browse by category.";
+          }
+        },
+      );
+    }
 
     function render(animate = false) {
-      const previousHeight = elements.list.getBoundingClientRect().height;
-      stopResultAnimations();
+      delete elements.root.dataset.searchError;
       const query = elements.input.value.trim();
-      const matches = randomId
-        ? cases.filter((item) => item.id === randomId)
-        : query
-          ? searchCases(query, category ? { category } : {})
+      if (query && !search) {
+        elements.empty.hidden = true;
+        elements.more.hidden = true;
+        loadSearch();
+        elements.status.textContent = "Loading search";
+        elements.clearButton.hidden = false;
+        return;
+      }
+
+      const matches =
+        query && search
+          ? search(query, category ? { category } : {})
           : cases.filter((item) => !category || item.category === category);
-      const visible = matches.slice(0, limit);
 
-      for (const row of rows.values()) {
-        row.hidden = true;
-      }
-
-      for (const item of visible) {
-        const row = rows.get(item.id);
-        if (row) {
-          row.hidden = false;
-          elements.list.append(row);
-        }
-      }
+      const next = matches.slice(0, limit);
+      previousHeight.current = animate
+        ? elements.list.getBoundingClientRect().height
+        : null;
+      setVisible(next);
 
       for (const control of controls) {
         control.setAttribute(
@@ -183,20 +252,12 @@ export function ExploreDiscovery({
       }
 
       elements.clearButton.hidden = query.length === 0;
-      elements.root.dataset.searching = String(
-        query.length > 0 || Boolean(randomId),
-      );
-      elements.root.dataset.random = String(Boolean(randomId));
+      elements.root.dataset.searching = String(query.length > 0);
       elements.root.dataset.filtered = String(Boolean(category));
-
-      if (randomId) {
-        updateSculpturalCount(1, "random pick");
-      } else {
-        updateSculpturalCount(
-          matches.length,
-          matches.length === 1 ? "case" : "cases",
-        );
-      }
+      updateSculpturalCount(
+        matches.length,
+        matches.length === 1 ? "case" : "cases",
+      );
 
       // When no domain is chosen the last note stays in place so it can collapse
       // smoothly; the page's `data-filtered` attribute drives that transition.
@@ -206,44 +267,12 @@ export function ExploreDiscovery({
         }
       }
 
-      elements.status.textContent = randomId
-        ? "A random discovery from the collection"
-        : matches.length === 0
+      elements.status.textContent =
+        matches.length === 0
           ? "No matching cases"
-          : `Showing ${visible.length} of ${matches.length} ${matches.length === 1 ? "case" : "cases"}${query ? ` for “${query}”` : ""}`;
+          : `Showing ${next.length} of ${matches.length} ${matches.length === 1 ? "case" : "cases"}${query ? ` for “${query}”` : ""}`;
       elements.empty.hidden = matches.length > 0;
       elements.more.hidden = limit >= matches.length;
-
-      if (
-        animate &&
-        !reducedMotion.matches &&
-        typeof elements.list.animate === "function"
-      ) {
-        const nextHeight = elements.list.getBoundingClientRect().height;
-        animateResult(elements.list, [
-          { height: `${previousHeight}px` },
-          { height: `${nextHeight}px` },
-        ]);
-        let visibleIndex = 0;
-        for (const item of visible) {
-          const row = rows.get(item.id);
-          if (row && row.dataset.reveal !== "armed") {
-            animateResult(
-              row,
-              [
-                { opacity: 0, transform: "translateY(14px)" },
-                { opacity: 1, transform: "translateY(0)" },
-              ],
-              {
-                duration: 380,
-                delay: visibleIndex * 45,
-                fill: "backwards",
-              },
-            );
-            visibleIndex += 1;
-          }
-        }
-      }
     }
 
     function updateUrl() {
@@ -266,9 +295,9 @@ export function ExploreDiscovery({
       const params = new URLSearchParams(window.location.search);
       elements.input.value = params.get("q") ?? "";
       const requested = params.get("category") ?? "";
-      category = categoryMap.has(requested) ? requested : "";
+      category = categoryIds.has(requested) ? requested : "";
       limit = pageSize;
-      randomId = undefined;
+
       render();
 
       const selected = controls.find(
@@ -289,13 +318,13 @@ export function ExploreDiscovery({
     input.disabled = false;
     readUrl();
     window.addEventListener("popstate", readUrl, options);
-    reducedMotion.addEventListener("change", stopResultAnimations, options);
+    input.addEventListener("focus", loadSearch, options);
 
     input.addEventListener(
       "input",
       () => {
         limit = pageSize;
-        randomId = undefined;
+
         render();
         updateUrl();
       },
@@ -307,7 +336,7 @@ export function ExploreDiscovery({
       () => {
         input.value = "";
         limit = pageSize;
-        randomId = undefined;
+
         render(true);
         updateUrl();
         input.focus();
@@ -328,11 +357,14 @@ export function ExploreDiscovery({
       control.addEventListener(
         "click",
         () => {
+          if (elements.root.dataset.searchError) {
+            input.value = "";
+          }
           const nextCategory = control.dataset.category ?? "";
           category =
             nextCategory && nextCategory === category ? "" : nextCategory;
           limit = pageSize;
-          randomId = undefined;
+
           render(true);
           updateUrl();
         },
@@ -343,12 +375,9 @@ export function ExploreDiscovery({
     more.addEventListener(
       "click",
       () => {
-        const nextIndex = limit;
+        focusIndex.current = limit;
         limit += pageSize;
         render();
-        const visibleLinks =
-          list.querySelectorAll<HTMLAnchorElement>("li:not([hidden]) a");
-        visibleLinks[nextIndex]?.focus();
       },
       options,
     );
@@ -376,7 +405,7 @@ export function ExploreDiscovery({
             // Ignore storage access errors.
           }
 
-          router.push(picked.caseUrl);
+          router.push(casePath(picked.id));
         }
       },
       options,
@@ -403,7 +432,7 @@ export function ExploreDiscovery({
         if (event.key === "Escape" && target === input) {
           input.value = "";
           limit = pageSize;
-          randomId = undefined;
+
           render();
           updateUrl();
         }
@@ -413,9 +442,28 @@ export function ExploreDiscovery({
 
     return () => {
       abort.abort();
-      stopResultAnimations();
     };
   }, [cases, categories, router]);
 
-  return null;
+  return (
+    <ul className={styles.caseList} ref={listRef} id="collection-results">
+      {visible.map((item) => (
+        <li key={item.id} data-case-id={item.id} data-reveal-item="offscreen">
+          <Link
+            prefetch={false}
+            href={casePath(item.id)}
+            className={styles.caseLink}
+          >
+            <span>
+              <span className={styles.caseCategory}>
+                {categoryTitles.get(item.category)}
+              </span>
+              <span className={styles.caseTitle}>{item.title}</span>
+            </span>
+            <FaultStepIcon />
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
 }

@@ -1,5 +1,3 @@
-import styles from "./footer.module.css";
-
 interface PixelCell {
   col: number;
   row: number;
@@ -95,7 +93,7 @@ const desktopAccents = new Map<string, AccentSpec>([
 // Subtle calm clusters placed specifically in open middle pockets surrounding desktop footer content.
 // Every coordinate stays clear of the Oddstate wordmark, horizontal link rows, colophon and Back to top.
 const desktopMiddleAtmosphere: readonly AmbientClusterCell[] = [
-  // Open left-middle pocket beneath [▪] oddstate and above "80 cases, 7 domains" (cols 29..45, rows 8..13)
+  // Open left-middle pocket beneath [▪] oddstate and above the case count (cols 29..45, rows 8..13)
   { col: 29, row: 11, fill: "#EFEFF6" },
   { col: 30, row: 11, fill: "#F3F3F9" },
   { col: 30, row: 10, fill: "#ECECF4" },
@@ -473,100 +471,25 @@ function buildMobileCells(): PixelCell[] {
   return cells;
 }
 
-const desktopCells = buildDesktopCells();
-const mobileCells = buildMobileCells();
+/** Generate each decorative background once per static build. All values come from the fixed palettes and geometry above. */
+export function footerSvg(mobile: boolean): string {
+  const pitch = mobile ? mobilePitch : desktopPitch;
+  const width = (mobile ? mobileCols : desktopCols) * pitch;
+  const height = (mobile ? mobileRows : desktopRows) * pitch;
+  const size = mobile ? mobileSize : desktopSize;
+  const radius = mobile ? 1.2 : 1.5;
+  const cells = mobile ? buildMobileCells() : buildDesktopCells();
+  const rectangles = cells.map((cell) => {
+    const x = cell.col * pitch + 1;
+    const y = height - (cell.row + 1) * pitch + 1;
+    if (cell.outline) {
+      return `<rect x="${x + 0.5}" y="${y + 0.5}" width="${size - 1}" height="${size - 1}" rx="${radius}" stroke="${cell.fill}"/>`;
+    }
 
-/** Calm full-footer digital pixel field anchored densely at the bottom and corners with subtle middle atmosphere. */
-export function FooterPixelField() {
-  const desktopWidth = desktopCols * desktopPitch;
-  const desktopHeight = desktopRows * desktopPitch;
-  const mobileWidth = mobileCols * mobilePitch;
-  const mobileHeight = mobileRows * mobilePitch;
+    const opacity =
+      cell.opacity === undefined ? "" : ` opacity="${cell.opacity}"`;
+    return `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="${radius}" fill="${cell.fill}"${opacity}/>`;
+  });
 
-  return (
-    <div className={styles.pixelField} data-reveal-item="" aria-hidden="true">
-      <svg
-        className={styles.pixelDesktop}
-        width={desktopWidth}
-        height={desktopHeight}
-        viewBox={`0 0 ${desktopWidth} ${desktopHeight}`}
-        fill="none"
-      >
-        {desktopCells.map((cell) => {
-          const x = cell.col * desktopPitch + 1;
-          const y = desktopHeight - (cell.row + 1) * desktopPitch + 1;
-
-          if (cell.outline) {
-            return (
-              <rect
-                key={`d-${cell.col}-${cell.row}`}
-                x={x + 0.5}
-                y={y + 0.5}
-                width={desktopSize - 1}
-                height={desktopSize - 1}
-                rx="1.5"
-                stroke={cell.fill}
-                strokeWidth="1"
-              />
-            );
-          }
-
-          return (
-            <rect
-              key={`d-${cell.col}-${cell.row}`}
-              x={x}
-              y={y}
-              width={desktopSize}
-              height={desktopSize}
-              rx="1.5"
-              fill={cell.fill}
-              opacity={cell.opacity}
-            />
-          );
-        })}
-      </svg>
-
-      {/* Full-height mobile digital field tailored to narrow footer geometry */}
-      <svg
-        className={styles.pixelMobile}
-        width={mobileWidth}
-        height={mobileHeight}
-        viewBox={`0 0 ${mobileWidth} ${mobileHeight}`}
-        fill="none"
-      >
-        {mobileCells.map((cell) => {
-          const x = cell.col * mobilePitch + 1;
-          const y = mobileHeight - (cell.row + 1) * mobilePitch + 1;
-
-          if (cell.outline) {
-            return (
-              <rect
-                key={`m-${cell.col}-${cell.row}`}
-                x={x + 0.5}
-                y={y + 0.5}
-                width={mobileSize - 1}
-                height={mobileSize - 1}
-                rx="1.2"
-                stroke={cell.fill}
-                strokeWidth="1"
-              />
-            );
-          }
-
-          return (
-            <rect
-              key={`m-${cell.col}-${cell.row}`}
-              x={x}
-              y={y}
-              width={mobileSize}
-              height={mobileSize}
-              rx="1.2"
-              fill={cell.fill}
-              opacity={cell.opacity}
-            />
-          );
-        })}
-      </svg>
-    </div>
-  );
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" fill="none">${rectangles.join("")}</svg>`;
 }

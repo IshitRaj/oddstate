@@ -1,0 +1,38 @@
+{
+  "id": "path-parse-trailing-slash",
+  "title": "Why path.parse() loses a trailing slash",
+  "summary": "Node.js ignores trailing separators when splitting a path into fields. Formatting those fields again cannot restore a final slash.",
+  "category": "filesystem-and-paths",
+  "relatedCases": ["path-format-base", "relative-url-trailing-slash"],
+  "references": [
+    {
+      "kind": "documentation",
+      "title": "Node.js: path.parse",
+      "url": "https://nodejs.org/docs/latest-v24.x/api/path.html#pathparsepath"
+    },
+    {
+      "kind": "documentation",
+      "title": "Node.js: path.normalize",
+      "url": "https://nodejs.org/docs/latest-v24.x/api/path.html#pathnormalizepath"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "A folder path whose final slash carries meaning in a manifest."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "616ced1a82f86cf8875091acaad0c40802c7b74c4a104b7506e246328586a89f"
+    }
+  }
+}

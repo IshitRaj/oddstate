@@ -1,9 +1,9 @@
 {
   "id": "sqlite-numeric-affinity-leading-zero",
   "category": "databases",
-  "title": "SQLite NUMERIC affinity can strip leading zeros from text IDs",
-  "summary": "Binding a JavaScript string does not guarantee text storage in a NUMERIC column. The same input in a TEXT column keeps its original digits.",
-  "relatedCases": ["json-integer-precision"],
+  "title": "Why SQLite drops leading zeros from text IDs",
+  "summary": "A NUMERIC column can store the string 000123 as the number 123. Use a TEXT column for IDs whose leading zeros matter.",
+  "relatedCases": ["json-integer-precision", "sqlite-cast-integer-prefix"],
   "references": [
     {
       "kind": "documentation",

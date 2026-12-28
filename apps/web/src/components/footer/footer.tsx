@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ExternalShiftIcon, OddGitHubIcon } from "@/components/oddstate-icons";
 import { OddstateLogo } from "@/components/oddstate-logo";
 import type { FooterData } from "./footer-data";
-import { FooterPixelField } from "./footer-pixel-field";
 import styles from "./footer.module.css";
 
 /** Vertical stepped fault-up glyph echoing Oddstate's stepped arrow grammar. */
@@ -37,7 +36,11 @@ export function Footer({
 
   return (
     <footer className={styles.footer} aria-label="Site footer">
-      <FooterPixelField />
+      <div
+        className={styles.pixelField}
+        data-reveal-item=""
+        aria-hidden="true"
+      />
 
       <div className={styles.inner}>
         {/* Mirrored stepped datum seam closing the architectural frame opened in the Hero */}

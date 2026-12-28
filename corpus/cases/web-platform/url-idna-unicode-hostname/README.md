@@ -1,4 +1,4 @@
-# Why new URL() turns a Unicode hostname into ASCII
+# Why new URL() converts Unicode domains to Punycode
 
 `new URL("https://BÜCHER.example/catalogue").hostname` returns
 `xn--bcher-kva.example`. The Unicode and ASCII names identify the same HTTPS

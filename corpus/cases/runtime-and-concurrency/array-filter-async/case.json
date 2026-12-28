@@ -1,0 +1,41 @@
+{
+  "id": "array-filter-async",
+  "title": "Why filter() keeps every item with an async callback",
+  "summary": "An async callback returns a promise. JavaScript treats that object as true even if the promise later resolves to false.",
+  "category": "runtime-and-concurrency",
+  "relatedCases": ["array-foreach-async"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Array.prototype.filter",
+      "url": "https://tc39.es/ecma262/multipage/indexed-collections.html#sec-array.prototype.filter"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Promise.all",
+      "url": "https://tc39.es/ecma262/multipage/control-abstraction-objects.html#sec-promise.all"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "Two stock levels, one of them zero."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "fdba07a665b10532750ec6a79941d175bdf26147e84e67d8150b39016d54d42d"
+    }
+  }
+}

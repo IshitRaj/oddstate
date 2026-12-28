@@ -5,6 +5,15 @@ import { searchCases } from "@oddstate/core";
 import { searchCases as browserSearch } from "@oddstate/core/search";
 
 const reviewQueries = [
+  ["why does await forEach not wait", "array-foreach-async"],
+  ["map parseInt NaN", "array-map-parseint"],
+  ["JSON.stringify BigInt", "json-bigint-stringify"],
+  ["JSON lines", "json-lines-parse"],
+  ["regex test alternates", "regex-test-lastindex"],
+  ["date in 1970", "date-unix-seconds"],
+  ["SQLite integer division", "sqlite-integer-division"],
+  ["URLSearchParams full URL", "url-search-params-full-url"],
+  ["path basename Windows", "path-windows-basename"],
   ["why does fetch not throw on 404", "fetch-http-error"],
   ["CSV quoted newlines", "csv-quoted-newline"],
   ["birthday off by one", "date-only-utc"],

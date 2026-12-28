@@ -1,0 +1,48 @@
+{
+  "id": "date-get-day-versus-date",
+  "title": "JavaScript getDay() vs getDate() on a Sunday",
+  "summary": "getDay() reads the weekday, starting with Sunday at 0. Use getDate() for the day of the month. The UTC methods follow the same numbering.",
+  "category": "dates-and-times",
+  "relatedCases": ["date-only-utc"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Date.prototype.getDay",
+      "url": "https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-date.prototype.getday"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Date.prototype.getDate",
+      "url": "https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-date.prototype.getdate"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Date.prototype.getUTCDay",
+      "url": "https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-date.prototype.getutcday"
+    },
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Date.prototype.getUTCDate",
+      "url": "https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-date.prototype.getutcdate"
+    }
+  ],
+  "compatibility": { "runtime": "node", "minimumMajor": 24 },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "A Sunday in the middle of January, expressed in UTC."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "f53b7bb6cf9c72c9de54dfc24173affecbd2ec2eeb373892e9be8d4a8d65ecb0"
+    }
+  }
+}

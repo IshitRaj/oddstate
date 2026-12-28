@@ -1,0 +1,36 @@
+{
+  "id": "array-every-empty",
+  "title": "Why JavaScript every() returns true for an empty array",
+  "summary": "Array.every() looks for a value that fails the test. With no values it returns true. Check the length too if at least one result is required.",
+  "category": "runtime-and-concurrency",
+  "relatedCases": ["array-filter-async", "array-reduce-empty"],
+  "references": [
+    {
+      "kind": "specification",
+      "title": "ECMAScript: Array.prototype.every",
+      "url": "https://tc39.es/ecma262/multipage/indexed-collections.html#sec-array.prototype.every"
+    }
+  ],
+  "compatibility": {
+    "runtime": "node",
+    "minimumMajor": 24
+  },
+  "fixtures": [
+    {
+      "id": "input",
+      "file": "input.json",
+      "format": "json",
+      "role": "input",
+      "description": "Three review lists with no answers, mixed answers and one approval."
+    }
+  ],
+  "verification": {
+    "evidence": {
+      "date": "2026-12-27",
+      "nodeVersion": "24.22.3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "scenarioHash": "b9c7e6cdc1f6719dc4a1c441c4552518cbe7c487111f19c151679063f92ba521"
+    }
+  }
+}
