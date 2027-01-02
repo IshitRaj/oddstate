@@ -2,6 +2,14 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "oddstate-dev",
   "compatibility_date": "2026-12-31",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    {
+      "pattern": "oddstate.dev",
+      "custom_domain": true,
+    },
+  ],
   "assets": {
     "directory": "./apps/web/out",
     "not_found_handling": "404-page",
