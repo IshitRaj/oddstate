@@ -13,6 +13,7 @@ export default defineConfig([
     "**/coverage/",
     "**/next-env.d.ts",
     "artifacts/",
+    ".wrangler/",
   ]),
   javascript.configs.recommended,
   {

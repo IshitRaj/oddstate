@@ -8,3 +8,4 @@ corpus/**/fixtures/**
 /artifacts/
 # Preserve original license texts.
 /licenses/
+/.wrangler/
